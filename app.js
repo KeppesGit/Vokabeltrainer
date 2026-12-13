@@ -511,6 +511,75 @@ $('restore').onchange = async () => {
   } catch (e) { alert('Laden fehlgeschlagen: ' + e.message); }
 };
 
+// ================= Foto-Import =================
+const LSCKEY = 'vokapp-claude-key';
+let claudeKey = localStorage.getItem(LSCKEY) || '';
+function refreshCKey() { $('ckeyinfo').textContent = claudeKey ? 'Schlüssel ist eingetragen.' : 'Noch kein Schlüssel eingetragen.'; }
+$('ckey').value = claudeKey; refreshCKey();
+$('ckey').onchange = () => {
+  claudeKey = $('ckey').value.trim();
+  claudeKey ? localStorage.setItem(LSCKEY, claudeKey) : localStorage.removeItem(LSCKEY);
+  refreshCKey();
+};
+let impFiles = [], impWords = [];
+function impShow(part) { ['impStart', 'impBusy', 'impReview'].forEach(id => $(id).hidden = id !== part); }
+$('photo').onclick = () => {
+  if (!claudeKey) {
+    alert('Für den Foto-Import wird ein Claude-API-Schlüssel gebraucht. Bitte unter Einstellungen → „Foto-Import (Claude)“ eintragen.');
+    document.querySelector('.tabs button[data-tab=settings]').click();
+    return;
+  }
+  impFiles = []; $('impFiles').value = ''; $('impPicked').textContent = ''; $('impGo').disabled = true;
+  impShow('impStart'); $('imp').showModal();
+};
+$('impFiles').onchange = () => {
+  impFiles = [...$('impFiles').files];
+  $('impPicked').textContent = impFiles.length ? `${impFiles.length} Foto${impFiles.length > 1 ? 's' : ''} ausgewählt` : '';
+  $('impGo').disabled = !impFiles.length;
+};
+$('impCancel').onclick = $('impBack').onclick = () => $('imp').close();
+const normKey = (en, de) => (en + '=' + de).toLowerCase().replace(/\s+/g, ' ').trim();
+$('impGo').onclick = async () => {
+  impShow('impBusy');
+  try {
+    const words = await PhotoImport.recognize(impFiles, claudeKey, t => $('impStatus').textContent = t);
+    if (!words.length) { impShow('impStart'); $('impPicked').textContent = 'Auf den Fotos wurden keine Vokabeln gefunden.'; return; }
+    const have = new Set(S.words.map(w => normKey(w.en, w.de)));
+    impWords = words.map(w => ({ ...w, dup: have.has(normKey(w.en, w.de)) }));
+    renderImport();
+    impShow('impReview');
+  } catch (e) {
+    impShow('impStart'); $('impPicked').textContent = 'Fehler: ' + e.message;
+  }
+};
+function renderImport() {
+  const dups = impWords.filter(w => w.dup).length, notes = impWords.filter(w => w.hinweis).length;
+  $('impSummary').textContent = `${impWords.length} Wörter erkannt. Bitte mit dem Heft vergleichen und bei Bedarf korrigieren.` +
+    (notes ? ` ${notes} Mal hat Claude etwas geändert (gelb markiert).` : '') +
+    (dups ? ` ${dups} stehen schon in der Liste und sind abgewählt.` : '');
+  $('impList').innerHTML = impWords.map((w, i) => `<div class="irow${w.dup ? ' off' : ''}" data-i="${i}">
+    <input type="checkbox" ${w.dup ? '' : 'checked'} aria-label="Übernehmen">
+    <div class="f"><input class="ien" value="${esc(w.en)}" aria-label="Englisch" autocapitalize="off" spellcheck="false"><input class="ide" value="${esc(w.de)}" aria-label="Deutsch"></div>
+    ${w.hinweis || w.dup ? `<div class="note">${esc([w.hinweis, w.dup ? 'steht schon in der Liste' : ''].filter(Boolean).join(' · '))}</div>` : ''}
+  </div>`).join('');
+  $('impPos').value = S.words.length;
+}
+$('impList').addEventListener('change', e => {
+  const row = e.target.closest('.irow'); if (!row) return;
+  if (e.target.type === 'checkbox') row.classList.toggle('off', !e.target.checked);
+});
+$('impOk').onclick = () => {
+  const add = [...$('impList').querySelectorAll('.irow')].filter(r => r.querySelector('input[type=checkbox]').checked)
+    .map(r => ({ id: newId(), en: r.querySelector('.ien').value.trim(), de: r.querySelector('.ide').value.trim(), arch: false }))
+    .filter(w => w.en && w.de);
+  if (!add.length) { $('imp').close(); return; }
+  const pos = clamp(parseInt($('impPos').value, 10), 0, S.words.length);
+  S.words.splice(isNaN(pos) ? S.words.length : pos, 0, ...add);
+  save(); renderLists(); stopAll(); $('imp').close();
+  toast(`${add.length} neue Wörter übernommen ✓`);
+  $('st').textContent = `${add.length} neue Wörter in der Liste`;
+};
+
 // ================= Start =================
 load().then(() => { initSettings(); renderLists(); bindSelection(); fillVoices(); });
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});

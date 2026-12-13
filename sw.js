@@ -1,6 +1,6 @@
 // Offline-Speicher für die App-Dateien. Bei Änderungen VERSION erhöhen.
-const VERSION = 'v1';
-const FILES = ['./', 'index.html', 'style.css', 'app.js', 'tts.js', 'mp3.js', 'vokabeln.txt', 'manifest.webmanifest', 'icon.svg', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
+const VERSION = 'v2';
+const FILES = ['./', 'index.html', 'style.css', 'app.js', 'tts.js', 'mp3.js', 'import.js', 'vokabeln.txt', 'manifest.webmanifest', 'icon.svg', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES))); self.skipWaiting(); });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== VERSION).map(k => caches.delete(k)))));

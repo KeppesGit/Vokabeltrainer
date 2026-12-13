@@ -70,6 +70,7 @@
     <input id="search" type="search" placeholder="Suchen …" aria-label="Wörter suchen">
     <button id="add" class="addbtn">+ Wort</button>
   </div>
+  <button id="photo" class="wide">📷 Neue Heftseite fotografieren</button>
   <h2>Wortliste <small id="cnt"></small></h2>
   <p class="hint">Antippen zum Bearbeiten oder Anhören. Mit ✓ kommt ein Wort ins Archiv.</p>
   <table><tbody id="list"></tbody></table>
@@ -127,6 +128,13 @@
   </details>
 
   <details>
+    <summary>Foto-Import (Claude)</summary>
+    <p class="hint" id="ckeyinfo"></p>
+    <label><b>Claude-API-Schlüssel</b><input id="ckey" type="password" autocomplete="off" spellcheck="false" placeholder="sk-ant-…"></label>
+    <p class="hint">Den Schlüssel gibt es unter console.anthropic.com → „API Keys“ (eigenes Konto mit Guthaben, getrennt von claude.ai). Er bleibt nur auf diesem Gerät. Eine Heftseite kostet ungefähr 1–3 Cent.</p>
+  </details>
+
+  <details>
     <summary>Sicherung und anderes Gerät</summary>
     <p class="hint">Wortliste, Archiv und Einstellungen als Datei speichern, zum Beispiel in iCloud Drive, und auf einem anderen Gerät wieder laden.</p>
     <div class="ctl">
@@ -156,7 +164,31 @@
   </form>
 </dialog>
 
+<dialog id="imp">
+  <h2>Heftseite importieren</h2>
+  <div id="impStart">
+    <p class="hint">Eine oder mehrere Heftseiten fotografieren oder aus den Fotos wählen. Gerade von oben, gutes Licht, die ganze Seite im Bild.</p>
+    <label class="sm filebtn photobtn">📷 Fotos auswählen<input id="impFiles" type="file" accept="image/*" multiple hidden></label>
+    <p class="hint" id="impPicked"></p>
+    <div class="ctl">
+      <button type="button" id="impCancel" class="sm">Abbrechen</button>
+      <button type="button" id="impGo" class="primary" disabled>Vokabeln erkennen</button>
+    </div>
+  </div>
+  <div id="impBusy" hidden><p id="impStatus" class="hint"></p><div class="spinner"></div></div>
+  <div id="impReview" hidden>
+    <p class="hint" id="impSummary"></p>
+    <div id="impList"></div>
+    <label><b>Einfügen nach Wort Nr.</b><input id="impPos" type="number" min="0" inputmode="numeric"></label>
+    <div class="ctl">
+      <button type="button" id="impBack" class="sm">Abbrechen</button>
+      <button type="button" id="impOk" class="primary">Übernehmen</button>
+    </div>
+  </div>
+</dialog>
+
 <script src="mp3.js"></script>
+<script src="import.js"></script>
 <script src="tts.js"></script>
 <script src="app.js"></script>
 </body>

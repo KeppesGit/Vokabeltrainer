@@ -78,3 +78,15 @@ dialog{border:0;border-radius:16px;padding:16px 18px;background:var(--card);colo
 dialog::backdrop{background:rgba(10,15,30,.45)}
 dialog h2{margin-top:4px}
 dialog .ctl{justify-content:flex-end}
+
+#imp{width:min(640px,calc(100vw - 16px));max-height:calc(100dvh - 24px)}
+.photobtn{width:100%;justify-content:center;min-height:56px;font-size:17px;border-color:var(--blue);color:var(--blue)}
+.irow{display:grid;grid-template-columns:32px 1fr;gap:4px 8px;align-items:center;padding:8px 0;border-bottom:1px dashed var(--line)}
+.irow input[type=checkbox]{width:24px;height:24px;accent-color:var(--blue)}
+.irow .f{display:grid;gap:4px}
+.irow .f input{min-height:40px}
+.irow .f input.ien{color:var(--blue);font-weight:600}
+.irow .note{grid-column:2;font-size:13px;color:#b07d00}
+.irow.off .f{opacity:.45}
+.spinner{width:36px;height:36px;margin:16px auto;border:4px solid var(--line);border-top-color:var(--blue);border-radius:50%;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
