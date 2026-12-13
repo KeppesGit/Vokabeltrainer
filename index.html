@@ -149,8 +149,8 @@
   </details>
   <p class="hint">Auf dem iPhone: In Safari auf „Teilen“ und dann „Zum Home-Bildschirm“ tippen, dann gibt es ein eigenes App-Symbol.</p>
   <div id="devarea" class="dev">
-  <h2 class="devhead">Eltern-Bereich</h2>
-  <p class="hint">Nur für dich sichtbar. Die Kinder sehen diesen Bereich nicht.</p>
+  <h2 class="devhead">Entwickler-Bereich</h2>
+  <p class="hint">Nur mit Passwort sichtbar.</p>
   <details open>
     <summary>Klasse</summary>
     <p class="hint" id="classinfo"></p>
@@ -165,11 +165,11 @@
     <p class="hint" id="pubinfo" role="status"></p>
   </details>
   <details>
-    <summary>Eltern-Passwort</summary>
+    <summary>Entwickler-Passwort</summary>
     <p class="hint" id="pwinfo"></p>
     <label><b>Neues Passwort</b><input id="pwnew" type="password" autocomplete="new-password"></label>
     <button id="pwset" class="sm">Passwort festlegen</button>
-    <p class="hint">Gilt nach dem nächsten „Für alle veröffentlichen“ auf allen Geräten. Damit kannst du den Eltern-Bereich auch auf Lenis oder einem anderen Gerät öffnen.</p>
+    <p class="hint">Gilt nach dem nächsten „Für alle veröffentlichen“ auf allen Geräten. Damit öffnest du den Entwickler-Bereich auf jedem anderen Gerät: in den Einstellungen ganz unten auf die Versionsnummer tippen.</p>
   </details>
   <details>
     <summary>Eigene Stimmen (ElevenLabs)</summary>
@@ -210,9 +210,9 @@
       <label class="sm filebtn">Sicherung laden<input id="restore" type="file" accept=".json,application/json" hidden></label>
     </div>
   </details>
-  <button id="devlock" class="sm">Eltern-Bereich schließen</button>
+  <button id="devlock" class="sm">Entwickler-Bereich schließen</button>
   </div>
-  <button id="devopen" class="linkbtn kid">Für Eltern</button>
+  <button id="devopen" class="verbtn kid" aria-label="Version">Version 2.0</button>
 </section>
 </main>
 
@@ -227,7 +227,7 @@
 
 <dialog id="pwdlg">
   <form method="dialog" id="pwform">
-    <h2>Eltern-Bereich</h2>
+    <h2>Entwickler-Bereich</h2>
     <label><b>Passwort</b><input id="pwask" type="password" autocomplete="current-password"></label>
     <p class="hint" id="pwerr"></p>
     <div class="ctl">

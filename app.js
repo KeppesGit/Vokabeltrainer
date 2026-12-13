@@ -36,7 +36,7 @@ let ghToken = localStorage.getItem(LSGH) || '';
 let shared = (() => { try { return JSON.parse(localStorage.getItem(LSSHARED)) || null; } catch (e) { return null; } })();
 const publisher = () => !!ghToken;
 const LSDEV = 'vokapp-dev', LSPWNEW = 'vokapp-admin-new';
-// Eltern-Bereich offen: auf dem Gerät mit GitHub-Schlüssel, nach Passwort, oder solange es keine Klassenliste gibt
+// Entwickler-Bereich offen: auf dem Gerät mit GitHub-Schlüssel, nach Passwort, oder solange es keine Klassenliste gibt
 const devUnlocked = () => publisher() || !shared || localStorage.getItem(LSDEV) === '1';
 function applyDev() { document.body.classList.toggle('dev-on', devUnlocked()); }
 let voiceList = (() => { try { return JSON.parse(localStorage.getItem(LSVOICES)) || null; } catch (e) { return null; } })();
@@ -733,7 +733,7 @@ $('namedlg').addEventListener('close', () => {
   if (n) { S.set.name = n; save(); $('name').value = n; greet(); }
 });
 
-// ================= Veröffentlichen (Eltern-Gerät) =================
+// ================= Veröffentlichen (Entwickler-Gerät) =================
 const REPO = location.hostname.endsWith('.github.io') ? `${location.hostname.split('.')[0]}/${location.pathname.split('/')[1]}` : 'KeppesGit/Vokabeltrainer';
 $('ghtoken').value = ghToken;
 $('ghtoken').onchange = () => {
@@ -809,7 +809,7 @@ $('publish').onclick = async () => {
   } finally { pubBusy = false; $('publish').disabled = false; }
 };
 
-// ================= Eltern-Passwort =================
+// ================= Entwickler-Passwort =================
 async function pwHash(pw) {
   const enc = new TextEncoder();
   const k = await crypto.subtle.importKey('raw', enc.encode(pw), 'PBKDF2', false, ['deriveBits']);
@@ -829,7 +829,7 @@ $('pwset').onclick = async () => {
   toast('Passwort gemerkt – jetzt „Für alle veröffentlichen“ tippen');
 };
 $('devopen').onclick = () => {
-  if (!shared?.admin) return alert('Es ist noch kein Eltern-Passwort festgelegt.');
+  if (!shared?.admin) return;
   $('pwask').value = ''; $('pwerr').textContent = ''; $('pwdlg').showModal();
 };
 $('pwform').addEventListener('submit', async e => {
@@ -837,12 +837,12 @@ $('pwform').addEventListener('submit', async e => {
   e.preventDefault();
   if (await pwHash($('pwask').value) === shared?.admin) {
     localStorage.setItem(LSDEV, '1'); $('pwdlg').close(); applyDev(); refreshKeyInfo();
-    toast('Eltern-Bereich ist offen');
+    toast('Entwickler-Bereich ist offen');
   } else { $('pwerr').textContent = 'Das Passwort stimmt nicht.'; $('pwask').select(); }
 });
 $('devlock').onclick = () => {
-  if (publisher()) return alert('Auf diesem Gerät ist der GitHub-Schlüssel eingetragen, darum bleibt der Eltern-Bereich hier immer offen. Zum Sperren den GitHub-Schlüssel löschen.');
-  localStorage.removeItem(LSDEV); applyDev(); scrollTo(0, 0); toast('Eltern-Bereich geschlossen');
+  if (publisher()) return alert('Auf diesem Gerät ist der GitHub-Schlüssel eingetragen, darum bleibt der Entwickler-Bereich hier immer offen. Zum Sperren den GitHub-Schlüssel löschen.');
+  localStorage.removeItem(LSDEV); applyDev(); scrollTo(0, 0); toast('Entwickler-Bereich geschlossen');
 };
 
 // ================= Start =================
