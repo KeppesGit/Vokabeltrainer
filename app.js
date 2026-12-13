@@ -118,8 +118,8 @@ function renderClassInfo() {
 }
 // Eigener Schlüssel → eigene Stimmen; sonst die Aufnahmen der Klasse
 const cfg = () => apiKey ? { key: apiKey, en: S.set.en, de: S.set.de }
-  : shared?.voice ? { key: '', en: shared.voice.en, de: shared.voice.de } : { key: '', en: S.set.en, de: S.set.de };
-const canPlay = () => !!apiKey || !!shared?.voice;
+  : shared?.voice ? { key: '', en: shared.voice.en, de: shared.voice.de, audio: shared.audio || {} } : { key: '', en: S.set.en, de: S.set.de };
+const canPlay = () => !!apiKey || !!shared?.audio;
 const langs = () => S.set.dir === 'de-en' ? ['de', 'en'] : ['en', 'de'];
 
 // ================= Auswahl =================
@@ -778,25 +778,44 @@ $('publish').onclick = async () => {
     const ref = await gh(`/repos/${REPO}/git/ref/heads/main`);
     const head = await gh(`/repos/${REPO}/git/commits/${ref.object.sha}`);
     const tree = await gh(`/repos/${REPO}/git/trees/${head.tree.sha}?recursive=1`);
-    const have = new Set(tree.tree.filter(t => t.path.startsWith('klasse/audio/')).map(t => t.path.slice('klasse/audio/'.length)));
-    const up = [...items.keys()].filter(n => !have.has(n));
-    const entries = [];
-    let done = 0, idx = 0;
-    async function worker() {
-      while (idx < up.length) {
-        const n = up[idx++], j = items.get(n);
-        const buf = await TTS.bytes(j.text, j.lang, c);
-        if (!buf) throw new Error(`Aufnahme für „${j.text}“ fehlt.`);
-        const blob = await gh(`/repos/${REPO}/git/blobs`, { method: 'POST', body: JSON.stringify({ content: b64(buf), encoding: 'base64' }) });
-        entries.push({ path: 'klasse/audio/' + n, mode: '100644', type: 'blob', sha: blob.sha });
-        info.textContent = `Lade Aufnahmen hoch: ${++done} von ${up.length} …`;
-      }
+    const byPath = new Map(tree.tree.map(t => [t.path, t]));
+    // bisheriges Verzeichnis der Aufnahmen aus der veröffentlichten liste.json
+    let oldIndex = {};
+    const le = byPath.get('klasse/liste.json');
+    if (le) try {
+      const bl = await gh(`/repos/${REPO}/git/blobs/${le.sha}`);
+      const raw = Uint8Array.from(atob(bl.content.replace(/\n/g, '')), ch => ch.charCodeAt(0));
+      oldIndex = JSON.parse(new TextDecoder().decode(raw)).audio || {};
+    } catch (e) {}
+    const index = {}, fresh = [];
+    for (const n of items.keys()) {
+      const o = oldIndex[n];
+      if (o && byPath.has('klasse/audio/' + o[0])) index[n] = o; else fresh.push(n);
     }
-    await Promise.all([worker(), worker(), worker(), worker()]);
+    const entries = [];
+    if (fresh.length) { // alle neuen Aufnahmen in EINE Datei bündeln → nur ein Upload
+      const file = `b${Date.now().toString(36)}.dat`, parts = [];
+      let off = 0;
+      for (const n of fresh) {
+        const j = items.get(n), buf = await TTS.bytes(j.text, j.lang, c);
+        if (!buf) throw new Error(`Aufnahme für „${j.text}“ fehlt.`);
+        const u = new Uint8Array(buf);
+        parts.push(u); index[n] = [file, off, u.length]; off += u.length;
+      }
+      const all = new Uint8Array(off);
+      let pos = 0;
+      for (const u of parts) { all.set(u, pos); pos += u.length; }
+      info.textContent = `Lade ${fresh.length} Aufnahmen hoch (${(off / 1e6).toLocaleString('de-DE', { maximumFractionDigits: 1 })} MB) …`;
+      const blob = await gh(`/repos/${REPO}/git/blobs`, { method: 'POST', body: JSON.stringify({ content: b64(all.buffer), encoding: 'base64' }) });
+      entries.push({ path: 'klasse/audio/' + file, mode: '100644', type: 'blob', sha: blob.sha });
+    }
+    const usedFiles = new Set(Object.values(index).map(v => v[0]));
     let removed = 0;
-    for (const n of have) if (!items.has(n)) { entries.push({ path: 'klasse/audio/' + n, mode: '100644', type: 'blob', sha: null }); removed++; }
+    for (const t of tree.tree) if (t.type === 'blob' && t.path.startsWith('klasse/audio/') && !usedFiles.has(t.path.slice('klasse/audio/'.length))) {
+      entries.push({ path: t.path, mode: '100644', type: 'blob', sha: null }); removed++;
+    }
     const admin = localStorage.getItem(LSPWNEW) || shared?.admin || undefined;
-    const liste = { app: 'vokabeln', updated: new Date().toISOString(), admin, voice: { en: S.set.en, de: S.set.de },
+    const liste = { app: 'vokabeln', updated: new Date().toISOString(), admin, voice: { en: S.set.en, de: S.set.de }, audio: index,
       words: S.words.map(w => ({ id: w.id, en: w.en, de: w.de })) };
     entries.push({ path: 'klasse/liste.json', mode: '100644', type: 'blob', content: JSON.stringify(liste, null, 1) });
     info.textContent = 'Speichere auf GitHub …';
@@ -805,7 +824,7 @@ $('publish').onclick = async () => {
     const cm = await gh(`/repos/${REPO}/git/commits`, { method: 'POST', body: JSON.stringify({ message: `Klassenliste: ${liste.words.length} Wörter`, tree: nt.sha, parents: [head.sha], author: who, committer: who }) });
     await gh(`/repos/${REPO}/git/refs/heads/main`, { method: 'PATCH', body: JSON.stringify({ sha: cm.sha }) });
     shared = liste; localStorage.setItem(LSSHARED, JSON.stringify(liste)); localStorage.removeItem(LSPWNEW); renderClassInfo(); renderPw();
-    info.textContent = `Veröffentlicht ✓ ${liste.words.length} Wörter, ${up.length} neue Aufnahmen${removed ? `, ${removed} alte entfernt` : ''}. In 1–2 Minuten haben es alle.`;
+    info.textContent = `Veröffentlicht ✓ ${liste.words.length} Wörter, ${fresh.length} neue Aufnahmen${removed ? `, ${removed} alte Datei${removed > 1 ? 'en' : ''} entfernt` : ''}. In 1–2 Minuten haben es alle.`;
   } catch (e) {
     info.textContent = 'Fehler: ' + e.message + (e.status === 401 ? ' (GitHub-Schlüssel prüfen)' : e.status === 403 || e.status === 404 ? ' (Hat der GitHub-Schlüssel Schreibrechte für „Contents“ im Repository?)' : '');
   } finally { pubBusy = false; $('publish').disabled = false; }

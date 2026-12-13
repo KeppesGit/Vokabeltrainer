@@ -90,17 +90,33 @@ const TTS = (() => {
     }
   }
 
-  // Gemeinsame Aufnahmen der Klasse: Dateiname = Kurz-Hash des Clip-Schlüssels.
+  // Gemeinsame Aufnahmen der Klasse: alle Clips liegen gebündelt in wenigen Dateien (klasse/audio/*.dat).
+  // cfg.audio ist das Verzeichnis aus liste.json: Name → [Bündel, Start, Länge]. Name = Kurz-Hash des Clip-Schlüssels.
   const PACK = 'klasse/audio/';
+  const nopack = msg => { const e = new Error(msg); e.code = 'NOPACK'; return e; };
+  const bundles = new Map(); // Bündel → Promise (jedes Bündel wird nur einmal geladen)
   async function packName(text, lang, cfg) {
     const h = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(clipKey(text, lang, cfg)));
     return [...new Uint8Array(h)].slice(0, 12).map(b => b.toString(16).padStart(2, '0')).join('') + '.mp3';
   }
+  function loadBundle(file, index) {
+    if (!bundles.has(file)) bundles.set(file, (async () => {
+      let r;
+      try { r = await fetch(PACK + file); } catch (e) { throw nopack('Keine Internetverbindung'); }
+      if (!r.ok) throw nopack('Aufnahmen nicht gefunden');
+      const all = await r.arrayBuffer();
+      // alle Clips dieses Bündels einzeln auf dem Gerät speichern
+      for (const [name, [f, off, len]] of Object.entries(index)) if (f === file) await cachePut('pack|' + name, all.slice(off, off + len));
+    })().catch(e => { bundles.delete(file); throw e; }));
+    return bundles.get(file);
+  }
   async function fromPack(text, lang, cfg) {
-    let r;
-    try { r = await fetch(PACK + await packName(text, lang, cfg)); } catch (e) { const err = new Error('Keine Internetverbindung'); err.code = 'NOPACK'; throw err; }
-    if (!r.ok) { const err = new Error(`Für „${text}“ gibt es noch keine Aufnahme.`); err.code = 'NOPACK'; throw err; }
-    return new Uint8Array(await r.arrayBuffer());
+    const name = await packName(text, lang, cfg), ent = cfg.audio?.[name];
+    if (!ent) throw nopack(`Für „${text}“ gibt es noch keine Aufnahme.`);
+    let b = await cacheGet('pack|' + name);
+    if (!b) { await loadBundle(ent[0], cfg.audio); b = await cacheGet('pack|' + name); }
+    if (!b) throw nopack(`Für „${text}“ gibt es noch keine Aufnahme.`);
+    return new Uint8Array(b);
   }
   // Rohdaten eines gespeicherten Clips (zum Veröffentlichen)
   async function bytes(text, lang, cfg) { return cacheGet(clipKey(text, lang, cfg)); }
@@ -112,8 +128,10 @@ const TTS = (() => {
     if (!fresh && parsed.has(k)) return parsed.get(k);
     let bytes = fresh ? null : await cacheGet(k);
     if (!bytes) {
-      bytes = cfg.key ? await synth(text, lang, cfg) : await fromPack(text, lang, cfg);
-      await cachePut(k, bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength));
+      if (cfg.key) {
+        bytes = await synth(text, lang, cfg);
+        await cachePut(k, bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength));
+      } else bytes = await fromPack(text, lang, cfg); // liegt schon unter „pack|…“ gespeichert
     }
     const p = MP3.parse(bytes);
     parsed.set(k, p);
@@ -121,7 +139,8 @@ const TTS = (() => {
   }
   async function has(text, lang, cfg) {
     const k = clipKey(text, lang, cfg);
-    return parsed.has(k) || !!(await cacheGet(k));
+    if (parsed.has(k) || await cacheGet(k)) return true;
+    return !cfg.key && !!(await cacheGet('pack|' + await packName(text, lang, cfg)));
   }
   async function forget(text, lang, cfg) {
     const k = clipKey(text, lang, cfg);
