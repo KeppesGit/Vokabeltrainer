@@ -90,14 +90,29 @@ const TTS = (() => {
     }
   }
 
-  // Liefert den Clip (aus dem Speicher oder neu erzeugt) als zerlegte MP3.
+  // Gemeinsame Aufnahmen der Klasse: Dateiname = Kurz-Hash des Clip-Schlüssels.
+  const PACK = 'klasse/audio/';
+  async function packName(text, lang, cfg) {
+    const h = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(clipKey(text, lang, cfg)));
+    return [...new Uint8Array(h)].slice(0, 12).map(b => b.toString(16).padStart(2, '0')).join('') + '.mp3';
+  }
+  async function fromPack(text, lang, cfg) {
+    let r;
+    try { r = await fetch(PACK + await packName(text, lang, cfg)); } catch (e) { const err = new Error('Keine Internetverbindung'); err.code = 'NOPACK'; throw err; }
+    if (!r.ok) { const err = new Error(`Für „${text}“ gibt es noch keine Aufnahme.`); err.code = 'NOPACK'; throw err; }
+    return new Uint8Array(await r.arrayBuffer());
+  }
+  // Rohdaten eines gespeicherten Clips (zum Veröffentlichen)
+  async function bytes(text, lang, cfg) { return cacheGet(clipKey(text, lang, cfg)); }
+
+  // Liefert den Clip (aus dem Speicher, neu erzeugt oder aus der Klassen-Sammlung) als zerlegte MP3.
   const parsed = new Map();
   async function clip(text, lang, cfg, { fresh = false } = {}) {
     const k = clipKey(text, lang, cfg);
     if (!fresh && parsed.has(k)) return parsed.get(k);
     let bytes = fresh ? null : await cacheGet(k);
     if (!bytes) {
-      bytes = await synth(text, lang, cfg);
+      bytes = cfg.key ? await synth(text, lang, cfg) : await fromPack(text, lang, cfg);
       await cachePut(k, bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength));
     }
     const p = MP3.parse(bytes);
@@ -115,18 +130,21 @@ const TTS = (() => {
   }
 
   // Lädt viele Clips mit begrenzter Parallelität. jobs: [{text, lang}]
-  async function ensureAll(jobs, cfg, onProgress, signal) {
+  // skipMissing: fehlende Klassen-Aufnahmen nicht als Fehler werten, sondern zurückgeben.
+  async function ensureAll(jobs, cfg, onProgress, signal, { skipMissing = false } = {}) {
     let done = 0, idx = 0, failed = null;
-    const total = jobs.length;
+    const total = jobs.length, missing = [];
     async function worker() {
       while (idx < jobs.length && !failed) {
         if (signal?.aborted) throw new DOMException('abgebrochen', 'AbortError');
         const j = jobs[idx++];
-        try { await clip(j.text, j.lang, cfg); } catch (e) { failed = e; throw e; }
+        try { await clip(j.text, j.lang, cfg); }
+        catch (e) { if (skipMissing && e.code === 'NOPACK') missing.push(j); else { failed = e; throw e; } }
         onProgress?.(++done, total);
       }
     }
     await Promise.all([worker(), worker(), worker()]);
+    return missing;
   }
 
   async function voices(key) {
@@ -166,5 +184,5 @@ const TTS = (() => {
   }
   function stopDevice() { synthApi && synthApi.cancel(); }
 
-  return { speakText, clip, has, forget, ensureAll, voices, quota, MODELS, cacheClear, cacheCount, sayDevice, stopDevice, hasDevice: !!synthApi };
+  return { speakText, clip, has, packName, bytes, forget, ensureAll, voices, quota, MODELS, cacheClear, cacheCount, sayDevice, stopDevice, hasDevice: !!synthApi };
 })();

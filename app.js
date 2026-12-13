@@ -13,7 +13,7 @@ const BRITISH = [ // Standardstimmen von ElevenLabs mit britischem Akzent
   { id: 'onwK4e9ZLuTAKqWW03F9', name: 'Daniel', labels: { accent: 'british', gender: 'male' } }
 ];
 const DEF = {
-  dir: 'de-en', think: 5, gap: 2, twice: true, shuffle: false, skipArch: true, from: 1, to: 0,
+  name: '', dir: 'de-en', think: 5, gap: 2, twice: true, shuffle: false, skipArch: true, from: 1, to: 0,
   en: { voice: 'Xb7hH8MSUJpSbSDYk0k2', model: 'eleven_multilingual_v2', speed: 0.9 },
   de: { voice: 'Xb7hH8MSUJpSbSDYk0k2', model: 'eleven_turbo_v2_5', speed: 1 }
 };
@@ -31,6 +31,10 @@ function extractKey(raw, prefer) {
   return tokens.length === 1 ? tokens[0] : null;
 }
 if (apiKey) { const k = extractKey(apiKey, /sk_[A-Za-z0-9]{20,}/); apiKey = k || ''; apiKey ? localStorage.setItem(LSKEY, apiKey) : localStorage.removeItem(LSKEY); }
+const LSGH = 'vokapp-gh-token', LSSHARED = 'vokapp-shared';
+let ghToken = localStorage.getItem(LSGH) || '';
+let shared = (() => { try { return JSON.parse(localStorage.getItem(LSSHARED)) || null; } catch (e) { return null; } })();
+const publisher = () => !!ghToken;
 let voiceList = (() => { try { return JSON.parse(localStorage.getItem(LSVOICES)) || null; } catch (e) { return null; } })();
 
 function parseText(t) {
@@ -45,16 +49,71 @@ async function load() {
       S.words = d.words;
       S.set = { ...structuredClone(DEF), ...d.set, en: { ...DEF.en, ...(d.set?.en) }, de: { ...DEF.de, ...(d.set?.de) } };
       S.stats = { ...DEFSTATS, ...d.stats };
+      if (d.set && d.set.name === undefined) S.set.name = 'Leni'; // Installation von vor der Klassen-Version
       return;
     }
   } catch (e) {}
-  try {
+  lastFetch = Date.now();
+  if (await fetchShared()) S.words = shared.words.map(w => ({ id: w.id, en: w.en, de: w.de, arch: false, src: 's' }));
+  else try {
     const t = await (await fetch('vokabeln.txt')).text();
     S.words = parseText(t).map(w => ({ id: newId(), ...w, arch: false }));
   } catch (e) { S.words = []; }
   save();
 }
-const cfg = () => ({ key: apiKey, en: S.set.en, de: S.set.de });
+
+// ================= Klassen-Sammlung =================
+let lastFetch = 0;
+async function fetchShared() {
+  try {
+    const r = await fetch('klasse/liste.json?t=' + Date.now(), { cache: 'no-store' });
+    if (!r.ok) return false;
+    const j = await r.json();
+    if (!Array.isArray(j.words) || !j.voice) return false;
+    shared = j; localStorage.setItem(LSSHARED, JSON.stringify(j));
+    return true;
+  } catch (e) { return false; }
+}
+// Übernimmt die Klassenliste; Archiv-Häkchen und eigene Wörter bleiben erhalten.
+function mergeShared() {
+  if (publisher() || !shared?.words) return 0;
+  const byId = new Map(S.words.map(w => [w.id, w]));
+  const byText = new Map();
+  S.words.forEach(w => { const k = w.en + '=' + w.de; if (w.src !== 's' && !byText.has(k)) byText.set(k, w); });
+  const used = new Set();
+  let added = 0;
+  const out = shared.words.map(sw => {
+    let o = byId.get(sw.id);
+    if (!o || used.has(o)) { o = byText.get(sw.en + '=' + sw.de); if (o && used.has(o)) o = null; }
+    if (o) used.add(o); else added++;
+    return { id: sw.id, en: sw.en, de: sw.de, arch: !!o?.arch, src: 's' };
+  });
+  S.words.forEach(w => { if (!used.has(w) && w.src !== 's') out.push(w); });
+  const changed = JSON.stringify(out) !== JSON.stringify(S.words);
+  S.words = out;
+  if (changed) save();
+  return changed ? Math.max(added, 0) || -1 : 0;
+}
+async function refreshShared(force) {
+  if (!force && Date.now() - lastFetch < 5 * 60e3) return;
+  lastFetch = Date.now();
+  if (await fetchShared() && !publisher() && !sess && !live && !building) {
+    const n = mergeShared();
+    if (n) { renderLists(); if (n > 0) toast(n === 1 ? '1 neues Wort aus der Klasse' : `${n} neue Wörter aus der Klasse`); }
+  }
+  renderClassInfo(); refreshKeyInfo();
+}
+function renderClassInfo() {
+  const d = shared?.updated ? new Date(shared.updated).toLocaleDateString('de-DE') : null;
+  $('classinfo').textContent = publisher()
+    ? (d ? `Dieses Gerät gibt die Liste vor. Zuletzt veröffentlicht am ${d} (${shared.words.length} Wörter).` : 'Dieses Gerät gibt die Liste vor. Noch nichts veröffentlicht.')
+    : d ? `Klassenliste vom ${d} mit ${shared.words.length} Wörtern. Neue Wörter kommen beim Öffnen der App von selbst dazu.`
+      : 'Noch keine Klassenliste gefunden. Die App nutzt die eingebaute Liste und die Gerätestimme.';
+}
+// Eigener Schlüssel → eigene Stimmen; sonst die Aufnahmen der Klasse
+const cfg = () => apiKey ? { key: apiKey, en: S.set.en, de: S.set.de }
+  : shared?.voice ? { key: '', en: shared.voice.en, de: shared.voice.de } : { key: '', en: S.set.en, de: S.set.de };
+const canPlay = () => !!apiKey || !!shared?.voice;
 const langs = () => S.set.dir === 'de-en' ? ['de', 'en'] : ['en', 'de'];
 
 // ================= Auswahl =================
@@ -114,7 +173,8 @@ function award(n) {
 }
 function greet() {
   const h = new Date().getHours();
-  $('hello').textContent = h < 11 ? 'Morning, Leni!' : h < 18 ? 'Hi Leni!' : 'Evening, Leni!';
+  const n = S.set.name ? ', ' + S.set.name : '';
+  $('hello').textContent = (h < 11 ? 'Morning' : h < 18 ? 'Hi' : 'Evening') + n + '!';
 }
 function celebrate() {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -248,9 +308,16 @@ async function buildSession(list, label, onProg) {
   const sig = building.signal;
   let missing = 0;
   for (const j of jobs) if (!(await TTS.has(j.text, j.lang, c))) missing++;
-  if (missing) stage(label, '', `${missing} Audios werden erzeugt …`);
-  await TTS.ensureAll(jobs, c, (d, t) => { if (missing) $('st').textContent = `Stimmen werden vorbereitet: ${d} von ${t}`; bar(d / t); onProg?.(d, t); }, sig);
+  if (missing) stage(label, '', `${missing} Aufnahmen werden vorbereitet …`);
+  const lacking = await TTS.ensureAll(jobs, c, (d, t) => { if (missing) $('st').textContent = `Aufnahmen werden vorbereitet: ${d} von ${t}`; bar(d / t); onProg?.(d, t); }, sig, { skipMissing: !c.key });
   if (sig.aborted) throw new DOMException('abgebrochen', 'AbortError');
+  if (lacking.length) { // Wörter ohne Klassen-Aufnahme überspringen
+    const bad = new Set(lacking.map(j => j.lang + '|' + j.text)), before = list.length;
+    list = list.filter(x => !bad.has(pl + '|' + x.w[pl]) && !bad.has(al + '|' + x.w[al]));
+    if (!list.length) { building = null; const err = new Error('Noch keine Aufnahmen'); err.code = 'NOPACK'; throw err; }
+    const n = before - list.length;
+    toast(`${n} ${n === 1 ? 'Wort hat' : 'Wörter haben'} noch keine Aufnahme und ${n === 1 ? 'wird' : 'werden'} übersprungen`);
+  }
   const parts = [{ silence: 0.4 }], marks = [];
   for (const x of list) {
     const q = await TTS.clip(x.w[pl], pl, c), a = await TTS.clip(x.w[al], al, c);
@@ -269,7 +336,7 @@ async function buildSession(list, label, onProg) {
 async function start() {
   const list = selection({ shuffled: true });
   if (!list.length) { stage('Keine Wörter', '', S.set.skipArch ? 'Alle ausgewählten Wörter sind im Archiv.' : 'Bitte Bereich prüfen.'); return; }
-  if (!apiKey) return startLive(list);
+  if (!canPlay()) return startLive(list);
   // iPhone: Wiedergabe noch im Tipp-Moment freischalten
   player.src = unlockUrl; player.play().catch(() => {});
   setGo('cancel');
@@ -281,6 +348,7 @@ async function start() {
   } catch (e) {
     const aborted = e.name === 'AbortError';
     stopAll(false);
+    if (e.code === 'NOPACK') return startLive(list);
     stage(aborted ? 'Abgebrochen' : 'Hoppla', '', aborted ? 'Auf „Start“ tippen' : 'Fehler: ' + e.message);
     if (!aborted && /NotAllowed/.test(e.name)) $('st').textContent = 'Zum Abspielen bitte noch einmal auf „Start“ tippen.';
   }
@@ -346,7 +414,7 @@ if ('mediaSession' in navigator) {
 // ----- Gerätestimmen (Notlösung ohne Schlüssel) -----
 async function startLive(list) {
   if (!TTS.hasDevice) { stage('Kein Ton', '', 'Bitte in den Einstellungen den ElevenLabs-Schlüssel eintragen.'); return; }
-  toast('Ohne ElevenLabs-Schlüssel: Gerätestimme');
+  toast(canPlay() ? 'Noch keine Aufnahmen da – Gerätestimme' : 'Ohne ElevenLabs-Schlüssel: Gerätestimme');
   const [pl, al] = langs();
   const me = live = { id: Math.random(), list, i: 0, jump: 0, heard: new Set() };
   setGo('stop');
@@ -384,13 +452,14 @@ async function playParts(parts) {
 async function previewPair(en, de) {
   if (!en || !de) return;
   const [pl, al] = langs(), w = { en, de };
-  if (!apiKey) { await TTS.sayDevice(w[pl], pl); await TTS.sayDevice(w[al], al); return; }
+  const device = async () => { await TTS.sayDevice(w[pl], pl); await TTS.sayDevice(w[al], al); };
+  if (!canPlay()) return device();
   try {
     player.src = unlockUrl; player.play().catch(() => {});
     const c = cfg();
     const q = await TTS.clip(w[pl], pl, c), a = await TTS.clip(w[al], al, c);
     await playParts([{ clip: q }, { silence: 0.7 }, { clip: a }]);
-  } catch (e) { alert('Fehler: ' + e.message); }
+  } catch (e) { if (e.code === 'NOPACK') device(); else alert('Fehler: ' + e.message); }
 }
 document.querySelectorAll('.probe').forEach(b => b.onclick = async () => {
   const lang = b.dataset.lang, text = lang === 'en' ? 'colour / Maths / rubber' : 'Radiergummi / Eichhörnchen';
@@ -403,7 +472,7 @@ document.querySelectorAll('.probe').forEach(b => b.onclick = async () => {
 
 // ----- MP3 speichern -----
 $('mp3').onclick = async () => {
-  if (!apiKey) return alert('Für die MP3 wird der ElevenLabs-Schlüssel gebraucht (Einstellungen).');
+  if (!canPlay()) return alert('Für die MP3 braucht es die Klassen-Sammlung oder einen ElevenLabs-Schlüssel.');
   const list = selection({ shuffled: true });
   if (!list.length) return alert('Keine Wörter ausgewählt.');
   stopAll(false);
@@ -420,7 +489,7 @@ $('mp3').onclick = async () => {
       try { await navigator.share({ files: [file], title: 'Vokabeln' }); } catch (e) { if (e.name !== 'AbortError') download(file); }
     } else download(file);
   } catch (e) {
-    info.textContent = 'Fehler: ' + e.message; building = null;
+    info.textContent = e.code === 'NOPACK' ? 'Für einige Wörter gibt es noch keine Aufnahme. Bitte später noch einmal versuchen.' : 'Fehler: ' + e.message; building = null;
   } finally { $('mp3').disabled = false; }
 };
 function download(file) {
@@ -500,8 +569,10 @@ function fillVoices() {
   }
 }
 async function refreshKeyInfo() {
-  $('keyinfo').textContent = apiKey ? 'Schlüssel ist eingetragen.' : 'Noch kein Schlüssel eingetragen. Bis dahin liest die App mit der Gerätestimme vor.';
-  try { $('prepinfo').dataset.n = await TTS.cacheCount(); $('prepinfo').textContent = `${$('prepinfo').dataset.n} Audios sind auf diesem Gerät gespeichert.`; } catch (e) {}
+  $('keyinfo').textContent = apiKey ? 'Schlüssel ist eingetragen. Dieses Gerät erzeugt seine Stimmen selbst.'
+    : shared?.voice ? 'Nicht nötig: Die Stimmen kommen aus der Klassen-Sammlung. Nur das Gerät, das die Liste pflegt, braucht hier einen Schlüssel.'
+      : 'Noch kein Schlüssel eingetragen. Bis dahin liest die App mit der Gerätestimme vor.';
+  if (!prepCtl) try { $('prepinfo').textContent = `${await TTS.cacheCount()} Aufnahmen sind auf diesem Gerät gespeichert. Danach geht das Abspielen sofort und ohne Internet.`; } catch (e) {}
   if (!apiKey) { $('quota').textContent = ''; return; }
   try {
     const q = await TTS.quota(apiKey);
@@ -536,7 +607,7 @@ $('loadVoices').onclick = async () => {
 let prepCtl = null;
 $('prepare').onclick = async () => {
   if (prepCtl) { prepCtl.abort(); return; }
-  if (!apiKey) return alert('Bitte zuerst den API-Schlüssel eintragen.');
+  if (!canPlay()) return alert('Es gibt noch keine Klassen-Sammlung. Ohne ElevenLabs-Schlüssel liest die Gerätestimme vor.');
   const c = cfg(), jobs = [];
   const seen = new Set();
   for (const w of S.words) for (const lang of ['de', 'en']) {
@@ -545,18 +616,19 @@ $('prepare').onclick = async () => {
   }
   if (!jobs.length) { $('prepinfo').textContent = 'Alles schon vorbereitet ✓'; return; }
   const chars = jobs.reduce((n, j) => n + TTS.speakText(j.text, j.lang).length, 0);
-  if (!confirm(`${jobs.length} Audios fehlen noch (ca. ${chars.toLocaleString('de-DE')} Zeichen bei ElevenLabs). Jetzt erzeugen?`)) return;
+  if (apiKey && !confirm(`${jobs.length} Audios fehlen noch (ca. ${chars.toLocaleString('de-DE')} Zeichen bei ElevenLabs). Jetzt erzeugen?`)) return;
   prepCtl = new AbortController();
   $('prepare').textContent = 'Abbrechen';
   try {
-    await TTS.ensureAll(jobs, c, (d, t) => $('prepinfo').textContent = `Erzeuge Audios: ${d} von ${t} …`, prepCtl.signal);
-    $('prepinfo').textContent = 'Fertig ✓ Alle Wörter sind vorbereitet.';
+    await TTS.ensureAll(jobs, c, (d, t) => $('prepinfo').textContent = `${apiKey ? 'Erzeuge' : 'Lade'} Aufnahmen: ${d} von ${t} …`, prepCtl.signal);
+    $('prepinfo').textContent = 'Fertig ✓ Alle Wörter sind auf dem Gerät.';
   } catch (e) {
-    $('prepinfo').textContent = e.name === 'AbortError' ? 'Abgebrochen. Schon erzeugte Audios bleiben gespeichert.' : 'Fehler: ' + e.message;
-  } finally { prepCtl = null; $('prepare').textContent = 'Alle Wörter vorbereiten'; refreshKeyInfo(); }
+    $('prepinfo').textContent = e.name === 'AbortError' ? 'Abgebrochen. Schon geladene Aufnahmen bleiben gespeichert.'
+      : e.code === 'NOPACK' ? 'Für einige Wörter gibt es noch keine Aufnahme. Die anderen sind gespeichert.' : 'Fehler: ' + e.message;
+  } finally { prepCtl = null; $('prepare').textContent = 'Alle Aufnahmen aufs Gerät laden'; setTimeout(refreshKeyInfo, 4000); }
 };
 $('clearCache').onclick = async () => {
-  if (!confirm('Alle gespeicherten Audios auf diesem Gerät löschen? Sie werden beim nächsten Abspielen neu erzeugt (kostet wieder Zeichen).')) return;
+  if (!confirm('Alle gespeicherten Aufnahmen auf diesem Gerät löschen? Sie werden beim nächsten Abspielen neu geladen.')) return;
   await TTS.cacheClear(); location.reload();
 };
 
@@ -650,8 +722,95 @@ $('impOk').onclick = () => {
   $('st').textContent = `${add.length} neue Wörter in der Liste`;
 };
 
+// ================= Name =================
+$('name').onchange = () => { S.set.name = $('name').value.trim().slice(0, 20); save(); greet(); };
+$('namedlg').addEventListener('close', () => {
+  const n = $('nameask').value.trim().slice(0, 20);
+  if (n) { S.set.name = n; save(); $('name').value = n; greet(); }
+});
+
+// ================= Veröffentlichen (Eltern-Gerät) =================
+const REPO = location.hostname.endsWith('.github.io') ? `${location.hostname.split('.')[0]}/${location.pathname.split('/')[1]}` : 'KeppesGit/Vokabeltrainer';
+$('ghtoken').value = ghToken;
+$('ghtoken').onchange = () => {
+  const k = pickKey($('ghtoken').value, /github_pat_[A-Za-z0-9_]{20,}|gh[pousr]_[A-Za-z0-9]{20,}/, 'GitHub-Schlüssel');
+  if (k === null) { $('ghtoken').value = ghToken; return; }
+  $('ghtoken').value = ghToken = k;
+  ghToken ? localStorage.setItem(LSGH, ghToken) : localStorage.removeItem(LSGH);
+  renderClassInfo();
+};
+async function gh(path, opts = {}) {
+  const r = await fetch('https://api.github.com' + path, { ...opts, headers: { Authorization: 'Bearer ' + ghToken, Accept: 'application/vnd.github+json', ...(opts.body ? { 'Content-Type': 'application/json' } : {}) } });
+  if (!r.ok) {
+    let m = 'GitHub-Fehler ' + r.status;
+    try { m += ': ' + (await r.json()).message; } catch (e) {}
+    const err = new Error(m); err.status = r.status; throw err;
+  }
+  return r.json();
+}
+const b64 = buf => { const u = new Uint8Array(buf); let s = ''; for (let i = 0; i < u.length; i += 0x8000) s += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000)); return btoa(s); };
+let pubBusy = false;
+$('publish').onclick = async () => {
+  if (pubBusy) return;
+  if (!ghToken) return alert('Bitte zuerst den GitHub-Schlüssel eintragen.');
+  if (!apiKey) return alert('Zum Veröffentlichen wird der ElevenLabs-Schlüssel gebraucht (Abschnitt „Eigene Stimmen“).');
+  if (!S.words.length) return alert('Die Liste ist leer.');
+  const info = $('pubinfo'), c = cfg();
+  pubBusy = true; $('publish').disabled = true;
+  try {
+    const items = new Map(); // Dateiname → {text, lang}
+    for (const w of S.words) for (const lang of ['de', 'en']) items.set(await TTS.packName(w[lang], lang, c), { text: w[lang], lang });
+    const missing = [];
+    for (const j of items.values()) if (!(await TTS.has(j.text, j.lang, c))) missing.push(j);
+    if (missing.length) {
+      const chars = missing.reduce((n, j) => n + TTS.speakText(j.text, j.lang).length, 0);
+      if (!confirm(`${missing.length} Aufnahmen fehlen noch (ca. ${chars.toLocaleString('de-DE')} Zeichen bei ElevenLabs). Jetzt erzeugen und veröffentlichen?`)) { info.textContent = ''; return; }
+      await TTS.ensureAll(missing, c, (d, t) => info.textContent = `Erzeuge Aufnahmen: ${d} von ${t} …`);
+    }
+    info.textContent = 'Verbinde mit GitHub …';
+    const me = await gh('/user');
+    const ref = await gh(`/repos/${REPO}/git/ref/heads/main`);
+    const head = await gh(`/repos/${REPO}/git/commits/${ref.object.sha}`);
+    const tree = await gh(`/repos/${REPO}/git/trees/${head.tree.sha}?recursive=1`);
+    const have = new Set(tree.tree.filter(t => t.path.startsWith('klasse/audio/')).map(t => t.path.slice('klasse/audio/'.length)));
+    const up = [...items.keys()].filter(n => !have.has(n));
+    const entries = [];
+    let done = 0, idx = 0;
+    async function worker() {
+      while (idx < up.length) {
+        const n = up[idx++], j = items.get(n);
+        const buf = await TTS.bytes(j.text, j.lang, c);
+        if (!buf) throw new Error(`Aufnahme für „${j.text}“ fehlt.`);
+        const blob = await gh(`/repos/${REPO}/git/blobs`, { method: 'POST', body: JSON.stringify({ content: b64(buf), encoding: 'base64' }) });
+        entries.push({ path: 'klasse/audio/' + n, mode: '100644', type: 'blob', sha: blob.sha });
+        info.textContent = `Lade Aufnahmen hoch: ${++done} von ${up.length} …`;
+      }
+    }
+    await Promise.all([worker(), worker(), worker(), worker()]);
+    let removed = 0;
+    for (const n of have) if (!items.has(n)) { entries.push({ path: 'klasse/audio/' + n, mode: '100644', type: 'blob', sha: null }); removed++; }
+    const liste = { app: 'vokabeln', updated: new Date().toISOString(), voice: { en: S.set.en, de: S.set.de },
+      words: S.words.map(w => ({ id: w.id, en: w.en, de: w.de })) };
+    entries.push({ path: 'klasse/liste.json', mode: '100644', type: 'blob', content: JSON.stringify(liste, null, 1) });
+    info.textContent = 'Speichere auf GitHub …';
+    const nt = await gh(`/repos/${REPO}/git/trees`, { method: 'POST', body: JSON.stringify({ base_tree: head.tree.sha, tree: entries }) });
+    const who = { name: me.login, email: `${me.id}+${me.login}@users.noreply.github.com`, date: new Date().toISOString() };
+    const cm = await gh(`/repos/${REPO}/git/commits`, { method: 'POST', body: JSON.stringify({ message: `Klassenliste: ${liste.words.length} Wörter`, tree: nt.sha, parents: [head.sha], author: who, committer: who }) });
+    await gh(`/repos/${REPO}/git/refs/heads/main`, { method: 'PATCH', body: JSON.stringify({ sha: cm.sha }) });
+    shared = liste; localStorage.setItem(LSSHARED, JSON.stringify(liste)); renderClassInfo();
+    info.textContent = `Veröffentlicht ✓ ${liste.words.length} Wörter, ${up.length} neue Aufnahmen${removed ? `, ${removed} alte entfernt` : ''}. In 1–2 Minuten haben es alle.`;
+  } catch (e) {
+    info.textContent = 'Fehler: ' + e.message + (e.status === 401 ? ' (GitHub-Schlüssel prüfen)' : e.status === 403 || e.status === 404 ? ' (Hat der GitHub-Schlüssel Schreibrechte für „Contents“ im Repository?)' : '');
+  } finally { pubBusy = false; $('publish').disabled = false; }
+};
+
 // ================= Start =================
-load().then(() => { initSettings(); renderLists(); bindSelection(); fillVoices(); renderStats(); greet(); });
-document.addEventListener('visibilitychange', () => { if (!document.hidden) { renderStats(); greet(); } });
+load().then(() => {
+  initSettings(); renderLists(); bindSelection(); fillVoices(); renderStats(); greet();
+  $('name').value = S.set.name; renderClassInfo();
+  if (!S.set.name) $('namedlg').showModal();
+  refreshShared(true);
+});
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { renderStats(); greet(); refreshShared(); } });
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 })();

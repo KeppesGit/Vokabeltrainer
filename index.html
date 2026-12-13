@@ -45,7 +45,7 @@
 <!-- ============ ABHÖREN ============ -->
 <section id="tab-play" class="tab">
   <div class="top">
-    <div class="hello" id="hello">Hi Leni!</div>
+    <div class="hello" id="hello">Hallo!</div>
     <div class="chips">
       <span class="chip" id="streak" title="Tage in Folge geübt"><svg class="i" aria-hidden="true"><use href="#i-flame"/></svg><b>0</b></span>
       <span class="chip" id="stars" title="Gesammelte Sterne"><svg class="i" aria-hidden="true"><use href="#i-star"/></svg><b>0</b></span>
@@ -84,7 +84,7 @@
   <table><tbody id="list"></tbody></table>
 
   <details id="arch"><summary>Archiv <small id="acnt"></small></summary>
-    <p class="hint">Diese Wörter kann Leni schon. Mit ↩ werden sie wieder abgefragt.</p>
+    <p class="hint">Diese Wörter kannst du schon. Mit ↩ werden sie wieder abgefragt.</p>
     <table><tbody id="alist"></tbody></table>
     <button id="aclear" class="sm">Alle zurückholen</button>
   </details>
@@ -132,8 +132,31 @@
     <label class="chk"><input id="twice" type="checkbox"> Antwort zweimal sagen</label>
   </details>
 
+  <details>
+    <summary>Name</summary>
+    <label><b>So begrüßt dich die App</b><input id="name" autocomplete="given-name" maxlength="20" placeholder="Vorname"></label>
+  </details>
+
   <details open>
-    <summary>Stimmen (ElevenLabs)</summary>
+    <summary>Klasse</summary>
+    <p class="hint" id="classinfo">Die Wortliste und die Aufnahmen kommen aus der gemeinsamen Klassen-Sammlung.</p>
+    <button id="prepare" class="wide">Alle Aufnahmen aufs Gerät laden</button>
+    <p class="hint" id="prepinfo">Danach geht das Abspielen sofort und auch ohne Internet.</p>
+    <button id="clearCache" class="sm">Gespeicherte Aufnahmen löschen</button>
+    <p class="hint">Stimmen: ElevenLabs</p>
+  </details>
+
+  <details id="pubbox">
+    <summary>Für Eltern: Liste veröffentlichen</summary>
+    <p class="hint">Nur auf dem Gerät, das die Liste pflegt. Veröffentlicht die Wortliste und alle Aufnahmen auf GitHub, damit die anderen Kinder sie bekommen. Dafür braucht es den ElevenLabs-Schlüssel (unten) und einen GitHub-Schlüssel.</p>
+    <label><b>GitHub-Schlüssel</b><input id="ghtoken" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…"></label>
+    <p class="hint">Unter github.com → Settings → Developer settings → Fine-grained tokens erstellen: nur das Repository „Vokabeltrainer“, Berechtigung „Contents: Read and write“. Der Schlüssel bleibt nur auf diesem Gerät. Ist er eingetragen, holt dieses Gerät die Liste nicht mehr von GitHub, sondern gibt sie vor.</p>
+    <button id="publish" class="wide">Für alle veröffentlichen</button>
+    <p class="hint" id="pubinfo" role="status"></p>
+  </details>
+
+  <details>
+    <summary>Eigene Stimmen (ElevenLabs)</summary>
     <p class="hint" id="keyinfo"></p>
     <label><b>API-Schlüssel</b><input id="key" type="password" autocomplete="off" spellcheck="false" placeholder="sk_…"></label>
     <p class="hint">Der Schlüssel bleibt nur auf diesem Gerät gespeichert. Er steht nicht in der Sicherungsdatei und nicht auf GitHub.</p>
@@ -156,13 +179,10 @@
     </fieldset>
     <p class="hint">Tipp: Deutsche Stimmen findest du bei ElevenLabs in der „Voice Library“ (Filter Sprache: Deutsch). Nach „Add to my voices“ erscheinen sie hier nach „Stimmen laden“.</p>
 
-    <button id="prepare" class="wide">Alle Wörter vorbereiten</button>
-    <p class="hint" id="prepinfo">Erzeugt jedes Wort einmal und speichert es auf dem Gerät. Danach geht das Abspielen sofort und auch ohne Internet.</p>
-    <button id="clearCache" class="sm">Gespeicherte Audios löschen</button>
   </details>
 
   <details>
-    <summary>Foto-Import (Claude)</summary>
+    <summary>Foto-Import (Claude, für Eltern)</summary>
     <p class="hint" id="ckeyinfo"></p>
     <label><b>Claude-API-Schlüssel</b><input id="ckey" type="password" autocomplete="off" spellcheck="false" placeholder="sk-ant-…"></label>
     <p class="hint">Den Schlüssel gibt es unter console.anthropic.com → „API Keys“ (eigenes Konto mit Guthaben, getrennt von claude.ai). Er bleibt nur auf diesem Gerät. Eine Heftseite kostet ungefähr 1–3 Cent.</p>
@@ -179,6 +199,15 @@
   <p class="hint">Auf dem iPhone: In Safari auf „Teilen“ und dann „Zum Home-Bildschirm“ tippen, dann gibt es ein eigenes App-Symbol.</p>
 </section>
 </main>
+
+<dialog id="namedlg">
+  <form method="dialog">
+    <h2>Hallo! Wie heißt du?</h2>
+    <p class="hint">Dein Name bleibt nur auf diesem Gerät.</p>
+    <label><b>Vorname</b><input id="nameask" autocomplete="given-name" maxlength="20" required></label>
+    <div class="ctl"><button value="ok" class="primary">Los geht’s</button></div>
+  </form>
+</dialog>
 
 <dialog id="dlg">
   <form method="dialog" id="dform">
