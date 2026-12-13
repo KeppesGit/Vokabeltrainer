@@ -874,5 +874,15 @@ load().then(() => {
   refreshShared(true);
 });
 document.addEventListener('visibilitychange', () => { if (!document.hidden) { renderStats(); greet(); refreshShared(); } });
-if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+if ('serviceWorker' in navigator && location.protocol === 'https:') {
+  // Kommt eine neue Version an, einmal neu laden – aber nicht mitten im Abhören.
+  const hadSW = !!navigator.serviceWorker.controller;
+  let reloaded = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (!hadSW || reloaded) return;
+    const go = () => { if (!sess && !live && !building) { reloaded = true; location.reload(); } else setTimeout(go, 5000); };
+    go();
+  });
+  navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(r => r.update()).catch(() => {});
+}
 })();
