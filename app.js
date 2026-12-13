@@ -513,5 +513,5 @@ $('restore').onchange = async () => {
 
 // ================= Start =================
 load().then(() => { initSettings(); renderLists(); bindSelection(); fillVoices(); });
-if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js');
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 })();
