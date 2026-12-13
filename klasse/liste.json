@@ -1,0 +1,5560 @@
+{
+ "app": "vokabeln",
+ "updated": "2026-12-13T23:06:57.980Z",
+ "voice": {
+  "en": {
+   "voice": "Xb7hH8MSUJpSbSDYk0k2",
+   "model": "eleven_multilingual_v2",
+   "speed": 0.9
+  },
+  "de": {
+   "voice": "Xb7hH8MSUJpSbSDYk0k2",
+   "model": "eleven_turbo_v2_5",
+   "speed": 1
+  }
+ },
+ "audio": {
+  "d17ea7b41849a12fb823c556.mp3": [
+   "bmxmge2r4.dat",
+   0,
+   9421
+  ],
+  "432a123a4e42980247032b6e.mp3": [
+   "bmxmge2r4.dat",
+   9421,
+   3779
+  ],
+  "8790176b50ad51e205a10004.mp3": [
+   "bmxmge2r4.dat",
+   13200,
+   6809
+  ],
+  "df3b8e6c5ccdf128496c5911.mp3": [
+   "bmxmge2r4.dat",
+   20009,
+   3674
+  ],
+  "bcf1e1269ca0565ddc305e4e.mp3": [
+   "bmxmge2r4.dat",
+   23683,
+   6286
+  ],
+  "0fe11cb32e2f68545feca9f7.mp3": [
+   "bmxmge2r4.dat",
+   29969,
+   3779
+  ],
+  "ec88584a93884b95c38e645a.mp3": [
+   "bmxmge2r4.dat",
+   33748,
+   3988
+  ],
+  "22409f3f52f4a3f9f4e06e32.mp3": [
+   "bmxmge2r4.dat",
+   37736,
+   4406
+  ],
+  "6928b727bb775d258325e8db.mp3": [
+   "bmxmge2r4.dat",
+   42142,
+   3674
+  ],
+  "ffb2bc93fdcf856dd0e96d08.mp3": [
+   "bmxmge2r4.dat",
+   45816,
+   4197
+  ],
+  "9c8a211663d0bb27bac02e88.mp3": [
+   "bmxmge2r4.dat",
+   50013,
+   7749
+  ],
+  "c9467d1e6c03bfe7ba3fda57.mp3": [
+   "bmxmge2r4.dat",
+   57762,
+   3674
+  ],
+  "b2fff100e27bd9b037011bf9.mp3": [
+   "bmxmge2r4.dat",
+   61436,
+   3047
+  ],
+  "88a0b3ce19889ccbaa916613.mp3": [
+   "bmxmge2r4.dat",
+   64483,
+   6286
+  ],
+  "cc8500ebf8a67c3d46c43599.mp3": [
+   "bmxmge2r4.dat",
+   70769,
+   6077
+  ],
+  "f14effdf07ac48da164fddeb.mp3": [
+   "bmxmge2r4.dat",
+   76846,
+   7958
+  ],
+  "05c6a7c2f4215e717aac440c.mp3": [
+   "bmxmge2r4.dat",
+   84804,
+   2943
+  ],
+  "c8ed72be7850832936d8309a.mp3": [
+   "bmxmge2r4.dat",
+   87747,
+   4615
+  ],
+  "8bb91eceb2f1494378e14725.mp3": [
+   "bmxmge2r4.dat",
+   92362,
+   5346
+  ],
+  "4a2b78ec6f0ebd9a11b896c2.mp3": [
+   "bmxmge2r4.dat",
+   97708,
+   6286
+  ],
+  "dde8e521b165feeb76f16c0e.mp3": [
+   "bmxmge2r4.dat",
+   103994,
+   5450
+  ],
+  "340c1c65e3b9b832d42c36a6.mp3": [
+   "bmxmge2r4.dat",
+   109444,
+   4928
+  ],
+  "3657d2b7196db234d9a77e3b.mp3": [
+   "bmxmge2r4.dat",
+   114372,
+   5137
+  ],
+  "90ec4b8b8d804ec1a0c80050.mp3": [
+   "bmxmge2r4.dat",
+   119509,
+   5137
+  ],
+  "f0d429a4f7d4d49d08163f70.mp3": [
+   "bmxmge2r4.dat",
+   124646,
+   5346
+  ],
+  "6aa9942e420ed1ffbf59581e.mp3": [
+   "bmxmge2r4.dat",
+   129992,
+   5450
+  ],
+  "cd87425e389f8787e4200a23.mp3": [
+   "bmxmge2r4.dat",
+   135442,
+   5137
+  ],
+  "f82609970e112fee035463de.mp3": [
+   "bmxmge2r4.dat",
+   140579,
+   5659
+  ],
+  "5e2f362ed25cc709abd679fd.mp3": [
+   "bmxmge2r4.dat",
+   146238,
+   3674
+  ],
+  "e62d8c603737f066bb3f7d7d.mp3": [
+   "bmxmge2r4.dat",
+   149912,
+   6077
+  ],
+  "d47b5fac16bcaff846e16517.mp3": [
+   "bmxmge2r4.dat",
+   155989,
+   4928
+  ],
+  "0ba80de81dcd54bf94f73388.mp3": [
+   "bmxmge2r4.dat",
+   160917,
+   4615
+  ],
+  "7264dcc837e248e55c59b308.mp3": [
+   "bmxmge2r4.dat",
+   165532,
+   7331
+  ],
+  "6b0eb22af202f0eeff0d14b6.mp3": [
+   "bmxmge2r4.dat",
+   172863,
+   6286
+  ],
+  "75aaf508a84b004f2b523eb6.mp3": [
+   "bmxmge2r4.dat",
+   179149,
+   4719
+  ],
+  "76a0413695b2178d07657acd.mp3": [
+   "bmxmge2r4.dat",
+   183868,
+   3779
+  ],
+  "d3f18c9b636657220b6aa4f7.mp3": [
+   "bmxmge2r4.dat",
+   187647,
+   5346
+  ],
+  "258aa350e94b51e9d7cde314.mp3": [
+   "bmxmge2r4.dat",
+   192993,
+   5450
+  ],
+  "377fabc01cf62ac8c365fda5.mp3": [
+   "bmxmge2r4.dat",
+   198443,
+   5450
+  ],
+  "16bed304af51549c517f1d3a.mp3": [
+   "bmxmge2r4.dat",
+   203893,
+   7331
+  ],
+  "e1ba7c6915d3e7f1aa79a907.mp3": [
+   "bmxmge2r4.dat",
+   211224,
+   5868
+  ],
+  "5ac637a99f55555760ab9094.mp3": [
+   "bmxmge2r4.dat",
+   217092,
+   6809
+  ],
+  "a881b6994860ae3a8d289feb.mp3": [
+   "bmxmge2r4.dat",
+   223901,
+   6077
+  ],
+  "1b649c5139b831a3247413a3.mp3": [
+   "bmxmge2r4.dat",
+   229978,
+   6600
+  ],
+  "16a1d756201a6ab2d49103ea.mp3": [
+   "bmxmge2r4.dat",
+   236578,
+   4615
+  ],
+  "b0c0a9da17310ca2e9766739.mp3": [
+   "bmxmge2r4.dat",
+   241193,
+   6809
+  ],
+  "cf7975b9ff3213c118a2f4a5.mp3": [
+   "bmxmge2r4.dat",
+   248002,
+   3047
+  ],
+  "c793c97fb818e323ae5c93de.mp3": [
+   "bmxmge2r4.dat",
+   251049,
+   4197
+  ],
+  "015a3a25479430a177ead8b3.mp3": [
+   "bmxmge2r4.dat",
+   255246,
+   3674
+  ],
+  "727086c0ee55df4cde532e06.mp3": [
+   "bmxmge2r4.dat",
+   258920,
+   4928
+  ],
+  "8cf0e8789f2cf0a9f65bb836.mp3": [
+   "bmxmge2r4.dat",
+   263848,
+   5137
+  ],
+  "0ed8df8bfeb81e2aaf39a92b.mp3": [
+   "bmxmge2r4.dat",
+   268985,
+   5137
+  ],
+  "7450ca9b03fb3f1c1e095cba.mp3": [
+   "bmxmge2r4.dat",
+   274122,
+   3779
+  ],
+  "760bccd889db938205664e81.mp3": [
+   "bmxmge2r4.dat",
+   277901,
+   3674
+  ],
+  "0f4140709e6b8710be2a5dfe.mp3": [
+   "bmxmge2r4.dat",
+   281575,
+   3779
+  ],
+  "2fca89048d9acb3c06e571a0.mp3": [
+   "bmxmge2r4.dat",
+   285354,
+   3674
+  ],
+  "26321c81eccd7ef3a4df8cec.mp3": [
+   "bmxmge2r4.dat",
+   289028,
+   2943
+  ],
+  "b7baa3f8c93bcc9fae582785.mp3": [
+   "bmxmge2r4.dat",
+   291971,
+   3465
+  ],
+  "3906a48537ec09ccf8008d14.mp3": [
+   "bmxmge2r4.dat",
+   295436,
+   8794
+  ],
+  "325039c81ec81e623a3f693b.mp3": [
+   "bmxmge2r4.dat",
+   304230,
+   3674
+  ],
+  "8fbe5fa9c3aef0cd8556dd2f.mp3": [
+   "bmxmge2r4.dat",
+   307904,
+   5659
+  ],
+  "ec63b08da79a6924e4950f32.mp3": [
+   "bmxmge2r4.dat",
+   313563,
+   2943
+  ],
+  "b5a1a0fe54b5ff84e0cb5fab.mp3": [
+   "bmxmge2r4.dat",
+   316506,
+   5659
+  ],
+  "59457acf5d65a223d69e738c.mp3": [
+   "bmxmge2r4.dat",
+   322165,
+   4406
+  ],
+  "1d63348289c439755915e0c4.mp3": [
+   "bmxmge2r4.dat",
+   326571,
+   6077
+  ],
+  "3f01eefb0377641b46e56cc3.mp3": [
+   "bmxmge2r4.dat",
+   332648,
+   5659
+  ],
+  "22695591e6c1efe104a70eec.mp3": [
+   "bmxmge2r4.dat",
+   338307,
+   3047
+  ],
+  "d1dde9373f4c403597269ab5.mp3": [
+   "bmxmge2r4.dat",
+   341354,
+   3988
+  ],
+  "3fce3212b500daef735a598d.mp3": [
+   "bmxmge2r4.dat",
+   345342,
+   3256
+  ],
+  "60551925f5bc0f551840dfc0.mp3": [
+   "bmxmge2r4.dat",
+   348598,
+   2734
+  ],
+  "dcfacee430ec1fb33438d4c4.mp3": [
+   "bmxmge2r4.dat",
+   351332,
+   3047
+  ],
+  "058b56efeff6602dcdfe9476.mp3": [
+   "bmxmge2r4.dat",
+   354379,
+   3465
+  ],
+  "ea338bb68b045ab39cf9cf12.mp3": [
+   "bmxmge2r4.dat",
+   357844,
+   4928
+  ],
+  "e4a1973fa868749012b0fb1b.mp3": [
+   "bmxmge2r4.dat",
+   362772,
+   3674
+  ],
+  "f9b96acc8d42283c21a7c057.mp3": [
+   "bmxmge2r4.dat",
+   366446,
+   3256
+  ],
+  "3b3c1df1ab70790595405e84.mp3": [
+   "bmxmge2r4.dat",
+   369702,
+   4197
+  ],
+  "944dfef56a148d4a364fa79e.mp3": [
+   "bmxmge2r4.dat",
+   373899,
+   3047
+  ],
+  "395de64cf6320124989a1f5e.mp3": [
+   "bmxmge2r4.dat",
+   376946,
+   4615
+  ],
+  "09d8d80f8a453ea789cef994.mp3": [
+   "bmxmge2r4.dat",
+   381561,
+   4928
+  ],
+  "b541ed16f3f0d7f73c5b9174.mp3": [
+   "bmxmge2r4.dat",
+   386489,
+   3674
+  ],
+  "0b26dbd6bbc6ffae7f8ba2e4.mp3": [
+   "bmxmge2r4.dat",
+   390163,
+   3674
+  ],
+  "1e8a8f2bbe3aa68902df3748.mp3": [
+   "bmxmge2r4.dat",
+   393837,
+   5137
+  ],
+  "df5128e92ec7fba14c29ed1c.mp3": [
+   "bmxmge2r4.dat",
+   398974,
+   17780
+  ],
+  "e05597cef1f19b61709cf989.mp3": [
+   "bmxmge2r4.dat",
+   416754,
+   4406
+  ],
+  "255a442b86381f79dbcdd7f6.mp3": [
+   "bmxmge2r4.dat",
+   421160,
+   2107
+  ],
+  "62b4b50a104429050cb577e5.mp3": [
+   "bmxmge2r4.dat",
+   423267,
+   3047
+  ],
+  "403495ce162b0f33deb61494.mp3": [
+   "bmxmge2r4.dat",
+   426314,
+   2734
+  ],
+  "e27568cba27857e4ec2df2fb.mp3": [
+   "bmxmge2r4.dat",
+   429048,
+   3256
+  ],
+  "bc5ef667509bb63ca94ef3da.mp3": [
+   "bmxmge2r4.dat",
+   432304,
+   2734
+  ],
+  "4c8ff5076c1ea2efa725469c.mp3": [
+   "bmxmge2r4.dat",
+   435038,
+   4719
+  ],
+  "2d5bfb58ab0bc47608f68dbc.mp3": [
+   "bmxmge2r4.dat",
+   439757,
+   2525
+  ],
+  "3acef545b4207332d411af37.mp3": [
+   "bmxmge2r4.dat",
+   442282,
+   3465
+  ],
+  "fed9e66798298a89e07589a3.mp3": [
+   "bmxmge2r4.dat",
+   445747,
+   2316
+  ],
+  "d1219658034576c0a000af96.mp3": [
+   "bmxmge2r4.dat",
+   448063,
+   3988
+  ],
+  "05edd62cd061b479a0eb2cf6.mp3": [
+   "bmxmge2r4.dat",
+   452051,
+   2525
+  ],
+  "77320ba1a7f364209c7fac8a.mp3": [
+   "bmxmge2r4.dat",
+   454576,
+   2943
+  ],
+  "45f52b11f7230445a4ac5548.mp3": [
+   "bmxmge2r4.dat",
+   457519,
+   2943
+  ],
+  "3097903af6faa3ab8a1885f4.mp3": [
+   "bmxmge2r4.dat",
+   460462,
+   3779
+  ],
+  "1a193b52ffd1973d5d0c46df.mp3": [
+   "bmxmge2r4.dat",
+   464241,
+   2002
+  ],
+  "330a2ccaa620ef5ccd43ca48.mp3": [
+   "bmxmge2r4.dat",
+   466243,
+   3465
+  ],
+  "7d92922a4630299ae0a3731f.mp3": [
+   "bmxmge2r4.dat",
+   469708,
+   2316
+  ],
+  "af2080f6e51271e43fa00214.mp3": [
+   "bmxmge2r4.dat",
+   472024,
+   3779
+  ],
+  "f9f1109e28f280c335c9bfe2.mp3": [
+   "bmxmge2r4.dat",
+   475803,
+   2525
+  ],
+  "df85765afbc84f73c18454a3.mp3": [
+   "bmxmge2r4.dat",
+   478328,
+   4406
+  ],
+  "e03d05481e7d062670a31319.mp3": [
+   "bmxmge2r4.dat",
+   482734,
+   2002
+  ],
+  "7b6780881f8820149fd2f2cc.mp3": [
+   "bmxmge2r4.dat",
+   484736,
+   3988
+  ],
+  "63d27dc6530161242dc0ddec.mp3": [
+   "bmxmge2r4.dat",
+   488724,
+   2525
+  ],
+  "c7d332fea111b2bd04fb7107.mp3": [
+   "bmxmge2r4.dat",
+   491249,
+   3256
+  ],
+  "9f41b19b528d00c9c45a8a0f.mp3": [
+   "bmxmge2r4.dat",
+   494505,
+   2525
+  ],
+  "8d8452457908042242174591.mp3": [
+   "bmxmge2r4.dat",
+   497030,
+   3465
+  ],
+  "8e8c0195ddb9e1d2749e89bb.mp3": [
+   "bmxmge2r4.dat",
+   500495,
+   2734
+  ],
+  "b785b19443db34c1f68a6de0.mp3": [
+   "bmxmge2r4.dat",
+   503229,
+   4197
+  ],
+  "a3dfe5415edcc0f479917a2a.mp3": [
+   "bmxmge2r4.dat",
+   507426,
+   4197
+  ],
+  "7a51528779086bd5ee554e0f.mp3": [
+   "bmxmge2r4.dat",
+   511623,
+   3988
+  ],
+  "3c262ab5002574168783f691.mp3": [
+   "bmxmge2r4.dat",
+   515611,
+   2734
+  ],
+  "04094af6a15e43481097f2bf.mp3": [
+   "bmxmge2r4.dat",
+   518345,
+   3047
+  ],
+  "5db7bae83f09467d67cd1352.mp3": [
+   "bmxmge2r4.dat",
+   521392,
+   2525
+  ],
+  "328522ceb3fc6c98dcc1ab03.mp3": [
+   "bmxmge2r4.dat",
+   523917,
+   3465
+  ],
+  "94372c7ed0bea52f35827409.mp3": [
+   "bmxmge2r4.dat",
+   527382,
+   2734
+  ],
+  "28c92d10878fa4623f87fbd4.mp3": [
+   "bmxmge2r4.dat",
+   530116,
+   3988
+  ],
+  "8b250df5b8839d4f21423449.mp3": [
+   "bmxmge2r4.dat",
+   534104,
+   3674
+  ],
+  "a692f1d956cc268d5b3f0d26.mp3": [
+   "bmxmge2r4.dat",
+   537778,
+   3779
+  ],
+  "c06f5f0071cd72addbf03737.mp3": [
+   "bmxmge2r4.dat",
+   541557,
+   2734
+  ],
+  "661b446ad28bae81118d5ffd.mp3": [
+   "bmxmge2r4.dat",
+   544291,
+   3674
+  ],
+  "024cfcae35096937dae9bd05.mp3": [
+   "bmxmge2r4.dat",
+   547965,
+   3047
+  ],
+  "abbc39a46f312e4d04370892.mp3": [
+   "bmxmge2r4.dat",
+   551012,
+   4719
+  ],
+  "a42483f123287560c77ab07d.mp3": [
+   "bmxmge2r4.dat",
+   555731,
+   3047
+  ],
+  "b5705203fe1378aa1044d193.mp3": [
+   "bmxmge2r4.dat",
+   558778,
+   3988
+  ],
+  "f5c0505993802f963661a754.mp3": [
+   "bmxmge2r4.dat",
+   562766,
+   4615
+  ],
+  "00762892aa1fafcfdeb46603.mp3": [
+   "bmxmge2r4.dat",
+   567381,
+   4615
+  ],
+  "b9c285b820b3f3d3979227f4.mp3": [
+   "bmxmge2r4.dat",
+   571996,
+   3988
+  ],
+  "d6bbd0bac9c8494548d79360.mp3": [
+   "bmxmge2r4.dat",
+   575984,
+   4197
+  ],
+  "b18f0b75f083701fe2e590d6.mp3": [
+   "bmxmge2r4.dat",
+   580181,
+   5868
+  ],
+  "9ff9be6169e155f34c84b5c8.mp3": [
+   "bmxmge2r4.dat",
+   586049,
+   4197
+  ],
+  "3ee6e6c3388c634ed3086c67.mp3": [
+   "bmxmge2r4.dat",
+   590246,
+   3988
+  ],
+  "dc12d071cc59a7a9436ae7c0.mp3": [
+   "bmxmge2r4.dat",
+   594234,
+   3779
+  ],
+  "68658040b56f615b9c027372.mp3": [
+   "bmxmge2r4.dat",
+   598013,
+   7958
+  ],
+  "fe319992ecf0957bce366abd.mp3": [
+   "bmxmge2r4.dat",
+   605971,
+   5137
+  ],
+  "600584a56520ca2db50fbc69.mp3": [
+   "bmxmge2r4.dat",
+   611108,
+   2734
+  ],
+  "1032e492f0849e1fbbf2f33b.mp3": [
+   "bmxmge2r4.dat",
+   613842,
+   3674
+  ],
+  "d370db6006f3a25b70ceb9cf.mp3": [
+   "bmxmge2r4.dat",
+   617516,
+   2107
+  ],
+  "b9f91846c0b4fd52568c670e.mp3": [
+   "bmxmge2r4.dat",
+   619623,
+   4406
+  ],
+  "23eef2e4f5b2a42d5e5a56ef.mp3": [
+   "bmxmge2r4.dat",
+   624029,
+   4406
+  ],
+  "95aa3cdad8c10a198889fd58.mp3": [
+   "bmxmge2r4.dat",
+   628435,
+   3779
+  ],
+  "d79a1bdb3bfa40f359a959c8.mp3": [
+   "bmxmge2r4.dat",
+   632214,
+   5450
+  ],
+  "dd1d65c8edd52d28e0b0e89c.mp3": [
+   "bmxmge2r4.dat",
+   637664,
+   4719
+  ],
+  "006a0017841f11e0d95e415a.mp3": [
+   "bmxmge2r4.dat",
+   642383,
+   2525
+  ],
+  "64a574cb06b2b734b7dbc5ee.mp3": [
+   "bmxmge2r4.dat",
+   644908,
+   3256
+  ],
+  "33e44e5d898c254a55d08a86.mp3": [
+   "bmxmge2r4.dat",
+   648164,
+   2943
+  ],
+  "9484b87598a3e76eb319721b.mp3": [
+   "bmxmge2r4.dat",
+   651107,
+   4615
+  ],
+  "e3332fa408b6bc7d65dbef05.mp3": [
+   "bmxmge2r4.dat",
+   655722,
+   6286
+  ],
+  "cc160816fe1a1fd7edcbe66e.mp3": [
+   "bmxmge2r4.dat",
+   662008,
+   3256
+  ],
+  "a5684389339682f82bef9f0c.mp3": [
+   "bmxmge2r4.dat",
+   665264,
+   3256
+  ],
+  "f33caea78f15c1be17996cf6.mp3": [
+   "bmxmge2r4.dat",
+   668520,
+   4928
+  ],
+  "836d422df59024dd33e1980a.mp3": [
+   "bmxmge2r4.dat",
+   673448,
+   2525
+  ],
+  "6a9c649bbc69643785b8fe65.mp3": [
+   "bmxmge2r4.dat",
+   675973,
+   3674
+  ],
+  "5af6ec82f6a7a6a9d5768930.mp3": [
+   "bmxmge2r4.dat",
+   679647,
+   2943
+  ],
+  "cfe48f323fe3bdcd60128bd8.mp3": [
+   "bmxmge2r4.dat",
+   682590,
+   3465
+  ],
+  "42bc48db391089bd3dcd173f.mp3": [
+   "bmxmge2r4.dat",
+   686055,
+   4406
+  ],
+  "16ada295e44225f1ec1cc28f.mp3": [
+   "bmxmge2r4.dat",
+   690461,
+   4406
+  ],
+  "550c54d4efebbd5d1d8d0beb.mp3": [
+   "bmxmge2r4.dat",
+   694867,
+   3988
+  ],
+  "a09bb49c3831308799204866.mp3": [
+   "bmxmge2r4.dat",
+   698855,
+   4615
+  ],
+  "d98c2d6aff86b2ff2c2d84d7.mp3": [
+   "bmxmge2r4.dat",
+   703470,
+   2525
+  ],
+  "d044605eebfcbade39246a28.mp3": [
+   "bmxmge2r4.dat",
+   705995,
+   4719
+  ],
+  "90800a460f3567f7541367ea.mp3": [
+   "bmxmge2r4.dat",
+   710714,
+   4615
+  ],
+  "08bbd64bd15b9fbf0d7a5c10.mp3": [
+   "bmxmge2r4.dat",
+   715329,
+   4928
+  ],
+  "0429e899e0f4794b8430eb45.mp3": [
+   "bmxmge2r4.dat",
+   720257,
+   3988
+  ],
+  "14e4a0c8349a63e85a24b4f0.mp3": [
+   "bmxmge2r4.dat",
+   724245,
+   5346
+  ],
+  "2579027c45ed4eb6eba2cbbd.mp3": [
+   "bmxmge2r4.dat",
+   729591,
+   2525
+  ],
+  "b5c4b4f2ae9993d1ee393b90.mp3": [
+   "bmxmge2r4.dat",
+   732116,
+   5659
+  ],
+  "ce5148e067a2fe75c559899a.mp3": [
+   "bmxmge2r4.dat",
+   737775,
+   5868
+  ],
+  "991d35af4d3d80c48f2f84f0.mp3": [
+   "bmxmge2r4.dat",
+   743643,
+   4719
+  ],
+  "0039cefe273f130750fc07bc.mp3": [
+   "bmxmge2r4.dat",
+   748362,
+   2525
+  ],
+  "6e5acb3355b39c0ade8ea459.mp3": [
+   "bmxmge2r4.dat",
+   750887,
+   3779
+  ],
+  "8ad66472eb81c601f580975d.mp3": [
+   "bmxmge2r4.dat",
+   754666,
+   2316
+  ],
+  "57f453d63bc8bea817fe4f59.mp3": [
+   "bmxmge2r4.dat",
+   756982,
+   4928
+  ],
+  "254adbcd41012041160025fc.mp3": [
+   "bmxmge2r4.dat",
+   761910,
+   3047
+  ],
+  "975690ef10932c7ceb0db9fa.mp3": [
+   "bmxmge2r4.dat",
+   764957,
+   3988
+  ],
+  "05da5a90f23262a1832301df.mp3": [
+   "bmxmge2r4.dat",
+   768945,
+   3047
+  ],
+  "11ebaadfac196a606f8a978a.mp3": [
+   "bmxmge2r4.dat",
+   771992,
+   4197
+  ],
+  "c2bf2a67464d5b24e199c423.mp3": [
+   "bmxmge2r4.dat",
+   776189,
+   3779
+  ],
+  "192cf652be744830b3bbacba.mp3": [
+   "bmxmge2r4.dat",
+   779968,
+   3988
+  ],
+  "364ba5253916902fe9677882.mp3": [
+   "bmxmge2r4.dat",
+   783956,
+   2316
+  ],
+  "68be5e27c3cbceb485404571.mp3": [
+   "bmxmge2r4.dat",
+   786272,
+   4197
+  ],
+  "876d274bc9b4693cc200077a.mp3": [
+   "bmxmge2r4.dat",
+   790469,
+   3674
+  ],
+  "5bb56d5c6763eacb03394710.mp3": [
+   "bmxmge2r4.dat",
+   794143,
+   4197
+  ],
+  "ae09a65e9cb6ab5ff16988d1.mp3": [
+   "bmxmge2r4.dat",
+   798340,
+   3465
+  ],
+  "ef7cf8c8de8e5f065a67af2a.mp3": [
+   "bmxmge2r4.dat",
+   801805,
+   3465
+  ],
+  "3f7b19eb057df620c11f8324.mp3": [
+   "bmxmge2r4.dat",
+   805270,
+   3779
+  ],
+  "ff95a0599a172ccaed2a8314.mp3": [
+   "bmxmge2r4.dat",
+   809049,
+   3674
+  ],
+  "40759f4a096ca115f12e4031.mp3": [
+   "bmxmge2r4.dat",
+   812723,
+   4197
+  ],
+  "c1b1e34da4bd30f3611caeec.mp3": [
+   "bmxmge2r4.dat",
+   816920,
+   2943
+  ],
+  "3016f6c6c27091b79818a5c8.mp3": [
+   "bmxmge2r4.dat",
+   819863,
+   4197
+  ],
+  "3604b9c2303f08a6c057faa9.mp3": [
+   "bmxmge2r4.dat",
+   824060,
+   2943
+  ],
+  "22bd2ae469f819dd925dceb4.mp3": [
+   "bmxmge2r4.dat",
+   827003,
+   4719
+  ],
+  "e35a7156bb102b384189ed08.mp3": [
+   "bmxmge2r4.dat",
+   831722,
+   5868
+  ],
+  "1322165f1f00fa62919e8548.mp3": [
+   "bmxmge2r4.dat",
+   837590,
+   4719
+  ],
+  "f5599a39cdaa4e4b482a7dac.mp3": [
+   "bmxmge2r4.dat",
+   842309,
+   3779
+  ],
+  "baa3976957b81a6df420cdfe.mp3": [
+   "bmxmge2r4.dat",
+   846088,
+   2943
+  ],
+  "6b31ff921840c6f3cef1b91e.mp3": [
+   "bmxmge2r4.dat",
+   849031,
+   5137
+  ],
+  "d7f776e6cbe7c86d1959fe64.mp3": [
+   "bmxmge2r4.dat",
+   854168,
+   5868
+  ],
+  "02657f5dd4ad82cac685d453.mp3": [
+   "bmxmge2r4.dat",
+   860036,
+   2734
+  ],
+  "1962dbd5de6e5ad24882b55e.mp3": [
+   "bmxmge2r4.dat",
+   862770,
+   2943
+  ],
+  "33178abf55ee595f159f2e4b.mp3": [
+   "bmxmge2r4.dat",
+   865713,
+   3465
+  ],
+  "ca878bef54b3e7cf7a044c0e.mp3": [
+   "bmxmge2r4.dat",
+   869178,
+   3779
+  ],
+  "29968745f6f4c465dbbd763d.mp3": [
+   "bmxmge2r4.dat",
+   872957,
+   3988
+  ],
+  "b116acdd313258535542c684.mp3": [
+   "bmxmge2r4.dat",
+   876945,
+   3674
+  ],
+  "3d56fde69da69d43b514adf7.mp3": [
+   "bmxmge2r4.dat",
+   880619,
+   2734
+  ],
+  "04e1fa7438350a3456063373.mp3": [
+   "bmxmge2r4.dat",
+   883353,
+   3988
+  ],
+  "10820b6de7cf371615d2df11.mp3": [
+   "bmxmge2r4.dat",
+   887341,
+   3988
+  ],
+  "df975ea754088b2ae5bf005f.mp3": [
+   "bmxmge2r4.dat",
+   891329,
+   3465
+  ],
+  "997545a562b7876f49e74e10.mp3": [
+   "bmxmge2r4.dat",
+   894794,
+   3988
+  ],
+  "4ae607194129a59257eb61e6.mp3": [
+   "bmxmge2r4.dat",
+   898782,
+   3465
+  ],
+  "8cbaf7717a8591545b2a5a6c.mp3": [
+   "bmxmge2r4.dat",
+   902247,
+   2525
+  ],
+  "ebe1cbd7419db32da1d35a3e.mp3": [
+   "bmxmge2r4.dat",
+   904772,
+   4406
+  ],
+  "b0e6a2e940061e3b3a32187a.mp3": [
+   "bmxmge2r4.dat",
+   909178,
+   3465
+  ],
+  "6117435383b677b022487942.mp3": [
+   "bmxmge2r4.dat",
+   912643,
+   3988
+  ],
+  "5e3c6e11fe0272217e343c84.mp3": [
+   "bmxmge2r4.dat",
+   916631,
+   2943
+  ],
+  "61b4e72c7e3186750e09fdf0.mp3": [
+   "bmxmge2r4.dat",
+   919574,
+   3779
+  ],
+  "aa631ec49523475d10fe7c02.mp3": [
+   "bmxmge2r4.dat",
+   923353,
+   2525
+  ],
+  "a081f7030e7ea3de5875e671.mp3": [
+   "bmxmge2r4.dat",
+   925878,
+   4928
+  ],
+  "6b93239bb25275c9ada8651a.mp3": [
+   "bmxmge2r4.dat",
+   930806,
+   3465
+  ],
+  "e5e96ba98543ca9219888113.mp3": [
+   "bmxmge2r4.dat",
+   934271,
+   4928
+  ],
+  "b14583b45e85f42ab895cd76.mp3": [
+   "bmxmge2r4.dat",
+   939199,
+   4615
+  ],
+  "81f8bd860c57e72502138867.mp3": [
+   "bmxmge2r4.dat",
+   943814,
+   5137
+  ],
+  "50210aa02081ed1c65873156.mp3": [
+   "bmxmge2r4.dat",
+   948951,
+   6391
+  ],
+  "d757ba2ed5c3fd61f8fd69f2.mp3": [
+   "bmxmge2r4.dat",
+   955342,
+   3674
+  ],
+  "27005d68d6665bc971b323d4.mp3": [
+   "bmxmge2r4.dat",
+   959016,
+   4719
+  ],
+  "2fd526d12b0794b27b416763.mp3": [
+   "bmxmge2r4.dat",
+   963735,
+   3779
+  ],
+  "9ab0f4afbe6d62302fdd1a33.mp3": [
+   "bmxmge2r4.dat",
+   967514,
+   3256
+  ],
+  "5b2ae25a38d0b13eae2bbb61.mp3": [
+   "bmxmge2r4.dat",
+   970770,
+   3674
+  ],
+  "c111e5a3e0b3b380fe895bef.mp3": [
+   "bmxmge2r4.dat",
+   974444,
+   3674
+  ],
+  "d0510bc142da3f3da2b56b81.mp3": [
+   "bmxmge2r4.dat",
+   978118,
+   3779
+  ],
+  "c565f311f3ae7e729ad7b09c.mp3": [
+   "bmxmge2r4.dat",
+   981897,
+   4406
+  ],
+  "eb6cddcc2b7451c7fa39d142.mp3": [
+   "bmxmge2r4.dat",
+   986303,
+   3465
+  ],
+  "7b8d63bcd882ae06dffd3448.mp3": [
+   "bmxmge2r4.dat",
+   989768,
+   4197
+  ],
+  "c3448902f619cd159cf563c2.mp3": [
+   "bmxmge2r4.dat",
+   993965,
+   5346
+  ],
+  "53ab73302922e7362815008c.mp3": [
+   "bmxmge2r4.dat",
+   999311,
+   3988
+  ],
+  "09163d72bdb9820f890768fd.mp3": [
+   "bmxmge2r4.dat",
+   1003299,
+   2525
+  ],
+  "72b2ace432b6eb712138ef68.mp3": [
+   "bmxmge2r4.dat",
+   1005824,
+   4406
+  ],
+  "e553bb581821e617d3cc0764.mp3": [
+   "bmxmge2r4.dat",
+   1010230,
+   4615
+  ],
+  "45c0ed4006577670d55aaa77.mp3": [
+   "bmxmge2r4.dat",
+   1014845,
+   4197
+  ],
+  "9cc6e013d955ac74a138ff21.mp3": [
+   "bmxmge2r4.dat",
+   1019042,
+   2316
+  ],
+  "512d9c5fa3420cdad1f86ca2.mp3": [
+   "bmxmge2r4.dat",
+   1021358,
+   2943
+  ],
+  "db3bffcb977f8bb62d63a9e5.mp3": [
+   "bmxmge2r4.dat",
+   1024301,
+   4406
+  ],
+  "24b721562c876548e7579983.mp3": [
+   "bmxmge2r4.dat",
+   1028707,
+   4615
+  ],
+  "47e067676d36503a1bbe7d18.mp3": [
+   "bmxmge2r4.dat",
+   1033322,
+   5659
+  ],
+  "937ba78e8802dc4e3cd1557d.mp3": [
+   "bmxmge2r4.dat",
+   1038981,
+   6077
+  ],
+  "0c6cb265780a516a71c7711b.mp3": [
+   "bmxmge2r4.dat",
+   1045058,
+   9630
+  ],
+  "562716647009eb69718bec89.mp3": [
+   "bmxmge2r4.dat",
+   1054688,
+   3256
+  ],
+  "948429069c04c385ba6b8274.mp3": [
+   "bmxmge2r4.dat",
+   1057944,
+   4615
+  ],
+  "1ee70a1f8880a6d60a9a6c26.mp3": [
+   "bmxmge2r4.dat",
+   1062559,
+   6600
+  ],
+  "0c86bded9ab945868a2100ea.mp3": [
+   "bmxmge2r4.dat",
+   1069159,
+   3779
+  ],
+  "76ac6983f6994ff853d20eb2.mp3": [
+   "bmxmge2r4.dat",
+   1072938,
+   2734
+  ],
+  "8056f0afff7cc742457c9459.mp3": [
+   "bmxmge2r4.dat",
+   1075672,
+   3674
+  ],
+  "f5b81b73d591eba64553ad4b.mp3": [
+   "bmxmge2r4.dat",
+   1079346,
+   4615
+  ],
+  "0722f40bc57184b60384c08e.mp3": [
+   "bmxmge2r4.dat",
+   1083961,
+   3256
+  ],
+  "4a2bc03f14ebca393445df5a.mp3": [
+   "bmxmge2r4.dat",
+   1087217,
+   3047
+  ],
+  "9fcaad34a61f69abf1dcf0e6.mp3": [
+   "bmxmge2r4.dat",
+   1090264,
+   9735
+  ],
+  "1a855f2f4221ba196eb3b362.mp3": [
+   "bmxmge2r4.dat",
+   1099999,
+   3465
+  ],
+  "ef2b3793959f30c43a11ab55.mp3": [
+   "bmxmge2r4.dat",
+   1103464,
+   3047
+  ],
+  "19d7e0dd687a6617355ad571.mp3": [
+   "bmxmge2r4.dat",
+   1106511,
+   2943
+  ],
+  "58b745b8d4089690b4f382f4.mp3": [
+   "bmxmge2r4.dat",
+   1109454,
+   7958
+  ],
+  "026cf7a2ab8ece1429eb7e9a.mp3": [
+   "bmxmge2r4.dat",
+   1117412,
+   6286
+  ],
+  "af419fe7627fcf1d72f262f0.mp3": [
+   "bmxmge2r4.dat",
+   1123698,
+   7958
+  ],
+  "c5eeee9433576b534711ee03.mp3": [
+   "bmxmge2r4.dat",
+   1131656,
+   3047
+  ],
+  "a409df368d78d3a7840f9dc9.mp3": [
+   "bmxmge2r4.dat",
+   1134703,
+   10466
+  ],
+  "ee1b391a75e13fb710fcbe5a.mp3": [
+   "bmxmge2r4.dat",
+   1145169,
+   4406
+  ],
+  "25a29b0bc5a7cc724a1f3a98.mp3": [
+   "bmxmge2r4.dat",
+   1149575,
+   8063
+  ],
+  "b3495d46ef8f38200980ddb4.mp3": [
+   "bmxmge2r4.dat",
+   1157638,
+   5659
+  ],
+  "4c6bb48df692eeb6700c9428.mp3": [
+   "bmxmge2r4.dat",
+   1163297,
+   9735
+  ],
+  "d03f19af1c7dd1e37dffb3e1.mp3": [
+   "bmxmge2r4.dat",
+   1173032,
+   4406
+  ],
+  "d49aecdf437b5583bcc7d6b8.mp3": [
+   "bmxmge2r4.dat",
+   1177438,
+   3256
+  ],
+  "601ffd13ce8fda8f9565b51f.mp3": [
+   "bmxmge2r4.dat",
+   1180694,
+   4197
+  ],
+  "53a735391846ff706efc3ac5.mp3": [
+   "bmxmge2r4.dat",
+   1184891,
+   2943
+  ],
+  "7137a46f96acd9d3fd1828e7.mp3": [
+   "bmxmge2r4.dat",
+   1187834,
+   3779
+  ],
+  "f9c162d28f0cf68d2a6ea3ee.mp3": [
+   "bmxmge2r4.dat",
+   1191613,
+   2525
+  ],
+  "40d7abf59a76d575f632dda8.mp3": [
+   "bmxmge2r4.dat",
+   1194138,
+   3988
+  ],
+  "c18ef08f96f5a8d94d7970ea.mp3": [
+   "bmxmge2r4.dat",
+   1198126,
+   3256
+  ],
+  "ee6e394c6cc0413f9ed79fb0.mp3": [
+   "bmxmge2r4.dat",
+   1201382,
+   2525
+  ],
+  "dfb1bd564445cad2b57dc052.mp3": [
+   "bmxmge2r4.dat",
+   1203907,
+   4719
+  ],
+  "b281d0563c0bb7818fb4808d.mp3": [
+   "bmxmge2r4.dat",
+   1208626,
+   3779
+  ],
+  "3476d4f6d9a9f34c41c06e20.mp3": [
+   "bmxmge2r4.dat",
+   1212405,
+   2943
+  ],
+  "b6d6e5d5d27ef9d18add4eee.mp3": [
+   "bmxmge2r4.dat",
+   1215348,
+   3465
+  ],
+  "c696bf862eaa794bc2e9d14a.mp3": [
+   "bmxmge2r4.dat",
+   1218813,
+   7331
+  ],
+  "0d861f0bb6227d035ba5795a.mp3": [
+   "bmxmge2r4.dat",
+   1226144,
+   5346
+  ],
+  "397ddd99718742bb37f27683.mp3": [
+   "bmxmge2r4.dat",
+   1231490,
+   7540
+  ],
+  "899e90da5c7c310b6e79bab9.mp3": [
+   "bmxmge2r4.dat",
+   1239030,
+   3988
+  ],
+  "7165b8e3c52bd646c5a0d518.mp3": [
+   "bmxmge2r4.dat",
+   1243018,
+   4406
+  ],
+  "61270ab428b5822075771c02.mp3": [
+   "bmxmge2r4.dat",
+   1247424,
+   3779
+  ],
+  "250e17069af0f195316e20a0.mp3": [
+   "bmxmge2r4.dat",
+   1251203,
+   3674
+  ],
+  "254de1af1586d937d99c5327.mp3": [
+   "bmxmge2r4.dat",
+   1254877,
+   3988
+  ],
+  "f6778eb61b033c4e8a75de28.mp3": [
+   "bmxmge2r4.dat",
+   1258865,
+   2316
+  ],
+  "866d1086fcc227436a106d58.mp3": [
+   "bmxmge2r4.dat",
+   1261181,
+   5346
+  ],
+  "d8dafef576e92b2dffc185c4.mp3": [
+   "bmxmge2r4.dat",
+   1266527,
+   7540
+  ],
+  "9a2a053d7d24ff511ed941d1.mp3": [
+   "bmxmge2r4.dat",
+   1274067,
+   4928
+  ],
+  "97dee4d0e6ac772d7d048ca6.mp3": [
+   "bmxmge2r4.dat",
+   1278995,
+   6286
+  ],
+  "07252a34b20976e11edd4157.mp3": [
+   "bmxmge2r4.dat",
+   1285281,
+   4197
+  ],
+  "da3d358ae2b28248bcb35c63.mp3": [
+   "bmxmge2r4.dat",
+   1289478,
+   4406
+  ],
+  "631095fcbfcb9e00faac2420.mp3": [
+   "bmxmge2r4.dat",
+   1293884,
+   3988
+  ],
+  "f1b3f6cd9229b3e03f674e19.mp3": [
+   "bmxmge2r4.dat",
+   1297872,
+   6600
+  ],
+  "6b04f8c783a20dc8ad7e9329.mp3": [
+   "bmxmge2r4.dat",
+   1304472,
+   3047
+  ],
+  "320dcc646e11e4a5ffa17582.mp3": [
+   "bmxmge2r4.dat",
+   1307519,
+   10153
+  ],
+  "a54aaf7f33fc1a5c4126835a.mp3": [
+   "bmxmge2r4.dat",
+   1317672,
+   4928
+  ],
+  "0ed9403871da70ee1840208c.mp3": [
+   "bmxmge2r4.dat",
+   1322600,
+   7122
+  ],
+  "102b17db53bd409253a86ce7.mp3": [
+   "bmxmge2r4.dat",
+   1329722,
+   5346
+  ],
+  "d60c268455d71892b518adff.mp3": [
+   "bmxmge2r4.dat",
+   1335068,
+   7122
+  ],
+  "89b8e2bffff43b80156f499a.mp3": [
+   "bmxmge2r4.dat",
+   1342190,
+   4928
+  ],
+  "d4a79d9e85fa3a6e4e468988.mp3": [
+   "bmxmge2r4.dat",
+   1347118,
+   6077
+  ],
+  "8f7a7c15a0c5f8621ad2ec1d.mp3": [
+   "bmxmge2r4.dat",
+   1353195,
+   6391
+  ],
+  "5a89cf69af4559455079a36c.mp3": [
+   "bmxmge2r4.dat",
+   1359586,
+   2943
+  ],
+  "6e6756ff644a621b502d1d62.mp3": [
+   "bmxmge2r4.dat",
+   1362529,
+   3047
+  ],
+  "975b359f44396b8ba40c89d2.mp3": [
+   "bmxmge2r4.dat",
+   1365576,
+   2943
+  ],
+  "4c104b515fbe7f5a546b448b.mp3": [
+   "bmxmge2r4.dat",
+   1368519,
+   3256
+  ],
+  "4f98852150f32c6b43680dd8.mp3": [
+   "bmxmge2r4.dat",
+   1371775,
+   3988
+  ],
+  "73de25bd0b121265b12e40f6.mp3": [
+   "bmxmge2r4.dat",
+   1375763,
+   7331
+  ],
+  "9265d6ea10d691ce5ae10a83.mp3": [
+   "bmxmge2r4.dat",
+   1383094,
+   5346
+  ],
+  "3e55950ffa650029a57ce240.mp3": [
+   "bmxmge2r4.dat",
+   1388440,
+   3256
+  ],
+  "fe0bc6a636b55fe770a6d299.mp3": [
+   "bmxmge2r4.dat",
+   1391696,
+   4615
+  ],
+  "534ddc5909a90a3c754a0f8a.mp3": [
+   "bmxmge2r4.dat",
+   1396311,
+   3047
+  ],
+  "c0c519fcf79f60e35e838299.mp3": [
+   "bmxmge2r4.dat",
+   1399358,
+   4719
+  ],
+  "29348ddbad10aeceaec7de10.mp3": [
+   "bmxmge2r4.dat",
+   1404077,
+   4719
+  ],
+  "7bd0267f566547035b2abcc5.mp3": [
+   "bmxmge2r4.dat",
+   1408796,
+   5450
+  ],
+  "1ed3a2b8e1c16ab51b07e6c0.mp3": [
+   "bmxmge2r4.dat",
+   1414246,
+   3256
+  ],
+  "5f017ccbda1024e4a1c2defb.mp3": [
+   "bmxmge2r4.dat",
+   1417502,
+   4406
+  ],
+  "e2c6141d4ccdcedcdf072899.mp3": [
+   "bmxmge2r4.dat",
+   1421908,
+   5137
+  ],
+  "19d48996f1aec29adeca26a8.mp3": [
+   "bmxmge2r4.dat",
+   1427045,
+   3779
+  ],
+  "7697d7b6fe514303cd8ecfa4.mp3": [
+   "bmxmge2r4.dat",
+   1430824,
+   3674
+  ],
+  "4f4b9d2634568dab3cd6bcc0.mp3": [
+   "bmxmge2r4.dat",
+   1434498,
+   6077
+  ],
+  "d38f2360ab7749bb83eff822.mp3": [
+   "bmxmge2r4.dat",
+   1440575,
+   3779
+  ],
+  "7485467158c209a63db14fa8.mp3": [
+   "bmxmge2r4.dat",
+   1444354,
+   4615
+  ],
+  "6d98631e653174d7988c742e.mp3": [
+   "bmxmge2r4.dat",
+   1448969,
+   3779
+  ],
+  "554f1465482ce084699b69c6.mp3": [
+   "bmxmge2r4.dat",
+   1452748,
+   4719
+  ],
+  "185e14a3e71e308ff9da929c.mp3": [
+   "bmxmge2r4.dat",
+   1457467,
+   3674
+  ],
+  "a3b93524e6f4aac8e0b942e2.mp3": [
+   "bmxmge2r4.dat",
+   1461141,
+   3988
+  ],
+  "e7c8d057d03a9225ff685e34.mp3": [
+   "bmxmge2r4.dat",
+   1465129,
+   3465
+  ],
+  "8313b91c5f39c2c5b68dfb64.mp3": [
+   "bmxmge2r4.dat",
+   1468594,
+   4928
+  ],
+  "9e0e8e5fa1f261ed92080366.mp3": [
+   "bmxmge2r4.dat",
+   1473522,
+   3674
+  ],
+  "6b5fd3097875ebf72aa2b49e.mp3": [
+   "bmxmge2r4.dat",
+   1477196,
+   4197
+  ],
+  "50a91029cb83bdd91e0eba8d.mp3": [
+   "bmxmge2r4.dat",
+   1481393,
+   3988
+  ],
+  "659d09c6758fcc834b28db5f.mp3": [
+   "bmxmge2r4.dat",
+   1485381,
+   4928
+  ],
+  "f340c379febb1510f1f436f8.mp3": [
+   "bmxmge2r4.dat",
+   1490309,
+   3465
+  ],
+  "34f5ea5cb18e99e250cdf74b.mp3": [
+   "bmxmge2r4.dat",
+   1493774,
+   4197
+  ],
+  "fe341307df0dd6634d0990d3.mp3": [
+   "bmxmge2r4.dat",
+   1497971,
+   3779
+  ],
+  "bca8dbda6e404df2615899bf.mp3": [
+   "bmxmge2r4.dat",
+   1501750,
+   4197
+  ],
+  "9c48d1d9a2937706b8741990.mp3": [
+   "bmxmge2r4.dat",
+   1505947,
+   3674
+  ],
+  "2b60dae7c1f96d4d611d6d25.mp3": [
+   "bmxmge2r4.dat",
+   1509621,
+   3047
+  ],
+  "9426788206e233c58dd2c285.mp3": [
+   "bmxmge2r4.dat",
+   1512668,
+   4928
+  ],
+  "e0e3b672b9b7fb0ecc3602f7.mp3": [
+   "bmxmge2r4.dat",
+   1517596,
+   5346
+  ],
+  "c5463497ea34d8b00dc52a07.mp3": [
+   "bmxmge2r4.dat",
+   1522942,
+   4928
+  ],
+  "f9cd278db6e7328d646ba83f.mp3": [
+   "bmxmge2r4.dat",
+   1527870,
+   4928
+  ],
+  "40a335a7a9cd755095d84220.mp3": [
+   "bmxmge2r4.dat",
+   1532798,
+   4719
+  ],
+  "7693d9f21b065d13ab1902bc.mp3": [
+   "bmxmge2r4.dat",
+   1537517,
+   4928
+  ],
+  "bb83e2a7b15c82ecec6e2f11.mp3": [
+   "bmxmge2r4.dat",
+   1542445,
+   4615
+  ],
+  "7c2102ce5faae7d320144323.mp3": [
+   "bmxmge2r4.dat",
+   1547060,
+   5346
+  ],
+  "345eab8b7a400a9def243b4a.mp3": [
+   "bmxmge2r4.dat",
+   1552406,
+   5346
+  ],
+  "7e2b657f16f8dfcfb7e89b44.mp3": [
+   "bmxmge2r4.dat",
+   1557752,
+   4406
+  ],
+  "07473dd67c71d41d0f3a5bf1.mp3": [
+   "bmxmge2r4.dat",
+   1562158,
+   5868
+  ],
+  "d9d9e0f6ad103d73d905174a.mp3": [
+   "bmxmge2r4.dat",
+   1568026,
+   4615
+  ],
+  "f870e962dc5f5fe6a2fa8e7d.mp3": [
+   "bmxmge2r4.dat",
+   1572641,
+   5137
+  ],
+  "744daf0ed1bf0f66e658a77e.mp3": [
+   "bmxmge2r4.dat",
+   1577778,
+   5659
+  ],
+  "cdbc5d4e377c58a6484f0407.mp3": [
+   "bmxmge2r4.dat",
+   1583437,
+   5868
+  ],
+  "09c04ba38a4a038f7a6bfab2.mp3": [
+   "bmxmge2r4.dat",
+   1589305,
+   4615
+  ],
+  "2c49bd800fdd3cc3c83db02e.mp3": [
+   "bmxmge2r4.dat",
+   1593920,
+   4719
+  ],
+  "5256a1827694f3a96c00a2c8.mp3": [
+   "bmxmge2r4.dat",
+   1598639,
+   5450
+  ],
+  "81084d4f5bfa5cb6bda65017.mp3": [
+   "bmxmge2r4.dat",
+   1604089,
+   3988
+  ],
+  "a69cc9222fbe690bd92a2622.mp3": [
+   "bmxmge2r4.dat",
+   1608077,
+   4197
+  ],
+  "b878ff8a80f74aa43fdcfabf.mp3": [
+   "bmxmge2r4.dat",
+   1612274,
+   3465
+  ],
+  "38c968da61e178d3f7c9b077.mp3": [
+   "bmxmge2r4.dat",
+   1615739,
+   3988
+  ],
+  "b38a4b9636abb798a83bd39b.mp3": [
+   "bmxmge2r4.dat",
+   1619727,
+   3674
+  ],
+  "a86e75242eaa74bfaf6f6e18.mp3": [
+   "bmxmge2r4.dat",
+   1623401,
+   3674
+  ],
+  "229a53cf5939e02a2757d58c.mp3": [
+   "bmxmge2r4.dat",
+   1627075,
+   3779
+  ],
+  "460827ddd5ed08a47dfa09af.mp3": [
+   "bmxmge2r4.dat",
+   1630854,
+   3674
+  ],
+  "35349b286daf91d6ebdaae4a.mp3": [
+   "bmxmge2r4.dat",
+   1634528,
+   4197
+  ],
+  "cfe0d9392d641b86d8eaea6f.mp3": [
+   "bmxmge2r4.dat",
+   1638725,
+   3988
+  ],
+  "a1e1e9b42988190c6a48ca0b.mp3": [
+   "bmxmge2r4.dat",
+   1642713,
+   3256
+  ],
+  "ffb94f49d5818fee65cd87ff.mp3": [
+   "bmxmge2r4.dat",
+   1645969,
+   3988
+  ],
+  "931d4ac653bd4c90f3218e21.mp3": [
+   "bmxmge2r4.dat",
+   1649957,
+   3674
+  ],
+  "775cd915721b22508b83b7bc.mp3": [
+   "bmxmge2r4.dat",
+   1653631,
+   4197
+  ],
+  "86ba3153d23a593b70e6d7b9.mp3": [
+   "bmxmge2r4.dat",
+   1657828,
+   3674
+  ],
+  "bd5feaaa53a28927eb319e53.mp3": [
+   "bmxmge2r4.dat",
+   1661502,
+   8690
+  ],
+  "a1f6b23ee965b77e8ad2acab.mp3": [
+   "bmxmge2r4.dat",
+   1670192,
+   4615
+  ],
+  "0cad86ddc5ff8f6cac045676.mp3": [
+   "bmxmge2r4.dat",
+   1674807,
+   4406
+  ],
+  "6342c44e2dd60069cee9c424.mp3": [
+   "bmxmge2r4.dat",
+   1679213,
+   4719
+  ],
+  "b371e9c2a20fc65fb5d4bca5.mp3": [
+   "bmxmge2r4.dat",
+   1683932,
+   5346
+  ],
+  "e18283b5967d4f3414357f3c.mp3": [
+   "bmxmge2r4.dat",
+   1689278,
+   3779
+  ],
+  "e49e8a1ac054707c02148ee7.mp3": [
+   "bmxmge2r4.dat",
+   1693057,
+   4928
+  ],
+  "67e10478aa2e24fe7f11318a.mp3": [
+   "bmxmge2r4.dat",
+   1697985,
+   3674
+  ],
+  "fb890f7f6f36709f2484b1d5.mp3": [
+   "bmxmge2r4.dat",
+   1701659,
+   5346
+  ],
+  "44f708ddee70ea58b0e0a204.mp3": [
+   "bmxmge2r4.dat",
+   1707005,
+   5659
+  ],
+  "048fece34239627af815821f.mp3": [
+   "bmxmge2r4.dat",
+   1712664,
+   5450
+  ],
+  "a20b22a9dd32154ecd06bf3b.mp3": [
+   "bmxmge2r4.dat",
+   1718114,
+   4197
+  ],
+  "e137f805c4c3d59daf4e9008.mp3": [
+   "bmxmge2r4.dat",
+   1722311,
+   5868
+  ],
+  "bff775b6890710f0e082cf1f.mp3": [
+   "bmxmge2r4.dat",
+   1728179,
+   4719
+  ],
+  "54bdcadf2d16108db98c1833.mp3": [
+   "bmxmge2r4.dat",
+   1732898,
+   4928
+  ],
+  "ba8be7a0dbd7821f1b4f530e.mp3": [
+   "bmxmge2r4.dat",
+   1737826,
+   4719
+  ],
+  "0da4d63046969e790d41097f.mp3": [
+   "bmxmge2r4.dat",
+   1742545,
+   5659
+  ],
+  "afa6c4f74f6ed1bf48d3d7ee.mp3": [
+   "bmxmge2r4.dat",
+   1748204,
+   7958
+  ],
+  "4c37346db7705844e5e8bf8e.mp3": [
+   "bmxmge2r4.dat",
+   1756162,
+   9003
+  ],
+  "a7d000ed31e280ca4fa3816d.mp3": [
+   "bmxmge2r4.dat",
+   1765165,
+   3465
+  ],
+  "8ea4d1f017b094e6de4b5f0c.mp3": [
+   "bmxmge2r4.dat",
+   1768630,
+   3988
+  ],
+  "83d69a4797ea9e6e6b457d9e.mp3": [
+   "bmxmge2r4.dat",
+   1772618,
+   5137
+  ],
+  "58db6107625822780b2dca87.mp3": [
+   "bmxmge2r4.dat",
+   1777755,
+   3465
+  ],
+  "dbddbe16c61c359bafd7784c.mp3": [
+   "bmxmge2r4.dat",
+   1781220,
+   4719
+  ],
+  "46b9c181edb7916b4b9acde0.mp3": [
+   "bmxmge2r4.dat",
+   1785939,
+   3988
+  ],
+  "5fd75f8955cd3af03353626f.mp3": [
+   "bmxmge2r4.dat",
+   1789927,
+   4197
+  ],
+  "a0dfb78a9009e0798d4fcef5.mp3": [
+   "bmxmge2r4.dat",
+   1794124,
+   3674
+  ],
+  "8bd1d1a6577e08fa0714d889.mp3": [
+   "bmxmge2r4.dat",
+   1797798,
+   14437
+  ],
+  "93989bb5072885154ea9b569.mp3": [
+   "bmxmge2r4.dat",
+   1812235,
+   3256
+  ],
+  "a58b9678afe09bb9fadc9225.mp3": [
+   "bmxmge2r4.dat",
+   1815491,
+   2734
+  ],
+  "47d0c33ad633580b8b14fb9e.mp3": [
+   "bmxmge2r4.dat",
+   1818225,
+   2525
+  ],
+  "61a226f3de8089147232d72d.mp3": [
+   "bmxmge2r4.dat",
+   1820750,
+   2316
+  ],
+  "5350f600e6101880659fd5df.mp3": [
+   "bmxmge2r4.dat",
+   1823066,
+   3674
+  ],
+  "577d90f6a4308ccdddd89708.mp3": [
+   "bmxmge2r4.dat",
+   1826740,
+   2734
+  ],
+  "82f7619c91f4ed145286ab3a.mp3": [
+   "bmxmge2r4.dat",
+   1829474,
+   2734
+  ],
+  "435bad966056016bba3e7fad.mp3": [
+   "bmxmge2r4.dat",
+   1832208,
+   2107
+  ],
+  "ccf3a6349681458682a6f9ab.mp3": [
+   "bmxmge2r4.dat",
+   1834315,
+   2943
+  ],
+  "21522269dd58c691911f9955.mp3": [
+   "bmxmge2r4.dat",
+   1837258,
+   1584
+  ],
+  "bf639e8972db1f5686eb771c.mp3": [
+   "bmxmge2r4.dat",
+   1838842,
+   2943
+  ],
+  "7ec2adb26bd0ac85a0066da5.mp3": [
+   "bmxmge2r4.dat",
+   1841785,
+   2107
+  ],
+  "ddd53c6e71577a25e398e357.mp3": [
+   "bmxmge2r4.dat",
+   1843892,
+   2943
+  ],
+  "a2373577e38308248bef2621.mp3": [
+   "bmxmge2r4.dat",
+   1846835,
+   3465
+  ],
+  "1661e622cd89cff8ab399676.mp3": [
+   "bmxmge2r4.dat",
+   1850300,
+   4406
+  ],
+  "eaf6cf5f626f27d493bc44ea.mp3": [
+   "bmxmge2r4.dat",
+   1854706,
+   4928
+  ],
+  "1963e61a6006f4e0bc79bd57.mp3": [
+   "bmxmge2r4.dat",
+   1859634,
+   3674
+  ],
+  "d1d39e4e852d10dfbe9cec23.mp3": [
+   "bmxmge2r4.dat",
+   1863308,
+   5137
+  ],
+  "71093ac5ab994621c4140fa2.mp3": [
+   "bmxmge2r4.dat",
+   1868445,
+   3674
+  ],
+  "d22356978c8a64c22d1ecb34.mp3": [
+   "bmxmge2r4.dat",
+   1872119,
+   5137
+  ],
+  "1b0e48e770a259b491eb652a.mp3": [
+   "bmxmge2r4.dat",
+   1877256,
+   3256
+  ],
+  "4d749bb722c10d536a4240cc.mp3": [
+   "bmxmge2r4.dat",
+   1880512,
+   4719
+  ],
+  "bece5a9cbd4299e950661e5f.mp3": [
+   "bmxmge2r4.dat",
+   1885231,
+   3256
+  ],
+  "d2bbaaae7a9ea6aa3cd01a26.mp3": [
+   "bmxmge2r4.dat",
+   1888487,
+   4928
+  ],
+  "df145010e8ffe975acbf35c9.mp3": [
+   "bmxmge2r4.dat",
+   1893415,
+   3047
+  ],
+  "13e0c8b1656b9660b052ab77.mp3": [
+   "bmxmge2r4.dat",
+   1896462,
+   4406
+  ],
+  "cd0077bda1f95c4a63e3bd15.mp3": [
+   "bmxmge2r4.dat",
+   1900868,
+   4197
+  ],
+  "42c50d6ff5e8231320d75bfd.mp3": [
+   "bmxmge2r4.dat",
+   1905065,
+   15482
+  ],
+  "4acead8885a171d712890c56.mp3": [
+   "bmxmge2r4.dat",
+   1920547,
+   5137
+  ],
+  "2c8c8860e1d9c51771c81386.mp3": [
+   "bmxmge2r4.dat",
+   1925684,
+   3047
+  ],
+  "04c55e1d6c688225499826d6.mp3": [
+   "bmxmge2r4.dat",
+   1928731,
+   3047
+  ],
+  "27a257b39ba715387fa30cea.mp3": [
+   "bmxmge2r4.dat",
+   1931778,
+   5137
+  ],
+  "5f7c6b07e290cb085e8aac7c.mp3": [
+   "bmxmge2r4.dat",
+   1936915,
+   4197
+  ],
+  "21041f4c5247f15d6efb638c.mp3": [
+   "bmxmge2r4.dat",
+   1941112,
+   7122
+  ],
+  "6c4b336e66738ef08f96ea35.mp3": [
+   "bmxmge2r4.dat",
+   1948234,
+   3674
+  ],
+  "c0e938bec8a7941501e2e02e.mp3": [
+   "bmxmge2r4.dat",
+   1951908,
+   4615
+  ],
+  "cdd4088c9a8149b945e0bfa7.mp3": [
+   "bmxmge2r4.dat",
+   1956523,
+   4615
+  ],
+  "a7e0744b6023ba81298bf378.mp3": [
+   "bmxmge2r4.dat",
+   1961138,
+   6809
+  ],
+  "8cbf6cba358e3a8046eebc01.mp3": [
+   "bmxmge2r4.dat",
+   1967947,
+   4197
+  ],
+  "ab20780a08436452c843c83d.mp3": [
+   "bmxmge2r4.dat",
+   1972144,
+   2525
+  ],
+  "2b852ce28c2f35707a50416a.mp3": [
+   "bmxmge2r4.dat",
+   1974669,
+   4197
+  ],
+  "e29738f36ce7a6937c3afa5d.mp3": [
+   "bmxmge2r4.dat",
+   1978866,
+   3256
+  ],
+  "1fb4599867b0f20ff47480e5.mp3": [
+   "bmxmge2r4.dat",
+   1982122,
+   4719
+  ],
+  "7274d727bc14e8baf558645e.mp3": [
+   "bmxmge2r4.dat",
+   1986841,
+   2525
+  ],
+  "66cd4241096c041018f7e58d.mp3": [
+   "bmxmge2r4.dat",
+   1989366,
+   3465
+  ],
+  "bedb45f27c0f0e2ff238f765.mp3": [
+   "bmxmge2r4.dat",
+   1992831,
+   2943
+  ],
+  "a0b3706eabebd6fdc32f2f93.mp3": [
+   "bmxmge2r4.dat",
+   1995774,
+   3988
+  ],
+  "c614a788a8d3070d4adb704c.mp3": [
+   "bmxmge2r4.dat",
+   1999762,
+   4406
+  ],
+  "d113613c0dcd9a1824965b54.mp3": [
+   "bmxmge2r4.dat",
+   2004168,
+   4406
+  ],
+  "cdf4469f0baa8f43b46f8d9b.mp3": [
+   "bmxmge2r4.dat",
+   2008574,
+   3465
+  ],
+  "80d7749ca9f31c39096b8fc4.mp3": [
+   "bmxmge2r4.dat",
+   2012039,
+   3674
+  ],
+  "b78e086e34bcfa3bc236dfdf.mp3": [
+   "bmxmge2r4.dat",
+   2015713,
+   4197
+  ],
+  "d2b94c4b29c9a679185a8240.mp3": [
+   "bmxmge2r4.dat",
+   2019910,
+   5137
+  ],
+  "99bcddb101442ed6ba8fb0af.mp3": [
+   "bmxmge2r4.dat",
+   2025047,
+   2734
+  ],
+  "4b6de63e6d605adfd5a91a07.mp3": [
+   "bmxmge2r4.dat",
+   2027781,
+   3988
+  ],
+  "0ee6b51195db757a120a6bb0.mp3": [
+   "bmxmge2r4.dat",
+   2031769,
+   7958
+  ],
+  "850f5ce11581a565ce5ff451.mp3": [
+   "bmxmge2r4.dat",
+   2039727,
+   4406
+  ],
+  "8626a7412668db4cfc21efe5.mp3": [
+   "bmxmge2r4.dat",
+   2044133,
+   4406
+  ],
+  "e43ff6efba3dddda08943426.mp3": [
+   "bmxmge2r4.dat",
+   2048539,
+   4406
+  ],
+  "877382161a1264bc986faca3.mp3": [
+   "bmxmge2r4.dat",
+   2052945,
+   5137
+  ],
+  "89990009d2999a43424ecfa6.mp3": [
+   "bmxmge2r4.dat",
+   2058082,
+   3465
+  ],
+  "9edb0dd9ddde75abbd7609f5.mp3": [
+   "bmxmge2r4.dat",
+   2061547,
+   4615
+  ],
+  "eaf0b121828a04255257883a.mp3": [
+   "bmxmge2r4.dat",
+   2066162,
+   4406
+  ],
+  "450861933dcd5c34cdde0b29.mp3": [
+   "bmxmge2r4.dat",
+   2070568,
+   8272
+  ],
+  "1ec20bb2e0b075c9085a831b.mp3": [
+   "bmxmge2r4.dat",
+   2078840,
+   3988
+  ],
+  "9b073526327f1e2fce5a4465.mp3": [
+   "bmxmge2r4.dat",
+   2082828,
+   5868
+  ],
+  "f43b893f97ea95ca148b4cec.mp3": [
+   "bmxmge2r4.dat",
+   2088696,
+   3988
+  ],
+  "85411ea3e3a3e6383c5ed2fd.mp3": [
+   "bmxmge2r4.dat",
+   2092684,
+   4719
+  ],
+  "67ddb1d2a49a005face3ab11.mp3": [
+   "bmxmge2r4.dat",
+   2097403,
+   3988
+  ],
+  "dd382ed2ce6fea5f73342b38.mp3": [
+   "bmxmge2r4.dat",
+   2101391,
+   3674
+  ],
+  "5471e84397b64ec54b2df193.mp3": [
+   "bmxmge2r4.dat",
+   2105065,
+   3047
+  ],
+  "95300ccd6125fd28eb2453ab.mp3": [
+   "bmxmge2r4.dat",
+   2108112,
+   3988
+  ],
+  "cea61bb781698e817329214f.mp3": [
+   "bmxmge2r4.dat",
+   2112100,
+   4197
+  ],
+  "c988652fd5ce355c789d8efc.mp3": [
+   "bmxmge2r4.dat",
+   2116297,
+   7018
+  ],
+  "7d8d54e348b9735a4de6ea1d.mp3": [
+   "bmxmge2r4.dat",
+   2123315,
+   4719
+  ],
+  "8494a4f7b06dc0e30d4889ad.mp3": [
+   "bmxmge2r4.dat",
+   2128034,
+   7018
+  ],
+  "b04f3ae68da337654f9c3f14.mp3": [
+   "bmxmge2r4.dat",
+   2135052,
+   3988
+  ],
+  "59989bf26e5aad5b217f5820.mp3": [
+   "bmxmge2r4.dat",
+   2139040,
+   5137
+  ],
+  "16e9dd6a86b7c9fecc89b7ce.mp3": [
+   "bmxmge2r4.dat",
+   2144177,
+   4719
+  ],
+  "9c6dd2226dae02e1f46bb299.mp3": [
+   "bmxmge2r4.dat",
+   2148896,
+   2316
+  ],
+  "5ec859273ed687c12e2b5176.mp3": [
+   "bmxmge2r4.dat",
+   2151212,
+   4928
+  ],
+  "b46180f87c30f189349cd79c.mp3": [
+   "bmxmge2r4.dat",
+   2156140,
+   3256
+  ],
+  "07c5d50db21e8d9cff6f7a18.mp3": [
+   "bmxmge2r4.dat",
+   2159396,
+   4719
+  ],
+  "388adad615a7dc38297fbc30.mp3": [
+   "bmxmge2r4.dat",
+   2164115,
+   4197
+  ],
+  "f41b5a7e612da765f36548f4.mp3": [
+   "bmxmge2r4.dat",
+   2168312,
+   9003
+  ],
+  "e3690c7de8fe7faf38f66324.mp3": [
+   "bmxmge2r4.dat",
+   2177315,
+   5450
+  ],
+  "bb9ea45811aab74f2d49907f.mp3": [
+   "bmxmge2r4.dat",
+   2182765,
+   3779
+  ],
+  "55992ddb818294bba4fa041f.mp3": [
+   "bmxmge2r4.dat",
+   2186544,
+   3779
+  ],
+  "3e6f455bb8dd706456540baf.mp3": [
+   "bmxmge2r4.dat",
+   2190323,
+   9944
+  ],
+  "6ec54e0a98e1c80c4793258b.mp3": [
+   "bmxmge2r4.dat",
+   2200267,
+   3465
+  ],
+  "1fa9d55c0b2edfd4ff0aaeb8.mp3": [
+   "bmxmge2r4.dat",
+   2203732,
+   6600
+  ],
+  "cec1c7c49c5edb8e92e64c17.mp3": [
+   "bmxmge2r4.dat",
+   2210332,
+   3674
+  ],
+  "639ef9f3f0a9e50821ed42ff.mp3": [
+   "bmxmge2r4.dat",
+   2214006,
+   7958
+  ],
+  "5b588ade7d99af5ffe4ee4ed.mp3": [
+   "bmxmge2r4.dat",
+   2221964,
+   3988
+  ],
+  "1f4ccaee79c0005680137a5e.mp3": [
+   "bmxmge2r4.dat",
+   2225952,
+   3256
+  ],
+  "f1e2e84cd3b711e4ecb8afed.mp3": [
+   "bmxmge2r4.dat",
+   2229208,
+   4197
+  ],
+  "e749762e34e4454a093fa985.mp3": [
+   "bmxmge2r4.dat",
+   2233405,
+   3465
+  ],
+  "ee499d3db4de1b16f5c20589.mp3": [
+   "bmxmge2r4.dat",
+   2236870,
+   3779
+  ],
+  "3f6066dd24e21d8cfc9cb5f9.mp3": [
+   "bmxmge2r4.dat",
+   2240649,
+   3047
+  ],
+  "8a22a531b983c457f3884e0a.mp3": [
+   "bmxmge2r4.dat",
+   2243696,
+   4615
+  ],
+  "1a71bf85189e7b0aa1637ed9.mp3": [
+   "bmxmge2r4.dat",
+   2248311,
+   3779
+  ],
+  "7ae8170ae99c27ea25d60299.mp3": [
+   "bmxmge2r4.dat",
+   2252090,
+   4615
+  ],
+  "785ffb75e67e64f988ebca3b.mp3": [
+   "bmxmge2r4.dat",
+   2256705,
+   3988
+  ],
+  "fd586cb5bb996d2c4e566319.mp3": [
+   "bmxmge2r4.dat",
+   2260693,
+   3674
+  ],
+  "df15b402b25ae09c7805df7a.mp3": [
+   "bmxmge2r4.dat",
+   2264367,
+   13078
+  ],
+  "4b0eeff8d10eaecc4e8fa1a0.mp3": [
+   "bmxmge2r4.dat",
+   2277445,
+   6809
+  ],
+  "748b70ffad61d04ed07f773d.mp3": [
+   "bmxmge2r4.dat",
+   2284254,
+   10153
+  ],
+  "ed23047570aa7f90f362640f.mp3": [
+   "bmxmge2r4.dat",
+   2294407,
+   6391
+  ],
+  "5e52af29aa026d91a3ae34c9.mp3": [
+   "bmxmge2r4.dat",
+   2300798,
+   2734
+  ],
+  "93ce82215512766fb36df32d.mp3": [
+   "bmxmge2r4.dat",
+   2303532,
+   3988
+  ],
+  "780fa85295423aa6565dc4fb.mp3": [
+   "bmxmge2r4.dat",
+   2307520,
+   2316
+  ],
+  "a74d2124fb72f976221cdeed.mp3": [
+   "bmxmge2r4.dat",
+   2309836,
+   2734
+  ],
+  "9dba79dc4cdfa7238c32466c.mp3": [
+   "bmxmge2r4.dat",
+   2312570,
+   4928
+  ],
+  "bb7d40cf4855f1d3d62abe75.mp3": [
+   "bmxmge2r4.dat",
+   2317498,
+   4406
+  ],
+  "670ba0e68fbe323441e27478.mp3": [
+   "bmxmge2r4.dat",
+   2321904,
+   5868
+  ],
+  "3251d6585db671c70a9515ef.mp3": [
+   "bmxmge2r4.dat",
+   2327772,
+   4719
+  ],
+  "01376b628b3aed442aeb9cd8.mp3": [
+   "bmxmge2r4.dat",
+   2332491,
+   2316
+  ],
+  "5c924216d3cbc08f2ea4188e.mp3": [
+   "bmxmge2r4.dat",
+   2334807,
+   4197
+  ],
+  "8ec8ebe256faf9c488cf0855.mp3": [
+   "bmxmge2r4.dat",
+   2339004,
+   5137
+  ],
+  "1183e0eb634941a3933e46a1.mp3": [
+   "bmxmge2r4.dat",
+   2344141,
+   5346
+  ],
+  "e86a2b4ab4a7793f3281e7aa.mp3": [
+   "bmxmge2r4.dat",
+   2349487,
+   3047
+  ],
+  "b76daba055104862a9e06b99.mp3": [
+   "bmxmge2r4.dat",
+   2352534,
+   4615
+  ],
+  "4b92189fd0ec78737bc5f730.mp3": [
+   "bmxmge2r4.dat",
+   2357149,
+   2734
+  ],
+  "055f74e77f6f5bc892713d5e.mp3": [
+   "bmxmge2r4.dat",
+   2359883,
+   3988
+  ],
+  "8a1df98d6a176b0d8b60770e.mp3": [
+   "bmxmge2r4.dat",
+   2363871,
+   2943
+  ],
+  "f64c08def743fb9e74fad1b8.mp3": [
+   "bmxmge2r4.dat",
+   2366814,
+   4406
+  ],
+  "20382c5b01216905d9ede6fc.mp3": [
+   "bmxmge2r4.dat",
+   2371220,
+   2943
+  ],
+  "aa8fef5efec9df5164eb2856.mp3": [
+   "bmxmge2r4.dat",
+   2374163,
+   3779
+  ],
+  "a48a4ea9a845c1e391a97940.mp3": [
+   "bmxmge2r4.dat",
+   2377942,
+   3779
+  ],
+  "a95f1d91a8e179f401d7fa9d.mp3": [
+   "bmxmge2r4.dat",
+   2381721,
+   5659
+  ],
+  "20987b3731cfafcf5bd43eaf.mp3": [
+   "bmxmge2r4.dat",
+   2387380,
+   4406
+  ],
+  "b4a476a26112f446950f734f.mp3": [
+   "bmxmge2r4.dat",
+   2391786,
+   5659
+  ],
+  "0124647bdeff3f98397c7dea.mp3": [
+   "bmxmge2r4.dat",
+   2397445,
+   4197
+  ],
+  "5091608ef8e0b64b82038851.mp3": [
+   "bmxmge2r4.dat",
+   2401642,
+   4197
+  ],
+  "c7f1722056dba64bb8143138.mp3": [
+   "bmxmge2r4.dat",
+   2405839,
+   4406
+  ],
+  "c35b5b0ea4722d96ae1291a1.mp3": [
+   "bmxmge2r4.dat",
+   2410245,
+   4406
+  ],
+  "8b8c784a2fe0448f8d0cb1d8.mp3": [
+   "bmxmge2r4.dat",
+   2414651,
+   3465
+  ],
+  "136f8a158f65edc8b298e6d0.mp3": [
+   "bmxmge2r4.dat",
+   2418116,
+   3047
+  ],
+  "fb06e7848fd8f396885d7259.mp3": [
+   "bmxmge2r4.dat",
+   2421163,
+   3779
+  ],
+  "581773de0d02e12aadaf8c44.mp3": [
+   "bmxmge2r4.dat",
+   2424942,
+   5450
+  ],
+  "a0bfc281b741a9d1542004a7.mp3": [
+   "bmxmge2r4.dat",
+   2430392,
+   3988
+  ],
+  "9f2da3e7966add859fb25446.mp3": [
+   "bmxmge2r4.dat",
+   2434380,
+   5137
+  ],
+  "31b1bc3a6330fb4589e0cb39.mp3": [
+   "bmxmge2r4.dat",
+   2439517,
+   4197
+  ],
+  "787f17559fcab0b7f7fff8dc.mp3": [
+   "bmxmge2r4.dat",
+   2443714,
+   4615
+  ],
+  "92863ce7a64192d79b7ecf8b.mp3": [
+   "bmxmge2r4.dat",
+   2448329,
+   3674
+  ],
+  "8b9acc2177cbf66359e1f019.mp3": [
+   "bmxmge2r4.dat",
+   2452003,
+   4928
+  ],
+  "68526c965f6e661307d29fcc.mp3": [
+   "bmxmge2r4.dat",
+   2456931,
+   3256
+  ],
+  "c618700f643af295a6c77eee.mp3": [
+   "bmxmge2r4.dat",
+   2460187,
+   4615
+  ],
+  "4ecb77f6342ed136c9d6a50d.mp3": [
+   "bmxmge2r4.dat",
+   2464802,
+   3674
+  ],
+  "3e245cce96c031f56a32ba59.mp3": [
+   "bmxmge2r4.dat",
+   2468476,
+   4719
+  ],
+  "48278cae1e73cb74118781bb.mp3": [
+   "bmxmge2r4.dat",
+   2473195,
+   5659
+  ],
+  "bf5420e2280e629b9529c3de.mp3": [
+   "bmxmge2r4.dat",
+   2478854,
+   4719
+  ],
+  "aa7c82e53ea84adc16ded74c.mp3": [
+   "bmxmge2r4.dat",
+   2483573,
+   11824
+  ],
+  "3c688bfbdafbc5a813f81187.mp3": [
+   "bmxmge2r4.dat",
+   2495397,
+   6600
+  ],
+  "e113a1447a1bbb9c5dd58f2e.mp3": [
+   "bmxmge2r4.dat",
+   2501997,
+   7958
+  ],
+  "44ea3c4c82cde4e0c34a906f.mp3": [
+   "bmxmge2r4.dat",
+   2509955,
+   7122
+  ],
+  "ed936f862689a66acbf82d7a.mp3": [
+   "bmxmge2r4.dat",
+   2517077,
+   3256
+  ],
+  "55576dff7a7623b22d3d0341.mp3": [
+   "bmxmge2r4.dat",
+   2520333,
+   4928
+  ],
+  "03ce2a62573fa438cb0f8dd1.mp3": [
+   "bmxmge2r4.dat",
+   2525261,
+   4197
+  ],
+  "d88532b4785c3712e6be3078.mp3": [
+   "bmxmge2r4.dat",
+   2529458,
+   4719
+  ],
+  "b5f928cfbb41024fe8b645ec.mp3": [
+   "bmxmge2r4.dat",
+   2534177,
+   4406
+  ],
+  "e6fc51643d899a9707e3a73a.mp3": [
+   "bmxmge2r4.dat",
+   2538583,
+   5450
+  ],
+  "99a710d1ff87a4dcb0199b55.mp3": [
+   "bmxmge2r4.dat",
+   2544033,
+   4928
+  ],
+  "7bd92f0d23807878b4b1ec4c.mp3": [
+   "bmxmge2r4.dat",
+   2548961,
+   2943
+  ],
+  "b3967fba2d55bee4a4eb161b.mp3": [
+   "bmxmge2r4.dat",
+   2551904,
+   4197
+  ],
+  "c881239bf4f0efba803c17f4.mp3": [
+   "bmxmge2r4.dat",
+   2556101,
+   3047
+  ],
+  "e8634419383b953d6995fd40.mp3": [
+   "bmxmge2r4.dat",
+   2559148,
+   5450
+  ],
+  "739f72e65f27147cd5d4e907.mp3": [
+   "bmxmge2r4.dat",
+   2564598,
+   4719
+  ],
+  "9af5a5f8b3580b97a4ac201f.mp3": [
+   "bmxmge2r4.dat",
+   2569317,
+   4615
+  ],
+  "691b10871d4e29ce12b9394e.mp3": [
+   "bmxmge2r4.dat",
+   2573932,
+   3988
+  ],
+  "76625a6847bbb7f6fa2cb00e.mp3": [
+   "bmxmge2r4.dat",
+   2577920,
+   5659
+  ],
+  "83d198cbdc46484671a1b3b9.mp3": [
+   "bmxmge2r4.dat",
+   2583579,
+   3779
+  ],
+  "ef867f3fb94377fafe4667af.mp3": [
+   "bmxmge2r4.dat",
+   2587358,
+   4197
+  ],
+  "4609965762317738e9db4914.mp3": [
+   "bmxmge2r4.dat",
+   2591555,
+   2943
+  ],
+  "120cfea5522dbd3f28805a85.mp3": [
+   "bmxmge2r4.dat",
+   2594498,
+   3047
+  ],
+  "02a8e603aa52f97d8b9302bb.mp3": [
+   "bmxmge2r4.dat",
+   2597545,
+   6077
+  ],
+  "00a24c977dc5ef8d60da4f1e.mp3": [
+   "bmxmge2r4.dat",
+   2603622,
+   4197
+  ],
+  "3608b1e13e0a8e89199ccb20.mp3": [
+   "bmxmge2r4.dat",
+   2607819,
+   4928
+  ],
+  "5b81a0b8ee6df61991342c56.mp3": [
+   "bmxmge2r4.dat",
+   2612747,
+   4197
+  ],
+  "03aedf53d704c6e1b466ac75.mp3": [
+   "bmxmge2r4.dat",
+   2616944,
+   4197
+  ],
+  "1763811619728d868ab287da.mp3": [
+   "bmxmge2r4.dat",
+   2621141,
+   5450
+  ],
+  "24bb1051d5ed5cfb07944ca9.mp3": [
+   "bmxmge2r4.dat",
+   2626591,
+   3779
+  ],
+  "4c949d404ede027f39cabbbc.mp3": [
+   "bmxmge2r4.dat",
+   2630370,
+   4615
+  ],
+  "217b56be9d130ef317afed3f.mp3": [
+   "bmxmge2r4.dat",
+   2634985,
+   24677
+  ],
+  "3dbf403370d88cf36d701924.mp3": [
+   "bmxmge2r4.dat",
+   2659662,
+   5346
+  ],
+  "64db1f49fa30e24c41c7fc13.mp3": [
+   "bmxmge2r4.dat",
+   2665008,
+   3988
+  ],
+  "ec5f983e9ee6860dad8e36f0.mp3": [
+   "bmxmge2r4.dat",
+   2668996,
+   4719
+  ],
+  "51131f5a13682b4a8d5c01e0.mp3": [
+   "bmxmge2r4.dat",
+   2673715,
+   3465
+  ],
+  "c8d977a166864e7d7f05286b.mp3": [
+   "bmxmge2r4.dat",
+   2677180,
+   3988
+  ],
+  "e233e53294f474b18a375ca2.mp3": [
+   "bmxmge2r4.dat",
+   2681168,
+   5659
+  ],
+  "8ecda0fcd1e2fda136e77df5.mp3": [
+   "bmxmge2r4.dat",
+   2686827,
+   3674
+  ],
+  "84c2dc1c08b0566858b581fd.mp3": [
+   "bmxmge2r4.dat",
+   2690501,
+   3465
+  ],
+  "bdda3e3e62cc6ab1fb7ceaf3.mp3": [
+   "bmxmge2r4.dat",
+   2693966,
+   3779
+  ],
+  "7a133ef49e2aa1e67a71e41c.mp3": [
+   "bmxmge2r4.dat",
+   2697745,
+   4719
+  ],
+  "41d24b03d48c6c144115f863.mp3": [
+   "bmxmge2r4.dat",
+   2702464,
+   4615
+  ],
+  "727ca7ade41a5ccc914098b3.mp3": [
+   "bmxmge2r4.dat",
+   2707079,
+   6809
+  ],
+  "671b665ffe048fc2005bb932.mp3": [
+   "bmxmge2r4.dat",
+   2713888,
+   3465
+  ],
+  "cc580c6db99dfe57ff1cd2f3.mp3": [
+   "bmxmge2r4.dat",
+   2717353,
+   2525
+  ],
+  "afe11f0205765820792b1cf4.mp3": [
+   "bmxmge2r4.dat",
+   2719878,
+   3465
+  ],
+  "22ae8b31762f04df553eb099.mp3": [
+   "bmxmge2r4.dat",
+   2723343,
+   3988
+  ],
+  "7bd4ccff63c690ed29002eb1.mp3": [
+   "bmxmge2r4.dat",
+   2727331,
+   4719
+  ],
+  "a798bf4e717e53a73b88e0db.mp3": [
+   "bmxmge2r4.dat",
+   2732050,
+   5346
+  ],
+  "52e9ec63aab5daf193a3dcf0.mp3": [
+   "bmxmge2r4.dat",
+   2737396,
+   5868
+  ],
+  "d4edd65b48bade0ec2787ffd.mp3": [
+   "bmxmge2r4.dat",
+   2743264,
+   3988
+  ],
+  "13415cc42751006a1ffecd06.mp3": [
+   "bmxmge2r4.dat",
+   2747252,
+   5450
+  ],
+  "4db9dab55074c4dcacbbb0e1.mp3": [
+   "bmxmge2r4.dat",
+   2752702,
+   3988
+  ],
+  "73c38d25bfb6122b4f7f7df6.mp3": [
+   "bmxmge2r4.dat",
+   2756690,
+   3465
+  ],
+  "700288811a1b2412d6109a3a.mp3": [
+   "bmxmge2r4.dat",
+   2760155,
+   4928
+  ],
+  "d723f08e3261f07a8dbfcc58.mp3": [
+   "bmxmge2r4.dat",
+   2765083,
+   4197
+  ],
+  "1a29109480cc3fab12c8a15e.mp3": [
+   "bmxmge2r4.dat",
+   2769280,
+   4197
+  ],
+  "48ddbaa4288e730543d6b15f.mp3": [
+   "bmxmge2r4.dat",
+   2773477,
+   3674
+  ],
+  "3fbb76e5800892f650f25f4d.mp3": [
+   "bmxmge2r4.dat",
+   2777151,
+   6286
+  ],
+  "ace1f8862e5ebdb3392efb0a.mp3": [
+   "bmxmge2r4.dat",
+   2783437,
+   6286
+  ],
+  "488cfe0661254741712a3a8d.mp3": [
+   "bmxmge2r4.dat",
+   2789723,
+   4406
+  ],
+  "c20385de94d4e1d3dc013bed.mp3": [
+   "bmxmge2r4.dat",
+   2794129,
+   4719
+  ],
+  "e84d2e97609b0428b7b2be66.mp3": [
+   "bmxmge2r4.dat",
+   2798848,
+   4197
+  ],
+  "8176f006c3386d411d1a7cc9.mp3": [
+   "bmxmge2r4.dat",
+   2803045,
+   5346
+  ],
+  "21ea476fd7305b88221a5ca9.mp3": [
+   "bmxmge2r4.dat",
+   2808391,
+   4615
+  ],
+  "1929333568393ef2918d617b.mp3": [
+   "bmxmge2r4.dat",
+   2813006,
+   4928
+  ],
+  "0bb7b5420edeae3086173dfb.mp3": [
+   "bmxmge2r4.dat",
+   2817934,
+   7122
+  ],
+  "c1e7e71d4fb2bc91a401f9ba.mp3": [
+   "bmxmge2r4.dat",
+   2825056,
+   5450
+  ],
+  "f8e891ab7bd3ba3ef622dbec.mp3": [
+   "bmxmge2r4.dat",
+   2830506,
+   3779
+  ],
+  "56f77f8c349d39ddb6f8ba2f.mp3": [
+   "bmxmge2r4.dat",
+   2834285,
+   5450
+  ],
+  "e5b3c532afdfe9aa2eb53b60.mp3": [
+   "bmxmge2r4.dat",
+   2839735,
+   3988
+  ],
+  "55b83222f17a2dc254d9e81f.mp3": [
+   "bmxmge2r4.dat",
+   2843723,
+   3988
+  ],
+  "e9e9496c2d24a4d8f712b609.mp3": [
+   "bmxmge2r4.dat",
+   2847711,
+   4719
+  ],
+  "930e48630b24168c253d420a.mp3": [
+   "bmxmge2r4.dat",
+   2852430,
+   4719
+  ],
+  "c7f2d9083fd42cb0b812b191.mp3": [
+   "bmxmge2r4.dat",
+   2857149,
+   3988
+  ],
+  "0ba8fc4c73ebf9d5319b4601.mp3": [
+   "bmxmge2r4.dat",
+   2861137,
+   5659
+  ],
+  "2cd3e42bbbab7b1349574640.mp3": [
+   "bmxmge2r4.dat",
+   2866796,
+   5137
+  ],
+  "0e2d45234bb05010ab306809.mp3": [
+   "bmxmge2r4.dat",
+   2871933,
+   5137
+  ],
+  "1028bcc8be7afd37f6dfe4c8.mp3": [
+   "bmxmge2r4.dat",
+   2877070,
+   5868
+  ],
+  "b2f0e4e70fd81c2f09d890c4.mp3": [
+   "bmxmge2r4.dat",
+   2882938,
+   4928
+  ],
+  "5a9d31e716e79a708ffc4d33.mp3": [
+   "bmxmge2r4.dat",
+   2887866,
+   3047
+  ],
+  "d9ae866d152b8d2c7bd2811f.mp3": [
+   "bmxmge2r4.dat",
+   2890913,
+   4615
+  ],
+  "e21aa8a23a8430681130c345.mp3": [
+   "bmxmge2r4.dat",
+   2895528,
+   3047
+  ],
+  "34d47e597e1151307530e3c9.mp3": [
+   "bmxmge2r4.dat",
+   2898575,
+   4197
+  ],
+  "f8bcf0ec15f0fb59a81e210b.mp3": [
+   "bmxmge2r4.dat",
+   2902772,
+   4615
+  ],
+  "374ec072cc0fddf536c0e0d8.mp3": [
+   "bmxmge2r4.dat",
+   2907387,
+   3674
+  ],
+  "e605a6d6830f217fde4758ec.mp3": [
+   "bmxmge2r4.dat",
+   2911061,
+   5450
+  ],
+  "047eb66b2fe9d6278fd3bce1.mp3": [
+   "bmxmge2r4.dat",
+   2916511,
+   3779
+  ],
+  "9da1953d726653d6046803fd.mp3": [
+   "bmxmge2r4.dat",
+   2920290,
+   8063
+  ],
+  "9e8a7d2e0ada219c6c28129f.mp3": [
+   "bmxmge2r4.dat",
+   2928353,
+   8063
+  ],
+  "f569976d0b3882570361e117.mp3": [
+   "bmxmge2r4.dat",
+   2936416,
+   3047
+  ],
+  "e90d4d2d67416044dc198baf.mp3": [
+   "bmxmge2r4.dat",
+   2939463,
+   4406
+  ],
+  "f613acdd07f06241e0c2c1a1.mp3": [
+   "bmxmge2r4.dat",
+   2943869,
+   3256
+  ],
+  "3b99d2024da6af9d7c23e9c3.mp3": [
+   "bmxmge2r4.dat",
+   2947125,
+   3988
+  ],
+  "dae4d4240599376bfe625a68.mp3": [
+   "bmxmge2r4.dat",
+   2951113,
+   3465
+  ],
+  "52945b8709fa09adff478b96.mp3": [
+   "bmxmge2r4.dat",
+   2954578,
+   3779
+  ],
+  "7cda9c36cea4d76bec8810c5.mp3": [
+   "bmxmge2r4.dat",
+   2958357,
+   4197
+  ],
+  "d6af81e499155f1938d60d90.mp3": [
+   "bmxmge2r4.dat",
+   2962554,
+   4197
+  ],
+  "967e49c68d213c9f7aa223a7.mp3": [
+   "bmxmge2r4.dat",
+   2966751,
+   3779
+  ],
+  "cc06c3139d005f987c65e768.mp3": [
+   "bmxmge2r4.dat",
+   2970530,
+   4615
+  ],
+  "f932849b210821e37cacc0d4.mp3": [
+   "bmxmge2r4.dat",
+   2975145,
+   4406
+  ],
+  "94f5a8d3a773dffcbd68d8ea.mp3": [
+   "bmxmge2r4.dat",
+   2979551,
+   4928
+  ],
+  "34f9bea62ef13246eff9d791.mp3": [
+   "bmxmge2r4.dat",
+   2984479,
+   6077
+  ],
+  "7e379a0286ac29d159c10034.mp3": [
+   "bmxmge2r4.dat",
+   2990556,
+   3674
+  ],
+  "6e271c8e7d0e0268aec9e1c6.mp3": [
+   "bmxmge2r4.dat",
+   2994230,
+   3779
+  ],
+  "0d30fca259ad4ee6cf01d8e1.mp3": [
+   "bmxmge2r4.dat",
+   2998009,
+   4615
+  ],
+  "252f8b5d44d72ae17698c389.mp3": [
+   "bmxmge2r4.dat",
+   3002624,
+   3256
+  ],
+  "c4cd64a1ae80d85eedea107d.mp3": [
+   "bmxmge2r4.dat",
+   3005880,
+   3988
+  ],
+  "bf5d1f430d91b632ad65f53e.mp3": [
+   "bmxmge2r4.dat",
+   3009868,
+   6600
+  ],
+  "f33f7f5db8a3ffcc2a9e7241.mp3": [
+   "bmxmge2r4.dat",
+   3016468,
+   3988
+  ],
+  "e509a7fa4ea51be109e91b6c.mp3": [
+   "bmxmge2r4.dat",
+   3020456,
+   5868
+  ],
+  "d3961a870f1a857d216919aa.mp3": [
+   "bmxmge2r4.dat",
+   3026324,
+   4615
+  ],
+  "251646cb6c030ad38df4e9b2.mp3": [
+   "bmxmge2r4.dat",
+   3030939,
+   3256
+  ],
+  "bec07d2cc68a007aff1a81b5.mp3": [
+   "bmxmge2r4.dat",
+   3034195,
+   4197
+  ],
+  "6c658e5b71a8c8581c7920ff.mp3": [
+   "bmxmge2r4.dat",
+   3038392,
+   5450
+  ],
+  "135ef94d9df951690e0111be.mp3": [
+   "bmxmge2r4.dat",
+   3043842,
+   6077
+  ],
+  "37286535963a3e5879772486.mp3": [
+   "bmxmge2r4.dat",
+   3049919,
+   6077
+  ],
+  "364508f56c94edb2a2d44268.mp3": [
+   "bmxmge2r4.dat",
+   3055996,
+   5346
+  ],
+  "03f72bcba081fa5687f318fd.mp3": [
+   "bmxmge2r4.dat",
+   3061342,
+   5659
+  ],
+  "2079ea35ab76ba30faf6305c.mp3": [
+   "bmxmge2r4.dat",
+   3067001,
+   3779
+  ],
+  "a9a0399888402d0791a6a2d5.mp3": [
+   "bmxmge2r4.dat",
+   3070780,
+   2734
+  ],
+  "743a50d8caf956e4c38670bf.mp3": [
+   "bmxmge2r4.dat",
+   3073514,
+   4406
+  ],
+  "540bcfdacdd58b54485e98d3.mp3": [
+   "bmxmge2r4.dat",
+   3077920,
+   4615
+  ],
+  "ae6d870932a43eb237fd7069.mp3": [
+   "bmxmge2r4.dat",
+   3082535,
+   4406
+  ],
+  "67f833aa849d148dff5e52d2.mp3": [
+   "bmxmge2r4.dat",
+   3086941,
+   5346
+  ],
+  "f2b24003d76d349c7235a071.mp3": [
+   "bmxmge2r4.dat",
+   3092287,
+   3779
+  ],
+  "85f83954138c2f7771f60ac3.mp3": [
+   "bmxmge2r4.dat",
+   3096066,
+   8690
+  ],
+  "179589f3cba7ef435ce63d52.mp3": [
+   "bmxmge2r4.dat",
+   3104756,
+   5659
+  ],
+  "b22c4c6114d8be99eab1a60e.mp3": [
+   "bmxmge2r4.dat",
+   3110415,
+   4406
+  ],
+  "235a8a2ba07dfc4c7321d3bf.mp3": [
+   "bmxmge2r4.dat",
+   3114821,
+   5450
+  ],
+  "b71beec9185a43e3dce7d351.mp3": [
+   "bmxmge2r4.dat",
+   3120271,
+   3674
+  ],
+  "ae0ee2cf423a3295d5fef336.mp3": [
+   "bmxmge2r4.dat",
+   3123945,
+   4406
+  ],
+  "f251f0aef3d3585b42b7b5a5.mp3": [
+   "bmxmge2r4.dat",
+   3128351,
+   4615
+  ],
+  "b33721fc863875437586392c.mp3": [
+   "bmxmge2r4.dat",
+   3132966,
+   3988
+  ],
+  "f5a380ef5697218dc69a01ec.mp3": [
+   "bmxmge2r4.dat",
+   3136954,
+   5346
+  ],
+  "045e158c82b815151c09dcab.mp3": [
+   "bmxmge2r4.dat",
+   3142300,
+   4615
+  ],
+  "8fe57edc24f77347a63f6721.mp3": [
+   "bmxmge2r4.dat",
+   3146915,
+   2943
+  ],
+  "38b0a49e1b254939dd4fff13.mp3": [
+   "bmxmge2r4.dat",
+   3149858,
+   4197
+  ],
+  "a1041392aeff33aa0ae39881.mp3": [
+   "bmxmge2r4.dat",
+   3154055,
+   7958
+  ],
+  "c444d4e2a90660c3c09de6d2.mp3": [
+   "bmxmge2r4.dat",
+   3162013,
+   7540
+  ],
+  "79f2e1f45423ad87ebfb6cf2.mp3": [
+   "bmxmge2r4.dat",
+   3169553,
+   5868
+  ],
+  "c1df82e4611d518f3ce8941c.mp3": [
+   "bmxmge2r4.dat",
+   3175421,
+   3988
+  ],
+  "21d4dc38d630a4ae19373c60.mp3": [
+   "bmxmge2r4.dat",
+   3179409,
+   4197
+  ],
+  "201b18f2af08343f4f615cd7.mp3": [
+   "bmxmge2r4.dat",
+   3183606,
+   4928
+  ],
+  "d6de9b18ae2dbb8d12c3051e.mp3": [
+   "bmxmge2r4.dat",
+   3188534,
+   2943
+  ],
+  "5af358adb9799a2cb0f0d0a9.mp3": [
+   "bmxmge2r4.dat",
+   3191477,
+   2943
+  ],
+  "f397cae1d52c94d853b79d43.mp3": [
+   "bmxmge2r4.dat",
+   3194420,
+   3674
+  ],
+  "5bbc65fe076026119d40d88a.mp3": [
+   "bmxmge2r4.dat",
+   3198094,
+   3256
+  ],
+  "162ddefa90c80c620520332d.mp3": [
+   "bmxmge2r4.dat",
+   3201350,
+   4197
+  ],
+  "7d39a141288ea3e66cfa09d4.mp3": [
+   "bmxmge2r4.dat",
+   3205547,
+   4719
+  ],
+  "85b0aab192855361c7793f5c.mp3": [
+   "bmxmge2r4.dat",
+   3210266,
+   4615
+  ],
+  "819c805f08252118fac890c5.mp3": [
+   "bmxmge2r4.dat",
+   3214881,
+   4197
+  ],
+  "c6088f761fdbde97d6e3ae35.mp3": [
+   "bmxmge2r4.dat",
+   3219078,
+   4197
+  ],
+  "2364f3a873d7e3f690030374.mp3": [
+   "bmxmge2r4.dat",
+   3223275,
+   6809
+  ],
+  "97cf1bcffff79130871d76c5.mp3": [
+   "bmxmge2r4.dat",
+   3230084,
+   3465
+  ],
+  "02518c46143b03c8235d66fe.mp3": [
+   "bmxmge2r4.dat",
+   3233549,
+   3674
+  ],
+  "d2ab62b2614aaa673d516e85.mp3": [
+   "bmxmge2r4.dat",
+   3237223,
+   3047
+  ],
+  "8f4309e2fb287b876271b051.mp3": [
+   "bmxmge2r4.dat",
+   3240270,
+   3988
+  ],
+  "32a46f849f0a85fb8ea46f5b.mp3": [
+   "bmxmge2r4.dat",
+   3244258,
+   3988
+  ],
+  "5dd7ee87d33ee65a2c6052cb.mp3": [
+   "bmxmge2r4.dat",
+   3248246,
+   3779
+  ],
+  "e885d752a56c84168d1bc0a0.mp3": [
+   "bmxmge2r4.dat",
+   3252025,
+   4615
+  ],
+  "03dc640d078f06656edae14d.mp3": [
+   "bmxmge2r4.dat",
+   3256640,
+   3779
+  ],
+  "506e14d56ee6fb13e6bc1017.mp3": [
+   "bmxmge2r4.dat",
+   3260419,
+   3779
+  ],
+  "fe2f0bfe994a4c8e0d76d7af.mp3": [
+   "bmxmge2r4.dat",
+   3264198,
+   4197
+  ],
+  "27280770e1da0c171d0a3789.mp3": [
+   "bmxmge2r4.dat",
+   3268395,
+   3674
+  ],
+  "08c2ddb0b03e40cbf4b8e7d7.mp3": [
+   "bmxmge2r4.dat",
+   3272069,
+   3988
+  ]
+ },
+ "words": [
+  {
+   "id": "mxmetsobq1mqxl",
+   "en": "to look",
+   "de": "schauen, sehen, aussehen"
+  },
+  {
+   "id": "mxmetsocbq3y85",
+   "en": "to love",
+   "de": "lieben, gern mögen"
+  },
+  {
+   "id": "mxmetsoc2d5o3a",
+   "en": "to go",
+   "de": "gehen, fahren"
+  },
+  {
+   "id": "mxmetsocivxf6d",
+   "en": "to like",
+   "de": "mögen"
+  },
+  {
+   "id": "mxmetsoceo1khg",
+   "en": "to eat",
+   "de": "essen"
+  },
+  {
+   "id": "mxmetsocel6hv7",
+   "en": "people",
+   "de": "Menschen, Leute"
+  },
+  {
+   "id": "mxmetsoclkk03v",
+   "en": "girl, girls",
+   "de": "Mädchen"
+  },
+  {
+   "id": "mxmetsoc8b8sks",
+   "en": "friend, friends",
+   "de": "Freund, Freunde"
+  },
+  {
+   "id": "mxmetsocntv8t4",
+   "en": "parents",
+   "de": "Eltern"
+  },
+  {
+   "id": "mxmetsoccnusy3",
+   "en": "animal, animals",
+   "de": "Tier, Tiere"
+  },
+  {
+   "id": "mxmetsocvaobc0",
+   "en": "dog, dogs",
+   "de": "Hund, Hunde"
+  },
+  {
+   "id": "mxmetsocr6r68g",
+   "en": "cat, cats",
+   "de": "Katze, Katzen"
+  },
+  {
+   "id": "mxmetsoc6lmyh9",
+   "en": "mouse, mice",
+   "de": "Maus, Mäuse"
+  },
+  {
+   "id": "mxmetsoc8qia7k",
+   "en": "rat, rats",
+   "de": "Ratte, Ratten"
+  },
+  {
+   "id": "mxmetsocyklf87",
+   "en": "rabbit, rabbits",
+   "de": "Kaninchen"
+  },
+  {
+   "id": "mxmetsoccr4ly5",
+   "en": "squirrel",
+   "de": "Eichhörnchen"
+  },
+  {
+   "id": "mxmetsoc31m7oc",
+   "en": "worm, worms",
+   "de": "Wurm, Würmer"
+  },
+  {
+   "id": "mxmetsocu7mtu0",
+   "en": "thing",
+   "de": "Ding, Sache"
+  },
+  {
+   "id": "mxmetsocyhgxny",
+   "en": "ball, balls",
+   "de": "Ball, Bälle"
+  },
+  {
+   "id": "mxmetsoc1f6a3c",
+   "en": "picture, pictures",
+   "de": "Bild, Bilder"
+  },
+  {
+   "id": "mxmetsocyoun9u",
+   "en": "school, schools",
+   "de": "Schule, Schulen"
+  },
+  {
+   "id": "mxmetsocbeh1ub",
+   "en": "colour, colours",
+   "de": "Farbe, Farben"
+  },
+  {
+   "id": "mxmetsoc9liknd",
+   "en": "number, numbers",
+   "de": "Nummer, Zahl"
+  },
+  {
+   "id": "mxmetsoc5i4wpm",
+   "en": "puzzle",
+   "de": "Rätsel"
+  },
+  {
+   "id": "mxmetsocucl1su",
+   "en": "alphabet",
+   "de": "Alphabet"
+  },
+  {
+   "id": "mxmetsochlfpwd",
+   "en": "word, words",
+   "de": "Wort, Wörter"
+  },
+  {
+   "id": "mxmetsocyq5jlw",
+   "en": "nice",
+   "de": "lieb, nett"
+  },
+  {
+   "id": "mxmetsocnzomhi",
+   "en": "crazy",
+   "de": "verrückt"
+  },
+  {
+   "id": "mxmetsoctfzmcz",
+   "en": "big",
+   "de": "groß"
+  },
+  {
+   "id": "mxmetsoc2a4bdt",
+   "en": "great",
+   "de": "großartig, toll, super"
+  },
+  {
+   "id": "mxmetsociow267",
+   "en": "right",
+   "de": "richtig, korrekt"
+  },
+  {
+   "id": "mxmetsoco7ynkm",
+   "en": "different",
+   "de": "anders, verschieden"
+  },
+  {
+   "id": "mxmetsocugyicg",
+   "en": "boy, boys",
+   "de": "Junge, Jungen"
+  },
+  {
+   "id": "mxmetsoc5yh459",
+   "en": "yes / no",
+   "de": "ja, nein"
+  },
+  {
+   "id": "mxmetsocs1u7yd",
+   "en": "too",
+   "de": "auch"
+  },
+  {
+   "id": "mxmetsoctxawu1",
+   "en": "here",
+   "de": "hier"
+  },
+  {
+   "id": "mxmetsoca7jo64",
+   "en": "sorry",
+   "de": "Entschuldigung"
+  },
+  {
+   "id": "mxmetsoc0ns8or",
+   "en": "please",
+   "de": "bitte"
+  },
+  {
+   "id": "mxmetsoc4y41i7",
+   "en": "Greenwich",
+   "de": "Greenwich"
+  },
+  {
+   "id": "mxmetsocjdkqnk",
+   "en": "Germany",
+   "de": "Deutschland"
+  },
+  {
+   "id": "mxmetsoc5xwwms",
+   "en": "thank you",
+   "de": "danke"
+  },
+  {
+   "id": "mxmetsock86z0u",
+   "en": "the same",
+   "de": "das Gleiche, derselbe, dieselbe, dasselbe"
+  },
+  {
+   "id": "mxmetsocnaiv68",
+   "en": "one",
+   "de": "eins"
+  },
+  {
+   "id": "mxmetsoc3o4hxf",
+   "en": "two",
+   "de": "zwei"
+  },
+  {
+   "id": "mxmetsoc2mfltk",
+   "en": "three",
+   "de": "drei"
+  },
+  {
+   "id": "mxmetsocze3dch",
+   "en": "four",
+   "de": "vier"
+  },
+  {
+   "id": "mxmetsoc137hdt",
+   "en": "five",
+   "de": "fünf"
+  },
+  {
+   "id": "mxmetsoc4z8r18",
+   "en": "six",
+   "de": "sechs"
+  },
+  {
+   "id": "mxmetsoche4nci",
+   "en": "seven",
+   "de": "sieben"
+  },
+  {
+   "id": "mxmetsoc8y7m99",
+   "en": "eight",
+   "de": "acht"
+  },
+  {
+   "id": "mxmetsoc6ipw1o",
+   "en": "nine",
+   "de": "neun"
+  },
+  {
+   "id": "mxmetsoc84pvnm",
+   "en": "ten",
+   "de": "zehn"
+  },
+  {
+   "id": "mxmetsocs68y8f",
+   "en": "eleven",
+   "de": "elf"
+  },
+  {
+   "id": "mxmetsocgqsv4g",
+   "en": "twelve",
+   "de": "zwölf"
+  },
+  {
+   "id": "mxmetsocajx8s5",
+   "en": "red",
+   "de": "rot"
+  },
+  {
+   "id": "mxmetsocs1kxqy",
+   "en": "yellow",
+   "de": "gelb"
+  },
+  {
+   "id": "mxmetsocsott3x",
+   "en": "orange",
+   "de": "orange"
+  },
+  {
+   "id": "mxmetsocys3uxv",
+   "en": "blue",
+   "de": "blau"
+  },
+  {
+   "id": "mxmetsoc71pfak",
+   "en": "green",
+   "de": "grün"
+  },
+  {
+   "id": "mxmetsocpv8j31",
+   "en": "pink",
+   "de": "pink"
+  },
+  {
+   "id": "mxmetsocd68qmu",
+   "en": "purple",
+   "de": "lila"
+  },
+  {
+   "id": "mxmetsocjtg4au",
+   "en": "grey",
+   "de": "grau"
+  },
+  {
+   "id": "mxmetsoc14bv4b",
+   "en": "white",
+   "de": "weiß"
+  },
+  {
+   "id": "mxmetsocbbc2te",
+   "en": "black",
+   "de": "schwarz"
+  },
+  {
+   "id": "mxmetsocowatyz",
+   "en": "at home",
+   "de": "zu Hause"
+  },
+  {
+   "id": "mxmetsoccruho4",
+   "en": "family",
+   "de": "Familie"
+  },
+  {
+   "id": "mxmetsocsfaw55",
+   "en": "to live",
+   "de": "wohnen, leben"
+  },
+  {
+   "id": "mxmetsocxqwi9b",
+   "en": "flat",
+   "de": "Wohnung"
+  },
+  {
+   "id": "mxmetsocdihami",
+   "en": "in the street",
+   "de": "in der Straße, auf der Straße"
+  },
+  {
+   "id": "mxmetsocfqe5ao",
+   "en": "house",
+   "de": "Haus"
+  },
+  {
+   "id": "mxmetsocghlo95",
+   "en": "door",
+   "de": "Tür"
+  },
+  {
+   "id": "mxmetsoczb4mrx",
+   "en": "TV",
+   "de": "Fernseher"
+  },
+  {
+   "id": "mxmetsocmcft0m",
+   "en": "chair",
+   "de": "Stuhl, Sessel"
+  },
+  {
+   "id": "mxmetsocqjj6v7",
+   "en": "table",
+   "de": "Tisch"
+  },
+  {
+   "id": "mxmetsocwgbysv",
+   "en": "shower",
+   "de": "Dusche"
+  },
+  {
+   "id": "mxmetsocgssrw4",
+   "en": "bath",
+   "de": "Bad, Badewanne"
+  },
+  {
+   "id": "mxmetsoc50sa1r",
+   "en": "toilet",
+   "de": "Toilette"
+  },
+  {
+   "id": "mxmetsoc0apvgv",
+   "en": "bed",
+   "de": "Bett"
+  },
+  {
+   "id": "mxmetsocyixsv2",
+   "en": "clock",
+   "de": "Uhr"
+  },
+  {
+   "id": "mxmetsocy455ch",
+   "en": "wardrobe",
+   "de": "Kleiderschrank"
+  },
+  {
+   "id": "mxmetsoc3yivoy",
+   "en": "cupboard",
+   "de": "Küchenschrank"
+  },
+  {
+   "id": "mxmetsocgj37kz",
+   "en": "cooker",
+   "de": "Herd"
+  },
+  {
+   "id": "mxmetsocjvxj9y",
+   "en": "living room",
+   "de": "Wohnzimmer"
+  },
+  {
+   "id": "mxmetsocgtigy7",
+   "en": "bedroom",
+   "de": "Schlafzimmer"
+  },
+  {
+   "id": "mxmetsocthbnrg",
+   "en": "kitchen",
+   "de": "Küche"
+  },
+  {
+   "id": "mxmetsocp4tlpi",
+   "en": "bathroom",
+   "de": "Bad, Badezimmer"
+  },
+  {
+   "id": "mxmetsocwiksgk",
+   "en": "good",
+   "de": "gut"
+  },
+  {
+   "id": "mxmetsocdc5orc",
+   "en": "biscuit",
+   "de": "Keks"
+  },
+  {
+   "id": "mxmetsoci9spl6",
+   "en": "under",
+   "de": "unter"
+  },
+  {
+   "id": "mxmetsocnmbt0r",
+   "en": "to help",
+   "de": "helfen"
+  },
+  {
+   "id": "mxmetsockmmeza",
+   "en": "to collect",
+   "de": "sammeln"
+  },
+  {
+   "id": "mxmetsociyw9xz",
+   "en": "new",
+   "de": "neu"
+  },
+  {
+   "id": "mxmetsocmhftse",
+   "en": "small",
+   "de": "klein"
+  },
+  {
+   "id": "mxmetsocfihuqb",
+   "en": "sister",
+   "de": "Schwester"
+  },
+  {
+   "id": "mxmetsocx4vyxk",
+   "en": "little",
+   "de": "klein"
+  },
+  {
+   "id": "mxmetsocfgr6u8",
+   "en": "brother",
+   "de": "Bruder"
+  },
+  {
+   "id": "mxmetsocsbbxr5",
+   "en": "father",
+   "de": "Vater"
+  },
+  {
+   "id": "mxmetsocayu972",
+   "en": "mother",
+   "de": "Mutter"
+  },
+  {
+   "id": "mxmetsocx8h8eo",
+   "en": "cousin",
+   "de": "Cousin, Cousine"
+  },
+  {
+   "id": "mxmetsocd37q3q",
+   "en": "an",
+   "de": "ein"
+  },
+  {
+   "id": "mxmetsocs7shxp",
+   "en": "only child",
+   "de": "Einzelkind"
+  },
+  {
+   "id": "mxmetsoc7war0q",
+   "en": "dad",
+   "de": "Papa"
+  },
+  {
+   "id": "mxmetsoc9j6lds",
+   "en": "she's",
+   "de": "sie ist"
+  },
+  {
+   "id": "mxmetsocaxd6o1",
+   "en": "isn't",
+   "de": "ist nicht"
+  },
+  {
+   "id": "mxmetsocp1eo1k",
+   "en": "always",
+   "de": "immer"
+  },
+  {
+   "id": "mxmetsoczwsvs9",
+   "en": "easy",
+   "de": "einfach"
+  },
+  {
+   "id": "mxmetsoc5d0wh3",
+   "en": "he's",
+   "de": "er ist"
+  },
+  {
+   "id": "mxmetsocth9v5f",
+   "en": "mum",
+   "de": "Mama"
+  },
+  {
+   "id": "mxmetsocaut8nm",
+   "en": "uncle",
+   "de": "Onkel"
+  },
+  {
+   "id": "mxmetsocrjr0s0",
+   "en": "aunt",
+   "de": "Tante"
+  },
+  {
+   "id": "mxmetsochpo6h3",
+   "en": "grandad",
+   "de": "Opa"
+  },
+  {
+   "id": "mxmetsoc6ktc2c",
+   "en": "grandma",
+   "de": "Oma"
+  },
+  {
+   "id": "mxmetsocbrw34r",
+   "en": "family tree",
+   "de": "Stammbaum"
+  },
+  {
+   "id": "mxmetsocm4b3ji",
+   "en": "fun",
+   "de": "witzig, Spaß"
+  },
+  {
+   "id": "mxmetsocr3yshr",
+   "en": "OK",
+   "de": "in Ordnung"
+  },
+  {
+   "id": "mxmetsocv3iitz",
+   "en": "quiet",
+   "de": "ruhig"
+  },
+  {
+   "id": "mxmetsocnnltr2",
+   "en": "small",
+   "de": "klein"
+  },
+  {
+   "id": "mxmetsocthxe9i",
+   "en": "tall",
+   "de": "groß"
+  },
+  {
+   "id": "mxmetsoc361189",
+   "en": "friendly",
+   "de": "freundlich"
+  },
+  {
+   "id": "mxmetsoc4efvj5",
+   "en": "clever",
+   "de": "schlau"
+  },
+  {
+   "id": "mxmetsoc0i5bqy",
+   "en": "silly",
+   "de": "albern, dumm"
+  },
+  {
+   "id": "mxmetsoc6tcckp",
+   "en": "noisy",
+   "de": "laut"
+  },
+  {
+   "id": "mxmetsoc7dmkml",
+   "en": "short",
+   "de": "klein, kurz"
+  },
+  {
+   "id": "mxmetsocrkn7f3",
+   "en": "crazy",
+   "de": "verrückt"
+  },
+  {
+   "id": "mxmetsocbt9o33",
+   "en": "nice",
+   "de": "nett"
+  },
+  {
+   "id": "mxmetsocr9n1mq",
+   "en": "cool",
+   "de": "cool"
+  },
+  {
+   "id": "mxmetsocydwlfe",
+   "en": "great",
+   "de": "großartig"
+  },
+  {
+   "id": "mxmetsochzop2z",
+   "en": "guinea pig",
+   "de": "Meerschweinchen"
+  },
+  {
+   "id": "mxmetsocsr1p1f",
+   "en": "quiet",
+   "de": "still, ruhig, leise"
+  },
+  {
+   "id": "mxmetsoczscvd6",
+   "en": "language",
+   "de": "Sprache"
+  },
+  {
+   "id": "mxmetsocsrnahk",
+   "en": "only",
+   "de": "erst, bloß, nur"
+  },
+  {
+   "id": "mxmetsocm2qom3",
+   "en": "wrong",
+   "de": "falsch"
+  },
+  {
+   "id": "mxmetsockphmvr",
+   "en": "thanks",
+   "de": "danke"
+  },
+  {
+   "id": "mxmetsocdlrvko",
+   "en": "very",
+   "de": "sehr"
+  },
+  {
+   "id": "mxmetsocwrk79g",
+   "en": "some",
+   "de": "einige, ein paar, etwas"
+  },
+  {
+   "id": "mxmetsocxxxbmw",
+   "en": "of",
+   "de": "von"
+  },
+  {
+   "id": "mxmetsocbtio37",
+   "en": "to say hello to",
+   "de": "grüßen, Grüße ausrichten an"
+  },
+  {
+   "id": "mxmetsoc2g4ivk",
+   "en": "to",
+   "de": "zu, nach, auf, in"
+  },
+  {
+   "id": "mxmetsoc84m2nw",
+   "en": "problem",
+   "de": "Problem, Schwierigkeit"
+  },
+  {
+   "id": "mxmetsocbz78rl",
+   "en": "there is / there are",
+   "de": "da ist, da sind, es gibt"
+  },
+  {
+   "id": "mxmetsocbh3lmk",
+   "en": "there",
+   "de": "da, dort, dahin, dorthin"
+  },
+  {
+   "id": "mxmetsocdvrmx1",
+   "en": "garden",
+   "de": "Garten"
+  },
+  {
+   "id": "mxmetsocvdxfm2",
+   "en": "behind",
+   "de": "hinter"
+  },
+  {
+   "id": "mxmetsoc9sxfz3",
+   "en": "Mr",
+   "de": "Herr"
+  },
+  {
+   "id": "mxmetsocpqy8cn",
+   "en": "Mrs",
+   "de": "Frau"
+  },
+  {
+   "id": "mxmetsocich2lp",
+   "en": "now",
+   "de": "jetzt, nun"
+  },
+  {
+   "id": "mxmetsocsawyze",
+   "en": "car",
+   "de": "Auto"
+  },
+  {
+   "id": "mxmetsocdhrad1",
+   "en": "everywhere",
+   "de": "überall, überallhin"
+  },
+  {
+   "id": "mxmetsock6soad",
+   "en": "again",
+   "de": "wieder, noch einmal"
+  },
+  {
+   "id": "mxmetsocqdzxly",
+   "en": "floor",
+   "de": "Fußboden"
+  },
+  {
+   "id": "mxmetsocnmg76l",
+   "en": "next to",
+   "de": "neben"
+  },
+  {
+   "id": "mxmetsocr8e7z5",
+   "en": "in front of",
+   "de": "vor"
+  },
+  {
+   "id": "mxmetsocbg800g",
+   "en": "to listen",
+   "de": "zuhören, anhören"
+  },
+  {
+   "id": "mxmetsoc1h48bn",
+   "en": "idea",
+   "de": "Idee, Einfall"
+  },
+  {
+   "id": "mxmetsochld0w0",
+   "en": "loft",
+   "de": "Dachboden"
+  },
+  {
+   "id": "mxmetsoc1zjh1t",
+   "en": "own",
+   "de": "eigene, eigener, eigenes"
+  },
+  {
+   "id": "mxmetsoc0oxjso",
+   "en": "in the middle",
+   "de": "in der Mitte, mitten in"
+  },
+  {
+   "id": "mxmetsocky43zt",
+   "en": "on the right",
+   "de": "auf der rechten Seite"
+  },
+  {
+   "id": "mxmetsocblxq39",
+   "en": "on the left",
+   "de": "auf der linken Seite"
+  },
+  {
+   "id": "mxmetsoc84qegk",
+   "en": "things in my room",
+   "de": "Dinge in meinem Zimmer"
+  },
+  {
+   "id": "mxmetsocjezy32",
+   "en": "wardrobe",
+   "de": "Kleiderschrank"
+  },
+  {
+   "id": "mxmetsochq434y",
+   "en": "bed",
+   "de": "Bett"
+  },
+  {
+   "id": "mxmetsoc9k04hz",
+   "en": "table",
+   "de": "Tisch"
+  },
+  {
+   "id": "mxmetsocpcz2eu",
+   "en": "chair",
+   "de": "Stuhl"
+  },
+  {
+   "id": "mxmetsoclvh41e",
+   "en": "lamp",
+   "de": "Lampe"
+  },
+  {
+   "id": "mxmetsoc6o0e6h",
+   "en": "mirror",
+   "de": "Spiegel"
+  },
+  {
+   "id": "mxmetsocd9cm9l",
+   "en": "shelf / shelves",
+   "de": "Regal, Regale"
+  },
+  {
+   "id": "mxmetsocxhcbuh",
+   "en": "rug",
+   "de": "Teppich"
+  },
+  {
+   "id": "mxmetsoc4u6fpj",
+   "en": "guitar",
+   "de": "Gitarre"
+  },
+  {
+   "id": "mxmetsocmob1c8",
+   "en": "skateboard",
+   "de": "Skateboard"
+  },
+  {
+   "id": "mxmetsocyu5os9",
+   "en": "poster",
+   "de": "Poster"
+  },
+  {
+   "id": "mxmetsocsp0710",
+   "en": "toy",
+   "de": "Spielzeug"
+  },
+  {
+   "id": "mxmetsochvs7b4",
+   "en": "cuddly toy",
+   "de": "Stofftier"
+  },
+  {
+   "id": "mxmetsocf7xlzu",
+   "en": "computer",
+   "de": "Computer"
+  },
+  {
+   "id": "mxmetsoc9vbr0z",
+   "en": "thirteen",
+   "de": "dreizehn"
+  },
+  {
+   "id": "mxmetsocgohpew",
+   "en": "fourteen",
+   "de": "vierzehn"
+  },
+  {
+   "id": "mxmetsoczvq4fi",
+   "en": "fifteen",
+   "de": "fünfzehn"
+  },
+  {
+   "id": "mxmetsoc84uuv0",
+   "en": "sixteen",
+   "de": "sechzehn"
+  },
+  {
+   "id": "mxmetsocvfocum",
+   "en": "seventeen",
+   "de": "siebzehn"
+  },
+  {
+   "id": "mxmetsocqkvjat",
+   "en": "eighteen",
+   "de": "achtzehn"
+  },
+  {
+   "id": "mxmetsoclh9ys2",
+   "en": "nineteen",
+   "de": "neunzehn"
+  },
+  {
+   "id": "mxmetsocy31npr",
+   "en": "twenty",
+   "de": "zwanzig"
+  },
+  {
+   "id": "mxmetsoc6o2xde",
+   "en": "twenty-one",
+   "de": "einundzwanzig"
+  },
+  {
+   "id": "mxmetsocrt56va",
+   "en": "twenty-two",
+   "de": "zweiundzwanzig"
+  },
+  {
+   "id": "mxmetsocwi1aom",
+   "en": "twenty-three",
+   "de": "dreiundzwanzig"
+  },
+  {
+   "id": "mxmetsochdj24m",
+   "en": "twenty-four",
+   "de": "vierundzwanzig"
+  },
+  {
+   "id": "mxmetsockcmecp",
+   "en": "twenty-five",
+   "de": "fünfundzwanzig"
+  },
+  {
+   "id": "mxmetsocy7epqo",
+   "en": "twenty-six",
+   "de": "sechsundzwanzig"
+  },
+  {
+   "id": "mxmetsocxjx774",
+   "en": "twenty-seven",
+   "de": "siebenundzwanzig"
+  },
+  {
+   "id": "mxmetsoc2paccx",
+   "en": "twenty-eight",
+   "de": "achtundzwanzig"
+  },
+  {
+   "id": "mxmetsocuq5h6t",
+   "en": "twenty-nine",
+   "de": "neunundzwanzig"
+  },
+  {
+   "id": "mxmetsoczc90nn",
+   "en": "thirty",
+   "de": "dreißig"
+  },
+  {
+   "id": "mxmetsoclyomc1",
+   "en": "forty",
+   "de": "vierzig"
+  },
+  {
+   "id": "mxmetsochimp02",
+   "en": "fifty",
+   "de": "fünfzig"
+  },
+  {
+   "id": "mxmetsoc1icfg5",
+   "en": "sixty",
+   "de": "sechzig"
+  },
+  {
+   "id": "mxmetsoclt7ogz",
+   "en": "seventy",
+   "de": "siebzig"
+  },
+  {
+   "id": "mxmetsockzpkav",
+   "en": "eighty",
+   "de": "achtzig"
+  },
+  {
+   "id": "mxmetsochsfx2c",
+   "en": "ninety",
+   "de": "neunzig"
+  },
+  {
+   "id": "mxmetsocmebysw",
+   "en": "a hundred / one hundred",
+   "de": "hundert"
+  },
+  {
+   "id": "mxmetsoct9y9it",
+   "en": "two hundred",
+   "de": "zweihundert"
+  },
+  {
+   "id": "mxmetsocr0ltwi",
+   "en": "three hundred",
+   "de": "dreihundert"
+  },
+  {
+   "id": "mxmetsocsb49sy",
+   "en": "four hundred",
+   "de": "vierhundert"
+  },
+  {
+   "id": "mxmetsocdkkcno",
+   "en": "five hundred",
+   "de": "fünfhundert"
+  },
+  {
+   "id": "mxmetsoc6h70ym",
+   "en": "six hundred",
+   "de": "sechshundert"
+  },
+  {
+   "id": "mxmetsocdvettl",
+   "en": "seven hundred",
+   "de": "siebenhundert"
+  },
+  {
+   "id": "mxmetsocz8xesf",
+   "en": "eight hundred",
+   "de": "achthundert"
+  },
+  {
+   "id": "mxmetsocjmtqz2",
+   "en": "nine hundred",
+   "de": "neunhundert"
+  },
+  {
+   "id": "mxmetsocvcnjme",
+   "en": "nine hundred and ninety-nine",
+   "de": "neunhundertneunundneunzig"
+  },
+  {
+   "id": "mxmetsoc44crwv",
+   "en": "answer",
+   "de": "Antwort"
+  },
+  {
+   "id": "mxmetsocb3edoo",
+   "en": "wall",
+   "de": "Wand, Mauer"
+  },
+  {
+   "id": "mxmetsocirbpas",
+   "en": "fridge",
+   "de": "Kühlschrank"
+  },
+  {
+   "id": "mxmetsoculgjb8",
+   "en": "address",
+   "de": "Adresse"
+  },
+  {
+   "id": "mxmetsocdg6f5x",
+   "en": "its",
+   "de": "sein, seine, ihr, ihre"
+  },
+  {
+   "id": "mxmetsoc4eb42t",
+   "en": "I",
+   "de": "ich"
+  },
+  {
+   "id": "mxmetsoclxw6w6",
+   "en": "you",
+   "de": "du"
+  },
+  {
+   "id": "mxmetsoc45q38z",
+   "en": "he",
+   "de": "er"
+  },
+  {
+   "id": "mxmetsoc60pztl",
+   "en": "she",
+   "de": "sie"
+  },
+  {
+   "id": "mxmetsoc5jtkdl",
+   "en": "it",
+   "de": "es"
+  },
+  {
+   "id": "mxmetsoctgqeff",
+   "en": "we",
+   "de": "wir"
+  },
+  {
+   "id": "mxmetsoc6ssuu1",
+   "en": "you",
+   "de": "ihr, Sie"
+  },
+  {
+   "id": "mxmetsoczqu72u",
+   "en": "they",
+   "de": "sie"
+  },
+  {
+   "id": "mxmetsocsjnkjf",
+   "en": "my",
+   "de": "mein, meine"
+  },
+  {
+   "id": "mxmetsoc5h1zdj",
+   "en": "your",
+   "de": "dein, deine"
+  },
+  {
+   "id": "mxmetsocabffi1",
+   "en": "his",
+   "de": "sein, seine"
+  },
+  {
+   "id": "mxmetsocqz7ehu",
+   "en": "her",
+   "de": "ihr, ihre"
+  },
+  {
+   "id": "mxmetsoc33g5ve",
+   "en": "its",
+   "de": "sein, seine"
+  },
+  {
+   "id": "mxmetsocx3pjgw",
+   "en": "our",
+   "de": "unser, unsere"
+  },
+  {
+   "id": "mxmetsoc9mnu9q",
+   "en": "your",
+   "de": "euer, eure"
+  },
+  {
+   "id": "mxmetsocscbwv9",
+   "en": "their",
+   "de": "ihr, ihre"
+  },
+  {
+   "id": "mxmetsocaicon0",
+   "en": "to remember",
+   "de": "sich erinnern an, sich merken, denken an"
+  },
+  {
+   "id": "mxmetsocuzf127",
+   "en": "or",
+   "de": "oder"
+  },
+  {
+   "id": "mxmetsockwb7wl",
+   "en": "more",
+   "de": "mehr, weiter"
+  },
+  {
+   "id": "mxmetsocubcykh",
+   "en": "fantasy",
+   "de": "Fantasie, Traum"
+  },
+  {
+   "id": "mxmetsocan5j21",
+   "en": "to draw",
+   "de": "zeichnen"
+  },
+  {
+   "id": "mxmetsocxjtuyt",
+   "en": "step",
+   "de": "Stufe, Schritt"
+  },
+  {
+   "id": "mxmetsocke57vf",
+   "en": "roof",
+   "de": "Dach"
+  },
+  {
+   "id": "mxmetsocvfngvn",
+   "en": "door",
+   "de": "Tür"
+  },
+  {
+   "id": "mxmetsocjemdn0",
+   "en": "window",
+   "de": "Fenster"
+  },
+  {
+   "id": "mxmetsocyz48me",
+   "en": "loft",
+   "de": "Dachboden"
+  },
+  {
+   "id": "mxmetsoc71iccx",
+   "en": "hall",
+   "de": "Flur"
+  },
+  {
+   "id": "mxmetsoc571t8x",
+   "en": "cellar",
+   "de": "Keller"
+  },
+  {
+   "id": "mxmetsocyq9cyy",
+   "en": "terrace",
+   "de": "Terrasse"
+  },
+  {
+   "id": "mxmetsocyyliu9",
+   "en": "balcony",
+   "de": "Balkon"
+  },
+  {
+   "id": "mxmetsoc5ja5d1",
+   "en": "garage",
+   "de": "Garage"
+  },
+  {
+   "id": "mxmetsocv5djpu",
+   "en": "shed",
+   "de": "Schuppen"
+  },
+  {
+   "id": "mxmetsoc51iltl",
+   "en": "garden",
+   "de": "Garten"
+  },
+  {
+   "id": "mxmetsocmxljjb",
+   "en": "busy",
+   "de": "belebt, beschäftigt"
+  },
+  {
+   "id": "mxmetsoc0pg79y",
+   "en": "Who … for?",
+   "de": "Für wen?"
+  },
+  {
+   "id": "mxmetsocostj23",
+   "en": "who",
+   "de": "wer, wem, wen"
+  },
+  {
+   "id": "mxmetsoc1z06dk",
+   "en": "to explore",
+   "de": "erkunden"
+  },
+  {
+   "id": "mxmetsocj651nn",
+   "en": "best",
+   "de": "beste, bester, bestes"
+  },
+  {
+   "id": "mxmetsoco174zq",
+   "en": "bag",
+   "de": "Tasche, Tüte"
+  },
+  {
+   "id": "mxmetsocfxgjtq",
+   "en": "maybe",
+   "de": "vielleicht"
+  },
+  {
+   "id": "mxmetsoc8qiufa",
+   "en": "after",
+   "de": "nach"
+  },
+  {
+   "id": "mxmetsocesnyqi",
+   "en": "visit",
+   "de": "Besuch"
+  },
+  {
+   "id": "mxmetsocsggs0l",
+   "en": "outside",
+   "de": "nach draußen, draußen"
+  },
+  {
+   "id": "mxmetsoc05zalv",
+   "en": "awful",
+   "de": "schrecklich, furchtbar"
+  },
+  {
+   "id": "mxmetsocl2ki4w",
+   "en": "Don't worry.",
+   "de": "Keine Sorge."
+  },
+  {
+   "id": "mxmetsoc4vcgja",
+   "en": "sentence",
+   "de": "Satz"
+  },
+  {
+   "id": "mxmetsoc8r66rw",
+   "en": "right",
+   "de": "richtig"
+  },
+  {
+   "id": "mxmetsocyyt2lm",
+   "en": "ending",
+   "de": "Ende, Schluss"
+  },
+  {
+   "id": "mxmetsocc91og8",
+   "en": "to talk about",
+   "de": "sprechen über, erzählen von"
+  },
+  {
+   "id": "mxmetsocsowgz2",
+   "en": "day",
+   "de": "Tag"
+  },
+  {
+   "id": "mxmetsoc6fbmij",
+   "en": "happy",
+   "de": "glücklich, froh, fröhlich"
+  },
+  {
+   "id": "mxmetsocmvqukt",
+   "en": "can't",
+   "de": "kann nicht, können nicht"
+  },
+  {
+   "id": "mxmetsocjzb5jn",
+   "en": "to meet",
+   "de": "treffen, sich treffen"
+  },
+  {
+   "id": "mxmetsocgbbe95",
+   "en": "to show",
+   "de": "zeigen"
+  },
+  {
+   "id": "mxmetsoci527sx",
+   "en": "game",
+   "de": "Spiel"
+  },
+  {
+   "id": "mxmetsoc9okojx",
+   "en": "to want",
+   "de": "wollen"
+  },
+  {
+   "id": "mxmetsoco62cjh",
+   "en": "to play",
+   "de": "spielen"
+  },
+  {
+   "id": "mxmetsocmxjup0",
+   "en": "boring",
+   "de": "langweilig"
+  },
+  {
+   "id": "mxmetsocqgkxjb",
+   "en": "You're into sports.",
+   "de": "Du magst doch Sport. Du stehst doch auf Sport."
+  },
+  {
+   "id": "mxmetsocx8iypm",
+   "en": "Try skating.",
+   "de": "Versuch es mal mit Inlineskating."
+  },
+  {
+   "id": "mxmetsocoda1sx",
+   "en": "fast",
+   "de": "schnell"
+  },
+  {
+   "id": "mxmetsoc74k2qv",
+   "en": "so",
+   "de": "so"
+  },
+  {
+   "id": "mxmetsocvrmzx3",
+   "en": "I'm sorry.",
+   "de": "Tut mir leid."
+  },
+  {
+   "id": "mxmetsocbwdsxm",
+   "en": "I'm fine.",
+   "de": "Mir geht es gut."
+  },
+  {
+   "id": "mxmetsocc7apsp",
+   "en": "cute",
+   "de": "süß"
+  },
+  {
+   "id": "mxmetsocrhc4qh",
+   "en": "lucky charm",
+   "de": "Glücksbringer"
+  },
+  {
+   "id": "mxmetsoc4exoeu",
+   "en": "text",
+   "de": "SMS"
+  },
+  {
+   "id": "mxmetsoce4u4b6",
+   "en": "reading",
+   "de": "Lesen"
+  },
+  {
+   "id": "mxmetsocqcqatd",
+   "en": "music",
+   "de": "Musik"
+  },
+  {
+   "id": "mxmetsoc6su6jt",
+   "en": "card",
+   "de": "Karte"
+  },
+  {
+   "id": "mxmetsocojicao",
+   "en": "magazine",
+   "de": "Zeitschrift"
+  },
+  {
+   "id": "mxmetsoctaqgsj",
+   "en": "to watch TV",
+   "de": "fernsehen"
+  },
+  {
+   "id": "mxmetsocwkg44a",
+   "en": "DVD",
+   "de": "DVD"
+  },
+  {
+   "id": "mxmetsocvdgvuu",
+   "en": "Me too.",
+   "de": "Ich auch."
+  },
+  {
+   "id": "mxmetsocdh0pev",
+   "en": "bike",
+   "de": "Fahrrad"
+  },
+  {
+   "id": "mxmetsocujedwt",
+   "en": "badminton",
+   "de": "Badminton"
+  },
+  {
+   "id": "mxmetsocsevzox",
+   "en": "basketball",
+   "de": "Basketball"
+  },
+  {
+   "id": "mxmetsocdvtcro",
+   "en": "football",
+   "de": "Fußball"
+  },
+  {
+   "id": "mxmetsoc8ulbl6",
+   "en": "volleyball",
+   "de": "Volleyball"
+  },
+  {
+   "id": "mxmetsochp3kk2",
+   "en": "tennis",
+   "de": "Tennis"
+  },
+  {
+   "id": "mxmetsocsd6y9f",
+   "en": "handball",
+   "de": "Handball"
+  },
+  {
+   "id": "mxmetsoc8ydod4",
+   "en": "computer games",
+   "de": "Computerspiele"
+  },
+  {
+   "id": "mxmetsoc6fvdm9",
+   "en": "with animals / cars",
+   "de": "mit Tieren, mit Autos"
+  },
+  {
+   "id": "mxmetsocyrg5fh",
+   "en": "in the garden, in the park",
+   "de": "im Garten, im Park"
+  },
+  {
+   "id": "mxmetsochtuxs1",
+   "en": "outside",
+   "de": "draußen"
+  },
+  {
+   "id": "mxmetsocs75x7h",
+   "en": "boating",
+   "de": "Bootfahren"
+  },
+  {
+   "id": "mxmetsoc0e201o",
+   "en": "cycling",
+   "de": "Fahrradfahren"
+  },
+  {
+   "id": "mxmetsocsny9za",
+   "en": "skating",
+   "de": "Inlineskaten"
+  },
+  {
+   "id": "mxmetsoc8i3zi2",
+   "en": "swimming",
+   "de": "Schwimmen"
+  },
+  {
+   "id": "mxmetsoc64ylqb",
+   "en": "horse-riding",
+   "de": "Reiten"
+  },
+  {
+   "id": "mxmetsoc6qu0wy",
+   "en": "skiing",
+   "de": "Skifahren"
+  },
+  {
+   "id": "mxmetsoco6vg7e",
+   "en": "snowboarding",
+   "de": "Snowboarden"
+  },
+  {
+   "id": "mxmetsoc9o50sd",
+   "en": "music",
+   "de": "Musik"
+  },
+  {
+   "id": "mxmetsocypgmv2",
+   "en": "models",
+   "de": "Modelle"
+  },
+  {
+   "id": "mxmetsoc8ni8ut",
+   "en": "rule",
+   "de": "Regel"
+  },
+  {
+   "id": "mxmetsocud4lpq",
+   "en": "planner",
+   "de": "Kalender, Planer"
+  },
+  {
+   "id": "mxmetsoc9w76wa",
+   "en": "lunch",
+   "de": "Mittagessen"
+  },
+  {
+   "id": "mxmetsocgu4h4z",
+   "en": "cafeteria",
+   "de": "Mensa"
+  },
+  {
+   "id": "mxmetsocz9n62f",
+   "en": "money",
+   "de": "Geld"
+  },
+  {
+   "id": "mxmetsocrgh622",
+   "en": "machine",
+   "de": "Maschine, Automat, Gerät"
+  },
+  {
+   "id": "mxmetsocb4ileb",
+   "en": "to pay",
+   "de": "bezahlen"
+  },
+  {
+   "id": "mxmetsocxexrw7",
+   "en": "finger",
+   "de": "Finger"
+  },
+  {
+   "id": "mxmetsocvhdt4o",
+   "en": "Art",
+   "de": "Kunstunterricht"
+  },
+  {
+   "id": "mxmetsockkqr7h",
+   "en": "to buy",
+   "de": "kaufen"
+  },
+  {
+   "id": "mxmetsocfbvjz5",
+   "en": "sweets",
+   "de": "Süßigkeiten"
+  },
+  {
+   "id": "mxmetsock81leo",
+   "en": "shop",
+   "de": "Laden, Geschäft"
+  },
+  {
+   "id": "mxmetsocl79vfn",
+   "en": "pen",
+   "de": "Füller"
+  },
+  {
+   "id": "mxmetsoc2e6tak",
+   "en": "pencil",
+   "de": "Bleistift"
+  },
+  {
+   "id": "mxmetsocswzwp6",
+   "en": "pencil case",
+   "de": "Federmäppchen"
+  },
+  {
+   "id": "mxmetsoc7lzl1q",
+   "en": "exercise book",
+   "de": "Übungsheft"
+  },
+  {
+   "id": "mxmetsocrb8hfg",
+   "en": "ruler",
+   "de": "Lineal"
+  },
+  {
+   "id": "mxmetsoca18a5y",
+   "en": "rubber",
+   "de": "Radiergummi"
+  },
+  {
+   "id": "mxmetsocfjd53e",
+   "en": "uniform",
+   "de": "Uniform"
+  },
+  {
+   "id": "mxmetsocg0t7jj",
+   "en": "recording studio",
+   "de": "Aufnahmestudio"
+  },
+  {
+   "id": "mxmetsocqp9x8f",
+   "en": "tutor",
+   "de": "Klassenlehrer"
+  },
+  {
+   "id": "mxmetsocarxaks",
+   "en": "classroom",
+   "de": "Klassenzimmer"
+  },
+  {
+   "id": "mxmetsocd14nvv",
+   "en": "classmate",
+   "de": "Mitschüler"
+  },
+  {
+   "id": "mxmetsocup997r",
+   "en": "to have got",
+   "de": "haben, besitzen"
+  },
+  {
+   "id": "mxmetsoca16qz7",
+   "en": "question",
+   "de": "Frage"
+  },
+  {
+   "id": "mxmetsocsk1ryf",
+   "en": "today",
+   "de": "heute"
+  },
+  {
+   "id": "mxmetsocyuzcpj",
+   "en": "schoolbag",
+   "de": "Schultasche"
+  },
+  {
+   "id": "mxmetsocchhb12",
+   "en": "tutor group",
+   "de": "Klasse"
+  },
+  {
+   "id": "mxmetsocpl0hov",
+   "en": "Good morning.",
+   "de": "Guten Morgen."
+  },
+  {
+   "id": "mxmetsocfwwbvs",
+   "en": "everyone",
+   "de": "jeder, alle"
+  },
+  {
+   "id": "mxmetsocdtqft4",
+   "en": "student",
+   "de": "Schüler"
+  },
+  {
+   "id": "mxmetsocdt3uzp",
+   "en": "to call",
+   "de": "nennen"
+  },
+  {
+   "id": "mxmetsocq2w4i8",
+   "en": "him",
+   "de": "ihn, ihm"
+  },
+  {
+   "id": "mxmetsoc4mz8ja",
+   "en": "no",
+   "de": "kein, keine"
+  },
+  {
+   "id": "mxmetsocw387mw",
+   "en": "I like singing and dancing.",
+   "de": "Ich singe und tanze gerne."
+  },
+  {
+   "id": "mxmetsocxgwsj1",
+   "en": "to sing",
+   "de": "singen"
+  },
+  {
+   "id": "mxmetsoc50j9qi",
+   "en": "to dance",
+   "de": "tanzen"
+  },
+  {
+   "id": "mxmetsocl0cxim",
+   "en": "project",
+   "de": "Projekt"
+  },
+  {
+   "id": "mxmetsoc5ej3f1",
+   "en": "well",
+   "de": "tja, nun"
+  },
+  {
+   "id": "mxmetsocp1pmv6",
+   "en": "something",
+   "de": "etwas"
+  },
+  {
+   "id": "mxmetsoc7hd0pp",
+   "en": "Wait and see!",
+   "de": "Warte ab!"
+  },
+  {
+   "id": "mxmetsoct45ah4",
+   "en": "line",
+   "de": "Linie, Zeile"
+  },
+  {
+   "id": "mxmetsocg90uyy",
+   "en": "teacher",
+   "de": "Lehrer"
+  },
+  {
+   "id": "mxmetsocuxaf3x",
+   "en": "board",
+   "de": "Tafel"
+  },
+  {
+   "id": "mxmetsocihvqt9",
+   "en": "group",
+   "de": "Gruppe, Klasse"
+  },
+  {
+   "id": "mxmetsocp0ih2h",
+   "en": "lots of",
+   "de": "viel, jede Menge"
+  },
+  {
+   "id": "mxmetsocjph3xr",
+   "en": "office",
+   "de": "Büro"
+  },
+  {
+   "id": "mxmetsoc6s9b91",
+   "en": "grandparents",
+   "de": "Großeltern"
+  },
+  {
+   "id": "mxmetsoc0b6790",
+   "en": "talent show",
+   "de": "Talentwettbewerb"
+  },
+  {
+   "id": "mxmetsocrz6q9h",
+   "en": "to send",
+   "de": "senden, schicken"
+  },
+  {
+   "id": "mxmetsoc6l9yhx",
+   "en": "food",
+   "de": "Essen"
+  },
+  {
+   "id": "mxmetsocfq61us",
+   "en": "carrot",
+   "de": "Karotte"
+  },
+  {
+   "id": "mxmetsocxda4eh",
+   "en": "pudding",
+   "de": "Pudding, Nachtisch"
+  },
+  {
+   "id": "mxmetsoc4qj4iv",
+   "en": "restaurant",
+   "de": "Restaurant, Gaststätte"
+  },
+  {
+   "id": "mxmetsocf58ati",
+   "en": "pocket money",
+   "de": "Taschengeld"
+  },
+  {
+   "id": "mxmetsoc1gegfp",
+   "en": "to use",
+   "de": "benutzen"
+  },
+  {
+   "id": "mxmetsocks9l8r",
+   "en": "Here you are.",
+   "de": "Bitte schön."
+  },
+  {
+   "id": "mxmetsochsjc6n",
+   "en": "Be polite.",
+   "de": "Seid höflich."
+  },
+  {
+   "id": "mxmetsoctjfeov",
+   "en": "whose",
+   "de": "wessen"
+  },
+  {
+   "id": "mxmetsocuwzbrx",
+   "en": "German students are lucky.",
+   "de": "Deutsche Schüler haben Glück."
+  },
+  {
+   "id": "mxmetsoccb7lua",
+   "en": "lesson",
+   "de": "Unterrichtsstunde"
+  },
+  {
+   "id": "mxmetsocxmegbw",
+   "en": "building",
+   "de": "Gebäude"
+  },
+  {
+   "id": "mxmetsocjnwkaw",
+   "en": "Art",
+   "de": "Kunst"
+  },
+  {
+   "id": "mxmetsocvtfwmj",
+   "en": "English",
+   "de": "Englisch"
+  },
+  {
+   "id": "mxmetsocdbvvik",
+   "en": "German",
+   "de": "Deutsch"
+  },
+  {
+   "id": "mxmetsoczvfa4h",
+   "en": "Geography",
+   "de": "Erdkunde"
+  },
+  {
+   "id": "mxmetsocczc892",
+   "en": "Maths",
+   "de": "Mathematik"
+  },
+  {
+   "id": "mxmetsocakerrr",
+   "en": "Science",
+   "de": "Naturwissenschaft"
+  },
+  {
+   "id": "mxmetsockn5tr1",
+   "en": "Music",
+   "de": "Musik"
+  },
+  {
+   "id": "mxmetsocull0kd",
+   "en": "Latin",
+   "de": "Latein"
+  },
+  {
+   "id": "mxmetsocineo34",
+   "en": "French",
+   "de": "Französisch"
+  },
+  {
+   "id": "mxmetsocwuwsq7",
+   "en": "History",
+   "de": "Geschichte"
+  },
+  {
+   "id": "mxmetsocbfs9n9",
+   "en": "PE",
+   "de": "Sport"
+  },
+  {
+   "id": "mxmetsoccor7b6",
+   "en": "RE",
+   "de": "Religion"
+  }
+ ]
+}
