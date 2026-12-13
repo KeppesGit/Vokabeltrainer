@@ -240,7 +240,7 @@ function showItem(i, n, x, qText) {
   if ('mediaSession' in navigator) navigator.mediaSession.metadata = new MediaMetadata({ title: qText, artist: `Vokabeln · ${i + 1}/${n}` });
 }
 
-async function buildSession(list, label) {
+async function buildSession(list, label, onProg) {
   const [pl, al] = langs(), c = cfg();
   const jobs = [];
   for (const x of list) { jobs.push({ text: x.w[pl], lang: pl }, { text: x.w[al], lang: al }); }
@@ -249,7 +249,7 @@ async function buildSession(list, label) {
   let missing = 0;
   for (const j of jobs) if (!(await TTS.has(j.text, j.lang, c))) missing++;
   if (missing) stage(label, '', `${missing} Audios werden erzeugt …`);
-  await TTS.ensureAll(jobs, c, (d, t) => { if (missing) $('st').textContent = `Stimmen werden vorbereitet: ${d} von ${t}`; bar(d / t); }, sig);
+  await TTS.ensureAll(jobs, c, (d, t) => { if (missing) $('st').textContent = `Stimmen werden vorbereitet: ${d} von ${t}`; bar(d / t); onProg?.(d, t); }, sig);
   if (sig.aborted) throw new DOMException('abgebrochen', 'AbortError');
   const parts = [{ silence: 0.4 }], marks = [];
   for (const x of list) {
@@ -408,16 +408,19 @@ $('mp3').onclick = async () => {
   if (!list.length) return alert('Keine Wörter ausgewählt.');
   stopAll(false);
   $('mp3').disabled = true;
+  const info = $('mp3info');
+  info.textContent = `MP3 mit ${list.length} Wörtern wird erstellt …`;
   try {
-    const s = await buildSession(list, 'MP3 wird erstellt …');
+    const s = await buildSession(list, 'MP3 wird erstellt …', (d, t) => info.textContent = `Stimmen werden vorbereitet: ${d} von ${t} …`);
     const d = new Date(), name = `Vokabeln ${list[0].nr}-${list[list.length - 1].nr} ${d.toISOString().slice(0, 10)}.mp3`.replace(/ /g, '_');
     const file = new File([s.blob], name, { type: 'audio/mpeg' });
-    stage('MP3 fertig', '', `${list.length} Wörter, ${Math.round(s.duration / 60)} min`); bar(0);
+    stage('Bereit?', '', 'Auf „Start“ tippen'); bar(0);
+    info.textContent = `MP3 fertig ✓ ${list.length} Wörter, ${Math.max(1, Math.round(s.duration / 60))} min`;
     if (navigator.canShare?.({ files: [file] })) {
       try { await navigator.share({ files: [file], title: 'Vokabeln' }); } catch (e) { if (e.name !== 'AbortError') download(file); }
     } else download(file);
   } catch (e) {
-    stage('Hoppla', '', 'Fehler: ' + e.message); building = null;
+    info.textContent = 'Fehler: ' + e.message; building = null;
   } finally { $('mp3').disabled = false; }
 };
 function download(file) {

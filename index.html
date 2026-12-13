@@ -68,27 +68,6 @@
   </div>
   <p id="toast" class="hint" role="status"></p>
 
-  <details id="selbox">
-    <summary><span class="sumt">Auswahl</span><small id="selinfo"></small><svg class="i" aria-hidden="true"><use href="#i-chev"/></svg></summary>
-    <div class="seg" id="dir">
-      <button data-v="de-en">Deutsch → Englisch</button>
-      <button data-v="en-de">Englisch → Deutsch</button>
-    </div>
-    <div class="row2">
-      <label><b>Von Wort Nr.</b><input id="from" type="number" min="1" inputmode="numeric"></label>
-      <label><b>Bis Wort Nr.</b><input id="to" type="number" min="1" inputmode="numeric"></label>
-    </div>
-    <div class="quick">
-      <button data-q="all" class="sm">Alle</button>
-      <button data-q="20" class="sm">Letzte 20</button>
-      <button data-q="50" class="sm">Letzte 50</button>
-    </div>
-    <label class="chk"><input id="skipArch" type="checkbox"> Archivierte Wörter überspringen</label>
-    <label class="chk"><input id="shuffle" type="checkbox"> Reihenfolge mischen</label>
-  </details>
-
-  <button id="mp3" class="wide"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg>Als MP3 speichern</button>
-  <p class="hint">Die MP3 enthält die ausgewählten Wörter mit allen Pausen und läuft auf jedem Gerät.</p>
   <audio id="player" preload="auto" playsinline></audio>
 </section>
 
@@ -121,6 +100,31 @@
 <!-- ============ EINSTELLUNGEN ============ -->
 <section id="tab-settings" class="tab" hidden>
   <h1 class="ptitle">Einstellungen</h1>
+  <details id="selbox" open>
+    <summary><span class="sumt">Was wird abgefragt?</span><small id="selinfo"></small><svg class="i" aria-hidden="true"><use href="#i-chev"/></svg></summary>
+    <div class="seg" id="dir">
+      <button data-v="de-en">Deutsch → Englisch</button>
+      <button data-v="en-de">Englisch → Deutsch</button>
+    </div>
+    <div class="row2">
+      <label><b>Von Wort Nr.</b><input id="from" type="number" min="1" inputmode="numeric"></label>
+      <label><b>Bis Wort Nr.</b><input id="to" type="number" min="1" inputmode="numeric"></label>
+    </div>
+    <div class="quick">
+      <button data-q="all" class="sm">Alle</button>
+      <button data-q="20" class="sm">Letzte 20</button>
+      <button data-q="50" class="sm">Letzte 50</button>
+    </div>
+    <label class="chk"><input id="skipArch" type="checkbox"> Archivierte Wörter überspringen</label>
+    <label class="chk"><input id="shuffle" type="checkbox"> Reihenfolge mischen</label>
+  </details>
+
+  <details open>
+    <summary>Als MP3 speichern</summary>
+    <p class="hint">Die MP3 enthält die ausgewählten Wörter mit allen Pausen und läuft auf jedem Gerät, auch ohne diese App.</p>
+    <button id="mp3" class="wide"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg>Als MP3 speichern</button>
+    <p class="hint" id="mp3info" role="status"></p>
+  </details>
   <details open>
     <summary>Pausen und Ablauf</summary>
     <label><b>Denkpause <span id="thinkv"></span></b><input id="think" type="range" min="1" max="15" step="0.5"></label>
