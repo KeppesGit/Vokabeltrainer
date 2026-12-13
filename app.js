@@ -19,7 +19,17 @@ const DEF = {
 };
 let S = { words: [], set: structuredClone(DEF) };
 let apiKey = localStorage.getItem(LSKEY) || '';
-if (apiKey && !/^sk_[A-Za-z0-9]{20,}$/.test(apiKey)) { const m = apiKey.match(/sk_[A-Za-z0-9]{20,}/); apiKey = m ? m[0] : ''; apiKey ? localStorage.setItem(LSKEY, apiKey) : localStorage.removeItem(LSKEY); }
+// Schlüssel sind ein einziges „Wort“ ohne Leerzeichen; alles andere ist versehentlich mitkopierter Text.
+function extractKey(raw, prefer) {
+  const t = String(raw || '').trim();
+  if (!t) return '';
+  const p = prefer && t.match(prefer);
+  if (p) return p[0];
+  if (/^[A-Za-z0-9_\-.]{20,200}$/.test(t)) return t;
+  const tokens = (t.match(/[A-Za-z0-9_\-]{24,200}/g) || []).sort((a, b) => b.length - a.length);
+  return tokens.length === 1 ? tokens[0] : null;
+}
+if (apiKey) { const k = extractKey(apiKey, /sk_[A-Za-z0-9]{20,}/); apiKey = k || ''; apiKey ? localStorage.setItem(LSKEY, apiKey) : localStorage.removeItem(LSKEY); }
 let voiceList = (() => { try { return JSON.parse(localStorage.getItem(LSVOICES)) || null; } catch (e) { return null; } })();
 
 function parseText(t) {
@@ -451,17 +461,13 @@ async function refreshKeyInfo() {
   } catch (e) { $('quota').textContent = e.status === 401 ? 'Der Schlüssel wurde abgelehnt. Bitte prüfen.' : ''; }
 }
 $('key').value = apiKey;
-// Holt den Schlüssel aus eingefügtem Text, auch wenn mehr mitkopiert wurde.
 function pickKey(raw, re, label) {
-  const t = raw.trim();
-  if (!t) return '';
-  const m = t.match(re);
-  if (m) return m[0];
-  alert(`Das sieht nicht wie ein ${label} aus. Bitte nur den Schlüssel selbst kopieren und einfügen.`);
-  return null;
+  const k = extractKey(raw, re);
+  if (k === null) alert(`Das sieht nicht wie ein ${label} aus. Bitte nur den Schlüssel selbst kopieren und einfügen.`);
+  return k;
 }
 $('key').onchange = async () => {
-  const k = pickKey($('key').value, /sk_[A-Za-z0-9]{20,}/, 'ElevenLabs-Schlüssel (beginnt mit „sk_“)');
+  const k = pickKey($('key').value, /sk_[A-Za-z0-9]{20,}/, 'ElevenLabs-Schlüssel');
   if (k === null) { $('key').value = apiKey; return; }
   $('key').value = apiKey = k;
   apiKey ? localStorage.setItem(LSKEY, apiKey) : localStorage.removeItem(LSKEY);
@@ -529,7 +535,7 @@ let claudeKey = localStorage.getItem(LSCKEY) || '';
 function refreshCKey() { $('ckeyinfo').textContent = claudeKey ? 'Schlüssel ist eingetragen.' : 'Noch kein Schlüssel eingetragen.'; }
 $('ckey').value = claudeKey; refreshCKey();
 $('ckey').onchange = () => {
-  const k = pickKey($('ckey').value, /sk-ant-[A-Za-z0-9_\-]{20,}/, 'Claude-Schlüssel (beginnt mit „sk-ant-“)');
+  const k = pickKey($('ckey').value, /sk-ant-[A-Za-z0-9_\-]{20,}/, 'Claude-Schlüssel');
   if (k === null) { $('ckey').value = claudeKey; return; }
   $('ckey').value = claudeKey = k;
   claudeKey ? localStorage.setItem(LSCKEY, claudeKey) : localStorage.removeItem(LSCKEY);
