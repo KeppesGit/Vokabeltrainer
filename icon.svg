@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" fill="#5b4bd6"/>
-  <g transform="rotate(-6 256 270)">
-    <rect x="92" y="130" width="328" height="250" rx="40" fill="#ffffff"/>
-    <rect x="150" y="300" width="212" height="40" rx="14" fill="#ffd84d"/>
-    <text x="256" y="268" font-family="Arial Rounded MT Bold, Helvetica, Arial, sans-serif" font-weight="700" font-size="120" fill="#5b4bd6" text-anchor="middle">Hi!</text>
-  </g>
-  <path d="M398 70l17 35 38 5-28 27 7 38-34-18-34 18 7-38-28-27 38-5z" fill="#ffd84d" stroke="#5b4bd6" stroke-width="8" stroke-linejoin="round"/>
-</svg>
