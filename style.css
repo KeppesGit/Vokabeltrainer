@@ -136,3 +136,9 @@ dialog .ctl{justify-content:flex-end}
 .irow.off .f{opacity:.45}
 .spinner{width:38px;height:38px;margin:16px auto;border:5px solid var(--line);border-top-color:var(--pur);border-radius:50%;animation:spin 1s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
+
+/* Abhören füllt den Bildschirm bis zur Tab-Leiste */
+#tab-play{display:flex;flex-direction:column;min-height:calc(100dvh - max(14px,env(safe-area-inset-top)) - 96px - env(safe-area-inset-bottom))}
+#tab-play .hero{flex:1;grid-template-rows:1fr auto auto auto}
+#toast{min-height:1.5em;margin:8px 0 -8px}
+@media (min-height:700px){#q{font-size:38px}#a{font-size:30px}}
