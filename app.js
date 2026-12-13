@@ -19,6 +19,7 @@ const DEF = {
 };
 let S = { words: [], set: structuredClone(DEF) };
 let apiKey = localStorage.getItem(LSKEY) || '';
+if (apiKey && !/^sk_[A-Za-z0-9]{20,}$/.test(apiKey)) { const m = apiKey.match(/sk_[A-Za-z0-9]{20,}/); apiKey = m ? m[0] : ''; apiKey ? localStorage.setItem(LSKEY, apiKey) : localStorage.removeItem(LSKEY); }
 let voiceList = (() => { try { return JSON.parse(localStorage.getItem(LSVOICES)) || null; } catch (e) { return null; } })();
 
 function parseText(t) {
@@ -450,8 +451,19 @@ async function refreshKeyInfo() {
   } catch (e) { $('quota').textContent = e.status === 401 ? 'Der Schlüssel wurde abgelehnt. Bitte prüfen.' : ''; }
 }
 $('key').value = apiKey;
+// Holt den Schlüssel aus eingefügtem Text, auch wenn mehr mitkopiert wurde.
+function pickKey(raw, re, label) {
+  const t = raw.trim();
+  if (!t) return '';
+  const m = t.match(re);
+  if (m) return m[0];
+  alert(`Das sieht nicht wie ein ${label} aus. Bitte nur den Schlüssel selbst kopieren und einfügen.`);
+  return null;
+}
 $('key').onchange = async () => {
-  apiKey = $('key').value.trim();
+  const k = pickKey($('key').value, /sk_[A-Za-z0-9]{20,}/, 'ElevenLabs-Schlüssel (beginnt mit „sk_“)');
+  if (k === null) { $('key').value = apiKey; return; }
+  $('key').value = apiKey = k;
   apiKey ? localStorage.setItem(LSKEY, apiKey) : localStorage.removeItem(LSKEY);
   stopAll();
   await refreshKeyInfo();
@@ -517,7 +529,9 @@ let claudeKey = localStorage.getItem(LSCKEY) || '';
 function refreshCKey() { $('ckeyinfo').textContent = claudeKey ? 'Schlüssel ist eingetragen.' : 'Noch kein Schlüssel eingetragen.'; }
 $('ckey').value = claudeKey; refreshCKey();
 $('ckey').onchange = () => {
-  claudeKey = $('ckey').value.trim();
+  const k = pickKey($('ckey').value, /sk-ant-[A-Za-z0-9_\-]{20,}/, 'Claude-Schlüssel (beginnt mit „sk-ant-“)');
+  if (k === null) { $('ckey').value = claudeKey; return; }
+  $('ckey').value = claudeKey = k;
   claudeKey ? localStorage.setItem(LSCKEY, claudeKey) : localStorage.removeItem(LSCKEY);
   refreshCKey();
 };
