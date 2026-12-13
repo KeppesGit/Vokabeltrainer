@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Vokabeln</title>
-<meta name="theme-color" content="#3d5a99">
+<meta name="theme-color" content="#f3f1ff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#15122b" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Vokabeln">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -14,34 +15,61 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-play" viewBox="0 0 24 24"><path d="M7.5 4.8c0-.9 1-1.5 1.8-1l10 6.4c.7.5.7 1.5 0 2l-10 6.4c-.8.5-1.8-.1-1.8-1z" fill="currentColor"/></symbol>
+ <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="4.5" width="4.2" height="15" rx="1.4" fill="currentColor"/><rect x="13.8" y="4.5" width="4.2" height="15" rx="1.4" fill="currentColor"/></symbol>
+ <symbol id="i-prev" viewBox="0 0 24 24"><rect x="5" y="5" width="2.6" height="14" rx="1.2" fill="currentColor"/><path d="M19 6.2v11.6c0 .8-.9 1.3-1.6.8l-8.3-5.8a1 1 0 0 1 0-1.6l8.3-5.8c.7-.5 1.6 0 1.6.8z" fill="currentColor"/></symbol>
+ <symbol id="i-next" viewBox="0 0 24 24"><rect x="16.4" y="5" width="2.6" height="14" rx="1.2" fill="currentColor"/><path d="M5 6.2v11.6c0 .8.9 1.3 1.6.8l8.3-5.8a1 1 0 0 0 0-1.6L6.6 5.4C5.9 4.9 5 5.4 5 6.2z" fill="currentColor"/></symbol>
+ <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2.5" fill="currentColor"/></symbol>
+ <symbol id="i-x" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" fill="none"/></symbol>
+ <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.8l4.4 4.4L19 7.6" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
+ <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 7L4.5 11.5 9 16M5 11.5h9a5 5 0 0 1 0 10h-2" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
+ <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.8l2.7 5.6 6.1.8-4.5 4.3 1.1 6.1L12 16.7l-5.4 2.9 1.1-6.1-4.5-4.3 6.1-.8z" fill="currentColor" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></symbol>
+ <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12.3 2.5c.4 3.6 5.2 5.7 5.2 11.2a5.5 5.5 0 0 1-11 0c0-2.6 1.3-4.3 2.5-5.3.2 1.7 1 2.9 2.1 3.1-.6-2.8-.2-6.1 1.2-9z" fill="currentColor"/></symbol>
+ <symbol id="i-headphones" viewBox="0 0 24 24"><path d="M4 16v-4a8 8 0 0 1 16 0v4" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round"/><rect x="3" y="13.5" width="5" height="7" rx="2" fill="currentColor"/><rect x="16" y="13.5" width="5" height="7" rx="2" fill="currentColor"/></symbol>
+ <symbol id="i-cards" viewBox="0 0 24 24"><rect x="3.5" y="6" width="13" height="14" rx="2.5" stroke="currentColor" stroke-width="2.2" fill="none"/><path d="M8 3.5h10a2.5 2.5 0 0 1 2.5 2.5v11" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M7 11h6M7 15h4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+ <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h9M18 7h2M4 17h3M12 17h8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="15.5" cy="7" r="2.6" stroke="currentColor" stroke-width="2.2" fill="none"/><circle cx="9.5" cy="17" r="2.6" stroke="currentColor" stroke-width="2.2" fill="none"/></symbol>
+ <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.8l1.4-2h4.6l1.4 2h1.8A2.5 2.5 0 0 1 20 8.5v9a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 17.5z" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.4" stroke="currentColor" stroke-width="2.2" fill="none"/></symbol>
+ <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19.5h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
+ <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
+ <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
+</svg>
 <main>
-<header><h1>Vokabeln</h1><span></span></header>
 
 <nav class="tabs" role="tablist">
-  <button role="tab" data-tab="play" aria-selected="true">▶ Abhören</button>
-  <button role="tab" data-tab="words" aria-selected="false">Wörter</button>
-  <button role="tab" data-tab="settings" aria-selected="false">Einstellungen</button>
+  <button role="tab" data-tab="play" aria-selected="true"><svg class="i" aria-hidden="true"><use href="#i-headphones"/></svg><span>Abhören</span></button>
+  <button role="tab" data-tab="words" aria-selected="false"><svg class="i" aria-hidden="true"><use href="#i-cards"/></svg><span>Wörter</span></button>
+  <button role="tab" data-tab="settings" aria-selected="false"><svg class="i" aria-hidden="true"><use href="#i-sliders"/></svg><span>Einstellungen</span></button>
 </nav>
 
 <!-- ============ ABHÖREN ============ -->
 <section id="tab-play" class="tab">
-  <div id="stage" aria-live="polite">
-    <div id="q">Bereit</div>
-    <div id="a"></div>
-    <div id="bar"><i></i></div>
+  <div class="top">
+    <div class="hello" id="hello">Hi Leni!</div>
+    <div class="chips">
+      <span class="chip" id="streak" title="Tage in Folge geübt"><svg class="i" aria-hidden="true"><use href="#i-flame"/></svg><b>0</b></span>
+      <span class="chip" id="stars" title="Gesammelte Sterne"><svg class="i" aria-hidden="true"><use href="#i-star"/></svg><b>0</b></span>
+    </div>
+  </div>
+  <div class="hero">
+    <div id="stage" aria-live="polite">
+      <div id="q">Bereit?</div>
+      <div id="a"></div>
+      <div id="bar"><i></i></div>
+    </div>
     <div id="st">Auf „Start“ tippen</div>
+    <div class="ctl">
+      <button id="prev" class="sq" aria-label="Vorheriges Wort"><svg class="i" aria-hidden="true"><use href="#i-prev"/></svg></button>
+      <button id="go"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg><span>Start</span></button>
+      <button id="next" class="sq" aria-label="Nächstes Wort"><svg class="i" aria-hidden="true"><use href="#i-next"/></svg></button>
+      <button id="stop" class="sq" aria-label="Stopp"><svg class="i" aria-hidden="true"><use href="#i-stop"/></svg></button>
+    </div>
+    <button id="know" disabled><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Kann ich</span></button>
   </div>
-  <div class="ctl">
-    <button id="prev" class="sq" aria-label="Vorheriges Wort">⏮</button>
-    <button id="go">▶ Start</button>
-    <button id="next" class="sq" aria-label="Nächstes Wort">⏭</button>
-    <button id="stop" class="sq" aria-label="Stopp">■</button>
-  </div>
-  <div class="ctl"><button id="know" disabled>✓ Kann ich – ins Archiv</button></div>
   <p id="toast" class="hint" role="status"></p>
 
-  <details id="selbox" open>
-    <summary>Was wird abgefragt? <small id="selinfo"></small></summary>
+  <details id="selbox">
+    <summary><span class="sumt">Auswahl</span><small id="selinfo"></small><svg class="i" aria-hidden="true"><use href="#i-chev"/></svg></summary>
     <div class="seg" id="dir">
       <button data-v="de-en">Deutsch → Englisch</button>
       <button data-v="en-de">Englisch → Deutsch</button>
@@ -59,18 +87,19 @@
     <label class="chk"><input id="shuffle" type="checkbox"> Reihenfolge mischen</label>
   </details>
 
-  <button id="mp3" class="wide">⬇ Als MP3 speichern</button>
+  <button id="mp3" class="wide"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg>Als MP3 speichern</button>
   <p class="hint">Die MP3 enthält die ausgewählten Wörter mit allen Pausen und läuft auf jedem Gerät.</p>
   <audio id="player" preload="auto" playsinline></audio>
 </section>
 
 <!-- ============ WÖRTER ============ -->
 <section id="tab-words" class="tab" hidden>
+  <h1 class="ptitle">Wörter</h1>
   <div class="ctl">
     <input id="search" type="search" placeholder="Suchen …" aria-label="Wörter suchen">
-    <button id="add" class="addbtn">+ Wort</button>
+    <button id="add" class="addbtn"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg>Wort</button>
   </div>
-  <button id="photo" class="wide">📷 Neue Heftseite fotografieren</button>
+  <button id="photo" class="wide"><svg class="i" aria-hidden="true"><use href="#i-camera"/></svg>Neue Heftseite fotografieren</button>
   <h2>Wortliste <small id="cnt"></small></h2>
   <p class="hint">Antippen zum Bearbeiten oder Anhören. Mit ✓ kommt ein Wort ins Archiv.</p>
   <table><tbody id="list"></tbody></table>
@@ -91,6 +120,7 @@
 
 <!-- ============ EINSTELLUNGEN ============ -->
 <section id="tab-settings" class="tab" hidden>
+  <h1 class="ptitle">Einstellungen</h1>
   <details open>
     <summary>Pausen und Ablauf</summary>
     <label><b>Denkpause <span id="thinkv"></span></b><input id="think" type="range" min="1" max="15" step="0.5"></label>
@@ -111,14 +141,14 @@
       <label><b>Stimme</b><select id="voiceEn"></select></label>
       <label><b>Tempo <span id="speedEnv"></span></b><input id="speedEn" type="range" min="0.7" max="1.2" step="0.05"></label>
       <label><b>Modell</b><select id="modelEn" class="model"></select></label>
-      <button class="sm probe" data-lang="en">▶ Probe: „colour, Maths, rubber“</button>
+      <button class="sm probe" data-lang="en"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg>Probe: „colour, Maths, rubber“</button>
     </fieldset>
     <fieldset>
       <legend>Deutsch</legend>
       <label><b>Stimme</b><select id="voiceDe"></select></label>
       <label><b>Tempo <span id="speedDev"></span></b><input id="speedDe" type="range" min="0.7" max="1.2" step="0.05"></label>
       <label><b>Modell</b><select id="modelDe" class="model"></select></label>
-      <button class="sm probe" data-lang="de">▶ Probe: „Radiergummi, Eichhörnchen“</button>
+      <button class="sm probe" data-lang="de"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg>Probe: „Radiergummi, Eichhörnchen“</button>
     </fieldset>
     <p class="hint">Tipp: Deutsche Stimmen findest du bei ElevenLabs in der „Voice Library“ (Filter Sprache: Deutsch). Nach „Add to my voices“ erscheinen sie hier nach „Stimmen laden“.</p>
 
@@ -153,7 +183,7 @@
     <label><b>Deutsch</b><input id="dde" autocomplete="off" required></label>
     <label id="dposw"><b>Einfügen nach Wort Nr.</b><input id="dpos" type="number" min="0" inputmode="numeric"></label>
     <div class="ctl">
-      <button type="button" id="dplay" class="sm">▶ Anhören</button>
+      <button type="button" id="dplay" class="sm"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg>Anhören</button>
       <button type="button" id="dregen" class="sm">↻ Stimme neu erzeugen</button>
     </div>
     <div class="ctl">
@@ -168,7 +198,7 @@
   <h2>Heftseite importieren</h2>
   <div id="impStart">
     <p class="hint">Eine oder mehrere Heftseiten fotografieren oder aus den Fotos wählen. Gerade von oben, gutes Licht, die ganze Seite im Bild.</p>
-    <label class="sm filebtn photobtn">📷 Fotos auswählen<input id="impFiles" type="file" accept="image/*" multiple hidden></label>
+    <label class="sm filebtn photobtn"><svg class="i" aria-hidden="true"><use href="#i-camera"/></svg>Fotos auswählen<input id="impFiles" type="file" accept="image/*" multiple hidden></label>
     <p class="hint" id="impPicked"></p>
     <div class="ctl">
       <button type="button" id="impCancel" class="sm">Abbrechen</button>

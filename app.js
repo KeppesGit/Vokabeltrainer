@@ -17,7 +17,8 @@ const DEF = {
   en: { voice: 'Xb7hH8MSUJpSbSDYk0k2', model: 'eleven_multilingual_v2', speed: 0.9 },
   de: { voice: 'Xb7hH8MSUJpSbSDYk0k2', model: 'eleven_turbo_v2_5', speed: 1 }
 };
-let S = { words: [], set: structuredClone(DEF) };
+const DEFSTATS = { stars: 0, streak: 0, last: '' };
+let S = { words: [], set: structuredClone(DEF), stats: { ...DEFSTATS } };
 let apiKey = localStorage.getItem(LSKEY) || '';
 // Schlüssel sind ein einziges „Wort“ ohne Leerzeichen; alles andere ist versehentlich mitkopierter Text.
 function extractKey(raw, prefer) {
@@ -43,6 +44,7 @@ async function load() {
     if (d && Array.isArray(d.words)) {
       S.words = d.words;
       S.set = { ...structuredClone(DEF), ...d.set, en: { ...DEF.en, ...(d.set?.en) }, de: { ...DEF.de, ...(d.set?.de) } };
+      S.stats = { ...DEFSTATS, ...d.stats };
       return;
     }
   } catch (e) {}
@@ -75,7 +77,8 @@ function renderSelInfo() {
   const n = selection().length;
   const per = 1.3 + S.set.think + 1.2 * (S.set.twice ? 2 : 1) + (S.set.twice ? 0.8 : 0) + S.set.gap;
   const min = Math.max(1, Math.round(n * per / 60));
-  $('selinfo').textContent = `· ${n} Wörter, ca. ${min} min`;
+  const [a, b] = range();
+  $('selinfo').textContent = `${S.set.dir === 'de-en' ? 'DE → EN' : 'EN → DE'} · Nr. ${a}–${b} · ${n} Wörter · ${min} min`;
 }
 
 // ================= Oberfläche: Tabs =================
@@ -87,6 +90,48 @@ document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => {
 
 let toastT;
 function toast(msg) { $('toast').textContent = msg; clearTimeout(toastT); toastT = setTimeout(() => $('toast').textContent = '', 3500); }
+const ico = n => `<svg class="i" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+function replay(el, cls) { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); }
+
+// ================= Sterne und Tage-Serie =================
+const day = (off = 0) => { const d = new Date(); d.setDate(d.getDate() + off); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+function renderStats(bumpStar) {
+  const st = S.stats, alive = st.last === day() || st.last === day(-1);
+  $('streak').querySelector('b').textContent = alive ? st.streak : 0;
+  $('streak').classList.toggle('dim', st.last !== day());
+  $('stars').querySelector('b').textContent = st.stars;
+  if (bumpStar) replay($('stars'), 'bump');
+}
+function award(n) {
+  const st = S.stats;
+  if (st.last !== day()) {
+    st.streak = st.last === day(-1) ? st.streak + 1 : 1;
+    st.last = day();
+    replay($('streak'), 'bump');
+    if (st.streak > 1) toast(`${st.streak} Tage in Folge – stark!`);
+  }
+  st.stars += n; save(); renderStats(true);
+}
+function greet() {
+  const h = new Date().getHours();
+  $('hello').textContent = h < 11 ? 'Morning, Leni!' : h < 18 ? 'Hi Leni!' : 'Evening, Leni!';
+}
+function celebrate() {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const box = document.createElement('div'); box.className = 'confetti';
+  const col = ['#ffd84d', '#3ec98a', '#ff7a3d', '#fff', '#b6acff', '#ff6fae'];
+  for (let k = 0; k < 46; k++) {
+    const i = document.createElement('i');
+    i.style.cssText = `left:${Math.random() * 100}%;background:${col[k % col.length]};animation-delay:${Math.random() * .7}s;transform:rotate(${Math.random() * 180}deg)`;
+    box.appendChild(i);
+  }
+  document.querySelector('.hero').appendChild(box);
+  setTimeout(() => box.remove(), 3600);
+}
+function finished() {
+  stopAll(false); stage('Geschafft!', '', 'Alle Wörter durch – super gemacht! +5 Sterne');
+  replay($('q'), 'pop'); award(5); celebrate();
+}
 
 // ================= Wortliste =================
 function renderLists() {
@@ -94,7 +139,7 @@ function renderLists() {
   const match = w => !q || w.en.toLowerCase().includes(q) || w.de.toLowerCase().includes(q);
   const row = (w, nr, btn, label) => `<tr data-id="${w.id}"><td class="n">${nr}</td><td class="w"><span class="en">${esc(w.en)}</span>${esc(w.de)}</td><td class="b"><button class="tb" aria-label="${label}">${btn}</button></td></tr>`;
   const act = [], ar = [];
-  S.words.forEach((w, i) => { if (match(w)) (w.arch ? ar : act).push(row(w, i + 1, w.arch ? '↩' : '✓', w.arch ? 'Zurückholen' : 'Ins Archiv')); });
+  S.words.forEach((w, i) => { if (match(w)) (w.arch ? ar : act).push(row(w, i + 1, ico(w.arch ? 'undo' : 'check'), w.arch ? 'Zurückholen' : 'Ins Archiv')); });
   $('list').innerHTML = act.join('') || '<tr><td class="hint">Keine Wörter</td></tr>';
   $('alist').innerHTML = ar.join('');
   const na = S.words.filter(w => w.arch).length;
@@ -172,8 +217,10 @@ let live = null;        // Gerätestimmen-Modus
 let building = null;    // AbortController während der Vorbereitung
 let unlockUrl = URL.createObjectURL(MP3.unlockBlob());
 
-function setGo(t) { $('go').textContent = t; }
+const GO = { start: ['play', 'Start'], pause: ['pause', 'Pause'], resume: ['play', 'Weiter'], cancel: ['x', 'Abbrechen'], stop: ['stop', 'Stopp'] };
+function setGo(k) { const [i, t] = GO[k]; $('go').innerHTML = ico(i) + `<span>${t}</span>`; }
 function stage(q, a, st) { $('q').textContent = q; $('a').textContent = a; if (st != null) $('st').textContent = st; }
+function showAnswer(t) { $('a').textContent = t; replay($('a'), 'pop'); }
 function bar(p) { $('bar').firstChild.style.width = clamp(p, 0, 1) * 100 + '%'; }
 
 function stopAll(msg) {
@@ -181,15 +228,15 @@ function stopAll(msg) {
   if (live) { live.id = -1; live = null; TTS.stopDevice(); }
   player.pause();
   if (sess) { URL.revokeObjectURL(sess.url); sess = null; }
-  cur = null; $('know').disabled = true; bar(0); setGo('▶ Start');
-  if (msg !== false) stage(msg || 'Bereit', '', 'Auf „Start“ tippen');
+  cur = null; $('know').disabled = true; bar(0); setGo('start');
+  if (msg !== false) stage(msg || 'Bereit?', '', 'Auf „Start“ tippen');
   if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'none';
 }
 
 let cur = null; // aktuelles {w, nr}
 function showItem(i, n, x, qText) {
   cur = x; $('know').disabled = !!x.w.arch;
-  stage(qText, '', `Wort ${i + 1} von ${n} · Nr. ${x.nr}`);
+  stage(qText, '', `Wort ${i + 1} von ${n}`); replay($('q'), 'pop');
   if ('mediaSession' in navigator) navigator.mediaSession.metadata = new MediaMetadata({ title: qText, artist: `Vokabeln · ${i + 1}/${n}` });
 }
 
@@ -225,10 +272,10 @@ async function start() {
   if (!apiKey) return startLive(list);
   // iPhone: Wiedergabe noch im Tipp-Moment freischalten
   player.src = unlockUrl; player.play().catch(() => {});
-  setGo('… Abbrechen');
+  setGo('cancel');
   try {
     const s = await buildSession(list, 'Einen Moment …');
-    sess = { ...s, url: URL.createObjectURL(s.blob), idx: -1 };
+    sess = { ...s, url: URL.createObjectURL(s.blob), idx: -1, heard: new Set() };
     player.src = sess.url;
     await player.play();
   } catch (e) {
@@ -255,15 +302,15 @@ function update() {
   const t = player.currentTime, [pl, al] = langs();
   const i = itemAt(t), it = sess.items[i];
   if (i !== sess.idx) { sess.idx = i; showItem(i, sess.items.length, it.x, it.x.w[pl]); }
-  if (t >= it.ta - 0.05) { if (!$('a').textContent) $('a').textContent = it.x.w[al]; bar(1); }
+  if (t >= it.ta - 0.05) { if (!$('a').textContent) { showAnswer(it.x.w[al]); if (!sess.heard.has(i)) { sess.heard.add(i); award(1); } } bar(1); }
   else { if ($('a').textContent) $('a').textContent = ''; bar((t - it.tq) / (it.ta - it.tq)); }
 }
 player.addEventListener('timeupdate', update);
 player.addEventListener('seeked', update);
-player.addEventListener('play', () => { if (sess) { setGo('❚❚ Pause'); loop(); if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'playing'; } });
-player.addEventListener('pause', () => { if (sess) { setGo('▶ Weiter'); if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'paused'; } });
+player.addEventListener('play', () => { if (sess) { setGo('pause'); loop(); if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'playing'; } });
+player.addEventListener('pause', () => { if (sess) { setGo('resume'); if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'paused'; } });
 player.addEventListener('error', () => { if (sess) { stopAll(false); stage('Hoppla', '', 'Das Audio ließ sich nicht abspielen. Bitte „Gespeicherte Audios löschen“ und neu versuchen.'); } });
-player.addEventListener('ended', () => { if (sess) { stopAll(false); stage('Fertig! 🎉', '', 'Alle Wörter durch'); } });
+player.addEventListener('ended', () => { if (sess) finished(); });
 
 function jump(d) {
   if (live) { live.jump = (live.jump || 0) + 1; live.i = clamp(live.i + d, 0, live.list.length - 1); TTS.stopDevice(); return; }
@@ -287,8 +334,8 @@ $('next').onclick = () => jump(1);
 $('prev').onclick = () => jump(-1);
 $('know').onclick = () => {
   if (!cur) return;
-  setArch(cur.w, true); $('know').disabled = true;
-  toast(`„${cur.w.en}“ liegt jetzt im Archiv ✓`);
+  setArch(cur.w, true); $('know').disabled = true; award(3);
+  toast(`„${cur.w.en}“ kannst du – +3 Sterne`);
 };
 if ('mediaSession' in navigator) {
   const ms = navigator.mediaSession;
@@ -301,8 +348,8 @@ async function startLive(list) {
   if (!TTS.hasDevice) { stage('Kein Ton', '', 'Bitte in den Einstellungen den ElevenLabs-Schlüssel eintragen.'); return; }
   toast('Ohne ElevenLabs-Schlüssel: Gerätestimme');
   const [pl, al] = langs();
-  const me = live = { id: Math.random(), list, i: 0, jump: 0 };
-  setGo('■ Stopp');
+  const me = live = { id: Math.random(), list, i: 0, jump: 0, heard: new Set() };
+  setGo('stop');
   await TTS.sayDevice(' ', pl);
   const wait = (s, tok, showBar) => new Promise(res => {
     const t0 = performance.now();
@@ -315,13 +362,13 @@ async function startLive(list) {
     showItem(me.i, list.length, x, x.w[pl]); bar(0);
     await TTS.sayDevice(x.w[pl], pl); if (!ok()) continue;
     await wait(S.set.think, tok, true); if (!ok()) continue;
-    $('a').textContent = x.w[al];
+    showAnswer(x.w[al]); if (!me.heard.has(me.i)) { me.heard.add(me.i); award(1); }
     await TTS.sayDevice(x.w[al], al); if (!ok()) continue;
     if (S.set.twice) { await wait(0.8, tok); if (!ok()) continue; await TTS.sayDevice(x.w[al], al); if (!ok()) continue; }
     await wait(S.set.gap, tok); if (!ok()) continue;
     me.i++;
   }
-  if (live === me) { stopAll(false); stage('Fertig! 🎉', '', 'Alle Wörter durch'); }
+  if (live === me) finished();
 }
 
 // ----- Einzelne Clips anhören (Dialog, Probe) -----
@@ -512,7 +559,7 @@ $('clearCache').onclick = async () => {
 
 // Sicherung
 $('backup').onclick = async () => {
-  const data = { app: 'vokabeln', version: 1, saved: new Date().toISOString(), words: S.words, set: S.set };
+  const data = { app: 'vokabeln', version: 1, saved: new Date().toISOString(), words: S.words, set: S.set, stats: S.stats };
   const file = new File([JSON.stringify(data, null, 1)], `Vokabeln-Sicherung-${new Date().toISOString().slice(0, 10)}.json`, { type: 'application/json' });
   if (navigator.canShare?.({ files: [file] })) { try { await navigator.share({ files: [file] }); return; } catch (e) { if (e.name === 'AbortError') return; } }
   download(file);
@@ -524,7 +571,7 @@ $('restore').onchange = async () => {
     const d = JSON.parse(await f.text());
     if (d.app !== 'vokabeln' || !Array.isArray(d.words)) throw new Error('Das ist keine Vokabel-Sicherung.');
     if (!confirm(`Sicherung vom ${new Date(d.saved).toLocaleString('de-DE')} mit ${d.words.length} Wörtern laden? Die aktuelle Liste wird ersetzt.`)) return;
-    localStorage.setItem(LS, JSON.stringify({ words: d.words, set: d.set }));
+    localStorage.setItem(LS, JSON.stringify({ words: d.words, set: d.set, stats: d.stats }));
     location.reload();
   } catch (e) { alert('Laden fehlgeschlagen: ' + e.message); }
 };
@@ -601,6 +648,7 @@ $('impOk').onclick = () => {
 };
 
 // ================= Start =================
-load().then(() => { initSettings(); renderLists(); bindSelection(); fillVoices(); });
+load().then(() => { initSettings(); renderLists(); bindSelection(); fillVoices(); renderStats(); greet(); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { renderStats(); greet(); } });
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 })();
