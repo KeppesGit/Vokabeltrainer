@@ -303,7 +303,7 @@ let cur = null; // aktuelles {w, nr}
 function showItem(i, n, x, qText) {
   cur = x; $('know').disabled = !!x.w.arch;
   stage(qText, '', `Wort ${i + 1} von ${n}`); replay($('q'), 'pop');
-  if ('mediaSession' in navigator) navigator.mediaSession.metadata = new MediaMetadata({ title: qText, artist: `Vokabeln · ${i + 1}/${n}` });
+  if ('mediaSession' in navigator) navigator.mediaSession.metadata = new MediaMetadata({ title: qText, artist: `Vokabeltrainer 5b · ${i + 1}/${n}` });
 }
 
 async function buildSession(list, label, onProg) {

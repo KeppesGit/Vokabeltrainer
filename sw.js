@@ -1,5 +1,5 @@
 // Offline-Speicher für die App-Dateien. Bei Änderungen VERSION erhöhen.
-const VERSION = 'v15';
+const VERSION = 'v16';
 const FILES = ['./', 'index.html', 'style.css', 'app.js', 'tts.js', 'mp3.js', 'import.js', 'vokabeln.txt', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
 // Immer am Browser-Zwischenspeicher vorbei beim Server nachfragen (GitHub Pages erlaubt sonst 10 Minuten alte Kopien).
 const fresh = url => new Request(url, { cache: 'no-cache', credentials: 'same-origin' });
