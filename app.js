@@ -108,6 +108,8 @@ async function refreshShared(force) {
   renderClassInfo(); renderPw(); refreshKeyInfo(); applyDev();
 }
 function renderClassInfo() {
+  $('ghinfo').textContent = ghToken ? '✓ GitHub-Schlüssel ist eingetragen.' : '✗ Noch kein GitHub-Schlüssel auf diesem Gerät.';
+  $('ghinfo').style.color = ghToken ? 'var(--pur-ink)' : 'var(--red)';
   const d = shared?.updated ? new Date(shared.updated).toLocaleDateString('de-DE') : null;
   $('classinfo').textContent = publisher()
     ? (d ? `Dieses Gerät gibt die Liste vor. Zuletzt veröffentlicht am ${d} (${shared.words.length} Wörter).` : 'Dieses Gerät gibt die Liste vor. Noch nichts veröffentlicht.')
