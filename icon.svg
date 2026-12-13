@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="0" fill="#3d5a99"/>
+  <rect x="96" y="118" width="320" height="276" rx="28" fill="#fdfbf3"/>
+  <rect x="96" y="118" width="320" height="58" rx="28" fill="#f2c230"/>
+  <rect x="96" y="150" width="320" height="26" fill="#f2c230"/>
+  <line x1="256" y1="196" x2="256" y2="370" stroke="#dfe3ec" stroke-width="6"/>
+  <text x="176" y="318" font-family="Helvetica, Arial, sans-serif" font-weight="700" font-size="104" fill="#3d5a99" text-anchor="middle">D</text>
+  <text x="336" y="318" font-family="Helvetica, Arial, sans-serif" font-weight="700" font-size="104" fill="#c99a12" text-anchor="middle">E</text>
+</svg>

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Vokabeln</title>
+<meta name="theme-color" content="#3d5a99">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Vokabeln">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<header><h1>Vokabeln</h1><span></span></header>
+
+<nav class="tabs" role="tablist">
+  <button role="tab" data-tab="play" aria-selected="true">▶ Abhören</button>
+  <button role="tab" data-tab="words" aria-selected="false">Wörter</button>
+  <button role="tab" data-tab="settings" aria-selected="false">Einstellungen</button>
+</nav>
+
+<!-- ============ ABHÖREN ============ -->
+<section id="tab-play" class="tab">
+  <div id="stage" aria-live="polite">
+    <div id="q">Bereit</div>
+    <div id="a"></div>
+    <div id="bar"><i></i></div>
+    <div id="st">Auf „Start“ tippen</div>
+  </div>
+  <div class="ctl">
+    <button id="prev" class="sq" aria-label="Vorheriges Wort">⏮</button>
+    <button id="go">▶ Start</button>
+    <button id="next" class="sq" aria-label="Nächstes Wort">⏭</button>
+    <button id="stop" class="sq" aria-label="Stopp">■</button>
+  </div>
+  <div class="ctl"><button id="know" disabled>✓ Kann ich – ins Archiv</button></div>
+  <p id="toast" class="hint" role="status"></p>
+
+  <details id="selbox" open>
+    <summary>Was wird abgefragt? <small id="selinfo"></small></summary>
+    <div class="seg" id="dir">
+      <button data-v="de-en">Deutsch → Englisch</button>
+      <button data-v="en-de">Englisch → Deutsch</button>
+    </div>
+    <div class="row2">
+      <label><b>Von Wort Nr.</b><input id="from" type="number" min="1" inputmode="numeric"></label>
+      <label><b>Bis Wort Nr.</b><input id="to" type="number" min="1" inputmode="numeric"></label>
+    </div>
+    <div class="quick">
+      <button data-q="all" class="sm">Alle</button>
+      <button data-q="20" class="sm">Letzte 20</button>
+      <button data-q="50" class="sm">Letzte 50</button>
+    </div>
+    <label class="chk"><input id="skipArch" type="checkbox"> Archivierte Wörter überspringen</label>
+    <label class="chk"><input id="shuffle" type="checkbox"> Reihenfolge mischen</label>
+  </details>
+
+  <button id="mp3" class="wide">⬇ Als MP3 speichern</button>
+  <p class="hint">Die MP3 enthält die ausgewählten Wörter mit allen Pausen und läuft auf jedem Gerät.</p>
+  <audio id="player" preload="auto" playsinline></audio>
+</section>
+
+<!-- ============ WÖRTER ============ -->
+<section id="tab-words" class="tab" hidden>
+  <div class="ctl">
+    <input id="search" type="search" placeholder="Suchen …" aria-label="Wörter suchen">
+    <button id="add" class="addbtn">+ Wort</button>
+  </div>
+  <h2>Wortliste <small id="cnt"></small></h2>
+  <p class="hint">Antippen zum Bearbeiten oder Anhören. Mit ✓ kommt ein Wort ins Archiv.</p>
+  <table><tbody id="list"></tbody></table>
+
+  <details id="arch"><summary>Archiv <small id="acnt"></small></summary>
+    <p class="hint">Diese Wörter kann Leni schon. Mit ↩ werden sie wieder abgefragt.</p>
+    <table><tbody id="alist"></tbody></table>
+    <button id="aclear" class="sm">Alle zurückholen</button>
+  </details>
+
+  <details>
+    <summary>Ganze Liste als Text bearbeiten</summary>
+    <p class="hint">Eine Zeile pro Wort: <b>Englisch = Deutsch</b>. Die Reihenfolge ist die Reihenfolge im Heft. Archiv-Häkchen bleiben erhalten, solange eine Zeile unverändert bleibt.</p>
+    <textarea id="ta" spellcheck="false"></textarea>
+    <button id="tasave" class="primary">Übernehmen</button>
+  </details>
+</section>
+
+<!-- ============ EINSTELLUNGEN ============ -->
+<section id="tab-settings" class="tab" hidden>
+  <details open>
+    <summary>Pausen und Ablauf</summary>
+    <label><b>Denkpause <span id="thinkv"></span></b><input id="think" type="range" min="1" max="15" step="0.5"></label>
+    <label><b>Pause bis zum nächsten Wort <span id="gapv"></span></b><input id="gap" type="range" min="0.5" max="8" step="0.5"></label>
+    <label class="chk"><input id="twice" type="checkbox"> Antwort zweimal sagen</label>
+  </details>
+
+  <details open>
+    <summary>Stimmen (ElevenLabs)</summary>
+    <p class="hint" id="keyinfo"></p>
+    <label><b>API-Schlüssel</b><input id="key" type="password" autocomplete="off" spellcheck="false" placeholder="sk_…"></label>
+    <p class="hint">Der Schlüssel bleibt nur auf diesem Gerät gespeichert. Er steht nicht in der Sicherungsdatei und nicht auf GitHub.</p>
+    <button id="loadVoices" class="sm">Stimmen laden</button>
+    <p id="quota" class="hint"></p>
+
+    <fieldset>
+      <legend>Englisch</legend>
+      <label><b>Stimme</b><select id="voiceEn"></select></label>
+      <label><b>Tempo <span id="speedEnv"></span></b><input id="speedEn" type="range" min="0.7" max="1.2" step="0.05"></label>
+      <label><b>Modell</b><select id="modelEn" class="model"></select></label>
+      <button class="sm probe" data-lang="en">▶ Probe: „colour, Maths, rubber“</button>
+    </fieldset>
+    <fieldset>
+      <legend>Deutsch</legend>
+      <label><b>Stimme</b><select id="voiceDe"></select></label>
+      <label><b>Tempo <span id="speedDev"></span></b><input id="speedDe" type="range" min="0.7" max="1.2" step="0.05"></label>
+      <label><b>Modell</b><select id="modelDe" class="model"></select></label>
+      <button class="sm probe" data-lang="de">▶ Probe: „Radiergummi, Eichhörnchen“</button>
+    </fieldset>
+    <p class="hint">Tipp: Deutsche Stimmen findest du bei ElevenLabs in der „Voice Library“ (Filter Sprache: Deutsch). Nach „Add to my voices“ erscheinen sie hier nach „Stimmen laden“.</p>
+
+    <button id="prepare" class="wide">Alle Wörter vorbereiten</button>
+    <p class="hint" id="prepinfo">Erzeugt jedes Wort einmal und speichert es auf dem Gerät. Danach geht das Abspielen sofort und auch ohne Internet.</p>
+    <button id="clearCache" class="sm">Gespeicherte Audios löschen</button>
+  </details>
+
+  <details>
+    <summary>Sicherung und anderes Gerät</summary>
+    <p class="hint">Wortliste, Archiv und Einstellungen als Datei speichern, zum Beispiel in iCloud Drive, und auf einem anderen Gerät wieder laden.</p>
+    <div class="ctl">
+      <button id="backup" class="sm">Sicherung speichern</button>
+      <label class="sm filebtn">Sicherung laden<input id="restore" type="file" accept=".json,application/json" hidden></label>
+    </div>
+  </details>
+  <p class="hint">Auf dem iPhone: In Safari auf „Teilen“ und dann „Zum Home-Bildschirm“ tippen, dann gibt es ein eigenes App-Symbol.</p>
+</section>
+</main>
+
+<dialog id="dlg">
+  <form method="dialog" id="dform">
+    <h2 id="dtitle">Wort bearbeiten</h2>
+    <label><b>Englisch</b><input id="den" autocomplete="off" autocapitalize="off" spellcheck="false" required></label>
+    <label><b>Deutsch</b><input id="dde" autocomplete="off" required></label>
+    <label id="dposw"><b>Einfügen nach Wort Nr.</b><input id="dpos" type="number" min="0" inputmode="numeric"></label>
+    <div class="ctl">
+      <button type="button" id="dplay" class="sm">▶ Anhören</button>
+      <button type="button" id="dregen" class="sm">↻ Stimme neu erzeugen</button>
+    </div>
+    <div class="ctl">
+      <button type="button" id="ddel" class="sm danger">Löschen</button>
+      <button value="cancel" class="sm" formnovalidate>Abbrechen</button>
+      <button value="ok" id="dok" class="primary">Speichern</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="mp3.js"></script>
+<script src="tts.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
