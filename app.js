@@ -35,6 +35,10 @@ const LSGH = 'vokapp-gh-token', LSSHARED = 'vokapp-shared';
 let ghToken = localStorage.getItem(LSGH) || '';
 let shared = (() => { try { return JSON.parse(localStorage.getItem(LSSHARED)) || null; } catch (e) { return null; } })();
 const publisher = () => !!ghToken;
+const LSDEV = 'vokapp-dev', LSPWNEW = 'vokapp-admin-new';
+// Eltern-Bereich offen: auf dem Gerät mit GitHub-Schlüssel, nach Passwort, oder solange es keine Klassenliste gibt
+const devUnlocked = () => publisher() || !shared || localStorage.getItem(LSDEV) === '1';
+function applyDev() { document.body.classList.toggle('dev-on', devUnlocked()); }
 let voiceList = (() => { try { return JSON.parse(localStorage.getItem(LSVOICES)) || null; } catch (e) { return null; } })();
 
 function parseText(t) {
@@ -101,7 +105,7 @@ async function refreshShared(force) {
     const n = mergeShared();
     if (n) { renderLists(); if (n > 0) toast(n === 1 ? '1 neues Wort aus der Klasse' : `${n} neue Wörter aus der Klasse`); }
   }
-  renderClassInfo(); refreshKeyInfo();
+  renderClassInfo(); renderPw(); refreshKeyInfo(); applyDev();
 }
 function renderClassInfo() {
   const d = shared?.updated ? new Date(shared.updated).toLocaleDateString('de-DE') : null;
@@ -215,7 +219,7 @@ document.addEventListener('click', e => {
   if (!tr) return;
   const w = byId(tr.dataset.id);
   if (e.target.closest('.tb')) setArch(w, !w.arch);
-  else if (e.target.closest('td.w')) openEdit(w);
+  else if (e.target.closest('td.w')) devUnlocked() ? openEdit(w) : previewPair(w.en, w.de);
 });
 $('search').oninput = renderLists;
 $('aclear').onclick = () => { if (confirm('Alle Wörter aus dem Archiv zurückholen?')) { S.words.forEach(w => w.arch = false); save(); renderLists(); } };
@@ -258,7 +262,7 @@ $('dregen').onclick = async () => {
 };
 
 // Ganze Liste als Text
-document.querySelector('#tab-words details:last-of-type').addEventListener('toggle', e => {
+$('textedit').addEventListener('toggle', e => {
   if (e.target.open) $('ta').value = S.words.map(w => `${w.en} = ${w.de}`).join('\n');
 });
 $('tasave').onclick = () => {
@@ -737,7 +741,7 @@ $('ghtoken').onchange = () => {
   if (k === null) { $('ghtoken').value = ghToken; return; }
   $('ghtoken').value = ghToken = k;
   ghToken ? localStorage.setItem(LSGH, ghToken) : localStorage.removeItem(LSGH);
-  renderClassInfo();
+  renderClassInfo(); applyDev();
 };
 async function gh(path, opts = {}) {
   const r = await fetch('https://api.github.com' + path, { ...opts, headers: { Authorization: 'Bearer ' + ghToken, Accept: 'application/vnd.github+json', ...(opts.body ? { 'Content-Type': 'application/json' } : {}) } });
@@ -789,7 +793,8 @@ $('publish').onclick = async () => {
     await Promise.all([worker(), worker(), worker(), worker()]);
     let removed = 0;
     for (const n of have) if (!items.has(n)) { entries.push({ path: 'klasse/audio/' + n, mode: '100644', type: 'blob', sha: null }); removed++; }
-    const liste = { app: 'vokabeln', updated: new Date().toISOString(), voice: { en: S.set.en, de: S.set.de },
+    const admin = localStorage.getItem(LSPWNEW) || shared?.admin || undefined;
+    const liste = { app: 'vokabeln', updated: new Date().toISOString(), admin, voice: { en: S.set.en, de: S.set.de },
       words: S.words.map(w => ({ id: w.id, en: w.en, de: w.de })) };
     entries.push({ path: 'klasse/liste.json', mode: '100644', type: 'blob', content: JSON.stringify(liste, null, 1) });
     info.textContent = 'Speichere auf GitHub …';
@@ -797,17 +802,53 @@ $('publish').onclick = async () => {
     const who = { name: me.login, email: `${me.id}+${me.login}@users.noreply.github.com`, date: new Date().toISOString() };
     const cm = await gh(`/repos/${REPO}/git/commits`, { method: 'POST', body: JSON.stringify({ message: `Klassenliste: ${liste.words.length} Wörter`, tree: nt.sha, parents: [head.sha], author: who, committer: who }) });
     await gh(`/repos/${REPO}/git/refs/heads/main`, { method: 'PATCH', body: JSON.stringify({ sha: cm.sha }) });
-    shared = liste; localStorage.setItem(LSSHARED, JSON.stringify(liste)); renderClassInfo();
+    shared = liste; localStorage.setItem(LSSHARED, JSON.stringify(liste)); localStorage.removeItem(LSPWNEW); renderClassInfo(); renderPw();
     info.textContent = `Veröffentlicht ✓ ${liste.words.length} Wörter, ${up.length} neue Aufnahmen${removed ? `, ${removed} alte entfernt` : ''}. In 1–2 Minuten haben es alle.`;
   } catch (e) {
     info.textContent = 'Fehler: ' + e.message + (e.status === 401 ? ' (GitHub-Schlüssel prüfen)' : e.status === 403 || e.status === 404 ? ' (Hat der GitHub-Schlüssel Schreibrechte für „Contents“ im Repository?)' : '');
   } finally { pubBusy = false; $('publish').disabled = false; }
 };
 
+// ================= Eltern-Passwort =================
+async function pwHash(pw) {
+  const enc = new TextEncoder();
+  const k = await crypto.subtle.importKey('raw', enc.encode(pw), 'PBKDF2', false, ['deriveBits']);
+  const b = await crypto.subtle.deriveBits({ name: 'PBKDF2', salt: enc.encode('vokapp-eltern-v1'), iterations: 200000, hash: 'SHA-256' }, k, 256);
+  return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
+}
+function renderPw() {
+  const pending = localStorage.getItem(LSPWNEW);
+  $('pwinfo').textContent = (shared?.admin ? 'Ein Passwort ist festgelegt.' : 'Noch kein Passwort festgelegt.') +
+    (pending ? ' Das neue Passwort wird beim nächsten „Für alle veröffentlichen“ übernommen.' : '');
+}
+$('pwset').onclick = async () => {
+  const pw = $('pwnew').value;
+  if (pw.length < 4) return alert('Bitte mindestens 4 Zeichen.');
+  localStorage.setItem(LSPWNEW, await pwHash(pw));
+  $('pwnew').value = ''; renderPw();
+  toast('Passwort gemerkt – jetzt „Für alle veröffentlichen“ tippen');
+};
+$('devopen').onclick = () => {
+  if (!shared?.admin) return alert('Es ist noch kein Eltern-Passwort festgelegt.');
+  $('pwask').value = ''; $('pwerr').textContent = ''; $('pwdlg').showModal();
+};
+$('pwform').addEventListener('submit', async e => {
+  if (e.submitter?.value !== 'ok') return;
+  e.preventDefault();
+  if (await pwHash($('pwask').value) === shared?.admin) {
+    localStorage.setItem(LSDEV, '1'); $('pwdlg').close(); applyDev(); refreshKeyInfo();
+    toast('Eltern-Bereich ist offen');
+  } else { $('pwerr').textContent = 'Das Passwort stimmt nicht.'; $('pwask').select(); }
+});
+$('devlock').onclick = () => {
+  if (publisher()) return alert('Auf diesem Gerät ist der GitHub-Schlüssel eingetragen, darum bleibt der Eltern-Bereich hier immer offen. Zum Sperren den GitHub-Schlüssel löschen.');
+  localStorage.removeItem(LSDEV); applyDev(); scrollTo(0, 0); toast('Eltern-Bereich geschlossen');
+};
+
 // ================= Start =================
 load().then(() => {
   initSettings(); renderLists(); bindSelection(); fillVoices(); renderStats(); greet();
-  $('name').value = S.set.name; renderClassInfo();
+  $('name').value = S.set.name; renderClassInfo(); renderPw(); applyDev();
   if (!S.set.name) $('namedlg').showModal();
   refreshShared(true);
 });

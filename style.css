@@ -142,3 +142,10 @@ dialog .ctl{justify-content:flex-end}
 #tab-play .hero{flex:1;grid-template-rows:1fr auto auto auto}
 #toast{min-height:1.5em;margin:8px 0 -8px}
 @media (min-height:700px){#q{font-size:38px}#a{font-size:30px}}
+
+/* Eltern-Bereich: nur sichtbar, wenn freigeschaltet */
+body:not(.dev-on) .dev{display:none!important}
+body.dev-on .kid{display:none!important}
+.devhead{margin-top:30px;color:var(--pur-ink)}
+#devarea{border-top:2px dashed var(--line);margin-top:24px}
+.linkbtn{display:block;margin:28px auto 8px;border:0;background:none;color:var(--muted);font-size:14px;font-weight:700;text-decoration:underline;min-height:44px;padding:0 12px}
