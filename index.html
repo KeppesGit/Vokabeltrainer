@@ -32,12 +32,17 @@
  <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.8l1.4-2h4.6l1.4 2h1.8A2.5 2.5 0 0 1 20 8.5v9a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 17.5z" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.4" stroke="currentColor" stroke-width="2.2" fill="none"/></symbol>
  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19.5h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
+ <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M15.2 4.6l4.2 4.2L8.6 19.6 3.8 20.2l.6-4.8z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" fill="none"/><path d="M13 6.8l4.2 4.2" stroke="currentColor" stroke-width="2.2"/></symbol>
+ <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7.5" height="7.5" rx="2" fill="currentColor"/><rect x="13" y="3.5" width="7.5" height="7.5" rx="2" stroke="currentColor" stroke-width="2.2" fill="none"/><rect x="3.5" y="13" width="7.5" height="7.5" rx="2" stroke="currentColor" stroke-width="2.2" fill="none"/><rect x="13" y="13" width="7.5" height="7.5" rx="2" stroke="currentColor" stroke-width="2.2" fill="none"/></symbol>
+ <symbol id="i-test" viewBox="0 0 24 24"><rect x="4.5" y="4" width="15" height="17" rx="2.5" stroke="currentColor" stroke-width="2.2" fill="none"/><path d="M9 3h6v3H9z" fill="currentColor"/><path d="M8.5 13.2l2.3 2.3 4.7-4.8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
+ <symbol id="i-speaker" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12.5 5v14l-5-4.5H4z" fill="currentColor"/><path d="M16 9a4.2 4.2 0 0 1 0 6M18.6 6.5a8 8 0 0 1 0 11" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/></symbol>
  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
 </svg>
 <main>
 
 <nav class="tabs" role="tablist">
   <button role="tab" data-tab="play" aria-selected="true"><svg class="i" aria-hidden="true"><use href="#i-headphones"/></svg><span>Abhören</span></button>
+  <button role="tab" data-tab="practice" aria-selected="false"><svg class="i" aria-hidden="true"><use href="#i-pencil"/></svg><span>Üben</span></button>
   <button role="tab" data-tab="words" aria-selected="false"><svg class="i" aria-hidden="true"><use href="#i-cards"/></svg><span>Wörter</span></button>
   <button role="tab" data-tab="settings" aria-selected="false"><svg class="i" aria-hidden="true"><use href="#i-sliders"/></svg><span>Einstellungen</span></button>
 </nav>
@@ -69,6 +74,62 @@
   <p id="toast" class="hint" role="status"></p>
 
   <audio id="player" preload="auto" playsinline></audio>
+</section>
+
+<!-- ============ ÜBEN ============ -->
+<section id="tab-practice" class="tab" hidden>
+  <div id="pmenu">
+    <h1 class="ptitle">Üben</h1>
+    <div class="seg" id="pdir">
+      <button data-v="de-en">DE → EN</button>
+      <button data-v="en-de">EN → DE</button>
+      <button data-v="mix">Gemischt</button>
+    </div>
+    <div class="seg" id="pcount">
+      <button data-v="10">10 Wörter</button>
+      <button data-v="20">20 Wörter</button>
+      <button data-v="0">Alle</button>
+    </div>
+    <p class="hint" id="pinfo"></p>
+    <button class="mode" data-mode="write"><svg class="i" aria-hidden="true"><use href="#i-pencil"/></svg><b>Schreiben</b><span>Tippe die Übersetzung</span></button>
+    <button class="mode" data-mode="choice"><svg class="i" aria-hidden="true"><use href="#i-grid"/></svg><b>4 zur Auswahl</b><span>Welche Übersetzung stimmt?</span></button>
+    <button class="mode" data-mode="test"><svg class="i" aria-hidden="true"><use href="#i-test"/></svg><b>Vokabeltest</b><span>Wie in der Schule: ohne Hilfe, mit Punkten</span></button>
+  </div>
+
+  <div id="pgame" hidden>
+    <div class="ptop">
+      <button id="pquit" aria-label="Beenden"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button>
+      <div id="pprog"><i></i></div>
+      <span id="pcnt"></span>
+    </div>
+    <div class="pcard" aria-live="polite">
+      <div id="plabel"></div>
+      <div id="pq"></div>
+      <div id="pfb"></div>
+    </div>
+    <form id="pwrite" autocomplete="off">
+      <input id="pin" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-label="Deine Antwort" placeholder="Antwort eintippen">
+      <div class="prow">
+        <button type="button" id="pskip" class="sm">Weiß ich nicht</button>
+        <button id="pok" class="primary">Prüfen</button>
+      </div>
+    </form>
+    <div id="pchoices"></div>
+    <button id="pnext" class="primary" hidden>Weiter</button>
+  </div>
+
+  <div id="pres" hidden>
+    <div class="pcard">
+      <div id="prtitle"></div>
+      <div id="prbig"></div>
+      <div id="prmsg"></div>
+    </div>
+    <h2 id="prh">Das übst du nochmal</h2>
+    <table><tbody id="prlist"></tbody></table>
+    <button id="prfix" class="primary wbtn">Fehler üben</button>
+    <button id="pragain" class="wide">Nochmal</button>
+    <button id="prdone" class="wide">Fertig</button>
+  </div>
 </section>
 
 <!-- ============ WÖRTER ============ -->

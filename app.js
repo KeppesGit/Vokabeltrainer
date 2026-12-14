@@ -13,7 +13,7 @@ const BRITISH = [ // Standardstimmen von ElevenLabs mit britischem Akzent
   { id: 'onwK4e9ZLuTAKqWW03F9', name: 'Daniel', labels: { accent: 'british', gender: 'male' } }
 ];
 const DEF = {
-  name: '', dir: 'de-en', think: 5, gap: 2, twice: true, shuffle: false, skipArch: true, from: 1, to: 0,
+  name: '', dir: 'de-en', pdir: 'de-en', pcount: 10, think: 5, gap: 2, twice: true, shuffle: false, skipArch: true, from: 1, to: 0,
   en: { voice: 'Xb7hH8MSUJpSbSDYk0k2', model: 'eleven_multilingual_v2', speed: 0.9 },
   de: { voice: 'Xb7hH8MSUJpSbSDYk0k2', model: 'eleven_turbo_v2_5', speed: 1 }
 };
@@ -151,6 +151,7 @@ document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => {
   document.querySelectorAll('.tabs button').forEach(x => x.setAttribute('aria-selected', x === b));
   document.querySelectorAll('.tab').forEach(s => s.hidden = s.id !== 'tab-' + b.dataset.tab);
   if (b.dataset.tab === 'settings') refreshKeyInfo();
+  if (b.dataset.tab === 'practice') renderPMenu();
 });
 
 let toastT;
@@ -182,7 +183,7 @@ function greet() {
   const n = S.set.name ? ', ' + S.set.name : '';
   $('hello').textContent = (h < 11 ? 'Morning' : h < 18 ? 'Hi' : 'Evening') + n + '!';
 }
-function celebrate() {
+function celebrate(target = document.querySelector('.hero')) {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const box = document.createElement('div'); box.className = 'confetti';
   const col = ['#ffd84d', '#3ec98a', '#ff7a3d', '#fff', '#b6acff', '#ff6fae'];
@@ -191,7 +192,7 @@ function celebrate() {
     i.style.cssText = `left:${Math.random() * 100}%;background:${col[k % col.length]};animation-delay:${Math.random() * .7}s;transform:rotate(${Math.random() * 180}deg)`;
     box.appendChild(i);
   }
-  document.querySelector('.hero').appendChild(box);
+  target.appendChild(box);
   setTimeout(() => box.remove(), 3600);
 }
 function finished() {
@@ -866,9 +867,228 @@ $('devlock').onclick = () => {
   localStorage.removeItem(LSDEV); applyDev(); scrollTo(0, 0); toast('Entwickler-Bereich geschlossen');
 };
 
+// ================= Üben: Schreiben, 4 zur Auswahl, Vokabeltest =================
+const P = { mode: null };
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+// Vergleichsform: Satzzeichen, „to“/Artikel am Anfang und Platzhalter wie sth./etw. zählen nicht
+function canon(s) {
+  return String(s).replace(/[’‘`´]/g, "'").replace(/…|\.\.\./g, ' ')
+    .replace(/(^|\s)(sb|sth|so\.|jdn|jdm|jds|etw)\.?(?=\s|$)/gi, ' ')
+    .replace(/[.!?¿¡"„“”«»:]/g, ' ').replace(/\s+/g, ' ').trim()
+    .replace(/^(to|the|a|an|der|die|das|ein|eine) (?=\S)/i, '');
+}
+const key = s => canon(s).toLowerCase();
+const splitAlts = t => String(t).split(/[,;\/]/).map(x => x.trim()).filter(Boolean);
+function variants(t) {
+  const out = new Set();
+  splitAlts(t).forEach(a => { out.add(canon(a.replace(/\(([^)]*)\)/g, '$1'))); out.add(canon(a.replace(/\([^)]*\)/g, ''))); });
+  out.delete(''); return [...out];
+}
+// Alle richtigen Antworten – auch von gleich lautenden Wörtern (z. B. „your“ = dein / euer)
+function accepted(it) {
+  const k = key(it.q), all = new Set();
+  S.words.forEach(w => { if (key(w[it.ql]) === k) variants(w[it.al]).forEach(v => all.add(v)); });
+  variants(it.a).forEach(v => all.add(v));
+  return [...all];
+}
+function lev(a, b) {
+  const m = a.length, n = b.length, d = Array.from({ length: n + 1 }, (_, j) => j);
+  for (let i = 1; i <= m; i++) {
+    let prev = d[0]; d[0] = i;
+    for (let j = 1; j <= n; j++) { const t = d[j]; d[j] = Math.min(d[j] + 1, d[j - 1] + 1, prev + (a[i - 1] === b[j - 1] ? 0 : 1)); prev = t; }
+  }
+  return d[n];
+}
+// Ergebnis: ok · fast (Tippfehler oder Groß/klein) · wrong
+function grade(answer, it) {
+  const parts = splitAlts(answer).map(canon).filter(Boolean);
+  if (!parts.length) return { res: 'wrong' };
+  const alts = accepted(it);
+  let worst = 'ok', why = '';
+  for (const p of parts) {
+    let r = 'wrong';
+    // Groß am Anfang zählt nur bei einzelnen deutschen Wörtern (Nomen); ganz klein geschriebene Lösungen sind egal
+    const same = a => a === p || (a.toLowerCase() === p.toLowerCase() && (a === a.toLowerCase() ||
+      ((it.al === 'en' || /\s/.test(a)) && a.slice(1) === p.slice(1))));
+    if (alts.some(same)) r = 'ok';
+    else if (alts.some(a => a.toLowerCase() === p.toLowerCase())) { r = 'fast'; why = why || 'case'; }
+    else if (alts.some(a => { const l = a.length, tol = l <= 4 ? 0 : l <= 8 ? 1 : 2; return tol && lev(a.toLowerCase(), p.toLowerCase()) <= tol; })) { r = 'fast'; why = 'typo'; }
+    if (r === 'wrong') return { res: 'wrong' };
+    if (r === 'fast') worst = 'fast';
+  }
+  return { res: worst, why: worst === 'fast' ? why : '' };
+}
+// Drei falsche Antworten, die möglichst ähnlich aussehen
+function distractors(it) {
+  const ok = new Set(accepted(it).map(v => v.toLowerCase())), seen = new Set([key(it.a)]), qk = key(it.q);
+  // Wortart über beide Sprachen erkennen: Verb („to …“), Nomen (deutsch groß), Zahl
+  const a = it.a, plural = a.includes(','), isVerb = w => /^to /i.test(w.en), isNoun = w => /^[A-ZÄÖÜ]/.test(canon(w.de));
+  const isNum = w => /zehn|zig|hundert|^(eins?|zwei|drei|vier|fünf|sechs|sieben|acht|neun|elf|zwölf)$/i.test(w.de);
+  const verb = isVerb(it.w), noun = isNoun(it.w), num = isNum(it.w);
+  const pool = [];
+  for (const w of S.words) {
+    const t = w[it.al], k = key(t);
+    if (!k || seen.has(k) || key(w[it.ql]) === qk || variants(t).some(v => ok.has(v.toLowerCase()))) continue;
+    seen.add(k);
+    let sc = Math.random() * 2 - Math.abs(t.length - a.length) / 4;
+    if (isVerb(w) === verb) sc += 2;
+    if (isNoun(w) === noun) sc += 2;
+    if (isNum(w) === num) sc += 2;
+    if (t.includes(',') === plural) sc += 1;
+    if (t[0]?.toLowerCase() === a[0]?.toLowerCase()) sc += 0.5;
+    pool.push({ t, sc });
+  }
+  return shuffle(pool.sort((x, y) => y.sc - x.sc).slice(0, 8)).slice(0, 3).map(x => x.t);
+}
+const half = n => (Math.floor(n) || (n % 1 ? '' : 0)) + (n % 1 ? '½' : '');
+function renderPMenu() {
+  document.querySelectorAll('#pdir button').forEach(b => b.classList.toggle('on', b.dataset.v === S.set.pdir));
+  document.querySelectorAll('#pcount button').forEach(b => b.classList.toggle('on', +b.dataset.v === +S.set.pcount));
+  const n = selection().length, [a, b] = range();
+  $('pinfo').innerHTML = `Aus Wort Nr. ${a}–${b} (${n} Wörter${S.set.skipArch ? ', ohne Archiv' : ''}). <button class="lnk" id="pchange">Auswahl ändern</button>`;
+}
+document.querySelectorAll('#pdir button').forEach(b => b.onclick = () => { S.set.pdir = b.dataset.v; save(); renderPMenu(); });
+document.querySelectorAll('#pcount button').forEach(b => b.onclick = () => { S.set.pcount = +b.dataset.v; save(); renderPMenu(); });
+$('pinfo').addEventListener('click', e => { if (e.target.id === 'pchange') { document.querySelector('.tabs [data-tab=settings]').click(); $('selbox').open = true; } });
+document.querySelectorAll('.mode').forEach(b => b.onclick = () => startPractice(b.dataset.mode));
+
+function pview(v) {
+  $('pmenu').hidden = v !== 'menu'; $('pgame').hidden = v !== 'game'; $('pres').hidden = v !== 'res';
+  document.body.classList.toggle('ingame', v === 'game');
+  scrollTo(0, 0);
+}
+function startPractice(mode, words) {
+  let list = words || selection().map(x => x.w);
+  if (!list.length) return toast(S.set.skipArch ? 'Alle ausgewählten Wörter sind im Archiv.' : 'Keine Wörter ausgewählt.');
+  if (mode === 'choice' && S.words.length < 4) return toast('Dafür braucht es mindestens 4 Wörter.');
+  list = shuffle(list);
+  if (!words && S.set.pcount) list = list.slice(0, S.set.pcount);
+  const items = list.map(w => {
+    const dir = S.set.pdir === 'mix' ? (Math.random() < .5 ? 'de-en' : 'en-de') : S.set.pdir;
+    const [ql, al] = dir === 'de-en' ? ['de', 'en'] : ['en', 'de'];
+    return { w, ql, al, q: w[ql], a: w[al] };
+  });
+  Object.assign(P, { mode, items, queue: items.slice(), cur: null, answered: false, done: 0, n: 0, miss: new Set(), log: [], points: 0 });
+  pview('game'); nextQ();
+}
+function progress() {
+  const t = P.items.length, d = P.mode === 'test' ? P.n : P.done;
+  $('pprog').firstChild.style.width = d / t * 100 + '%';
+  $('pcnt').textContent = `${Math.min(P.mode === 'test' ? P.n + (P.answered ? 0 : 1) : P.done, t)}/${t}`;
+}
+function nextQ() {
+  if (!P.queue.length) return finishPractice();
+  const it = P.cur = P.queue.shift();
+  P.answered = false;
+  $('plabel').textContent = `Was heißt auf ${it.al === 'en' ? 'Englisch' : 'Deutsch'} …`;
+  $('pq').textContent = it.q; replay($('pq'), 'pop');
+  $('pfb').className = ''; $('pfb').innerHTML = '';
+  $('pnext').hidden = true;
+  const write = P.mode !== 'choice';
+  $('pwrite').hidden = !write; $('pchoices').hidden = write;
+  if (write) {
+    $('pin').value = ''; $('pin').readOnly = false; $('pin').lang = it.al;
+    $('pok').textContent = 'Prüfen'; $('pskip').hidden = false; $('pin').focus();
+  } else {
+    $('pchoices').innerHTML = shuffle([it.a, ...distractors(it)]).map(t => `<button type="button">${esc(t)}</button>`).join('');
+    $('pchoices').querySelectorAll('button').forEach(b => b.onclick = () => choose(b));
+  }
+  progress();
+}
+function feedback(res, why, it) {
+  const sol = `<b>${esc(it.a)}</b>`;
+  const txt = res === 'ok' ? (splitAlts(it.a).length > 1 ? `Richtig! ${sol}` : 'Richtig!')
+    : res === 'fast' ? (why === 'case' ? `Fast! Achte auf Groß- und Kleinschreibung: ${sol}` : `Fast! Richtig geschrieben: ${sol}`)
+    : `Richtig ist: ${sol}`;
+  $('pfb').className = res === 'ok' ? 'ok' : res === 'fast' ? 'fast' : 'bad';
+  $('pfb').innerHTML = (res === 'ok' ? ico('check') : '') + `<span>${txt}</span>` + `<button type="button" class="spk" aria-label="Englisch anhören">${ico('speaker')}</button>`;
+  $('pfb').querySelector('.spk').onclick = () => speakEn(it.w.en);
+  replay($('pfb'), 'pop');
+}
+function record(res, given) {
+  const it = P.cur; P.answered = true; P.n++;
+  if (P.mode === 'test') { P.points += res === 'ok' ? 1 : res === 'fast' ? .5 : 0; P.log.push({ it, given, res }); }
+  else if (res === 'ok') { P.done++; if (!P.miss.has(it)) award(1); }
+  else { P.miss.add(it); P.queue.push(it); } // kommt am Ende der Runde nochmal
+  progress();
+}
+$('pwrite').addEventListener('submit', e => {
+  e.preventDefault();
+  if (P.answered) return nextQ();
+  const v = $('pin').value.trim();
+  if (!v) return $('pin').focus();
+  const r = grade(v, P.cur);
+  record(r.res, v);
+  if (P.mode === 'test') return nextQ(); // im Test erst am Ende auflösen
+  feedback(r.res, r.why, P.cur);
+  $('pin').readOnly = true; $('pok').textContent = 'Weiter'; $('pskip').hidden = true;
+  $('pin').focus();
+});
+$('pskip').onclick = () => {
+  if (P.answered) return;
+  record('wrong', '');
+  if (P.mode === 'test') return nextQ();
+  feedback('wrong', '', P.cur);
+  $('pin').readOnly = true; $('pok').textContent = 'Weiter'; $('pskip').hidden = true; $('pin').focus();
+};
+function choose(b) {
+  if (P.answered) return;
+  const it = P.cur, good = b.textContent === it.a;
+  $('pchoices').querySelectorAll('button').forEach(x => { x.disabled = true; if (x.textContent === it.a) x.classList.add('ok'); });
+  if (!good) b.classList.add('bad');
+  record(good ? 'ok' : 'wrong', b.textContent); feedback(good ? 'ok' : 'wrong', '', it);
+  if (good) setTimeout(() => { if (P.cur === it && P.answered && !$('pgame').hidden) nextQ(); }, 1100);
+  else $('pnext').hidden = false;
+}
+$('pnext').onclick = () => nextQ();
+$('pquit').onclick = () => {
+  if (P.mode === 'test' && P.n && P.queue.length && !confirm('Test abbrechen?')) return;
+  pview('menu'); renderPMenu();
+};
+async function speakEn(text) {
+  try {
+    if (!canPlay()) return TTS.sayDevice(text, 'en');
+    player.src = unlockUrl; player.play().catch(() => {});
+    await playParts([{ clip: await TTS.clip(text, 'en', cfg()) }]);
+  } catch (e) { TTS.sayDevice(text, 'en'); }
+}
+function finishPractice() {
+  pview('res');
+  const rows = [];
+  let fix = [];
+  if (P.mode === 'test') {
+    const t = P.items.length, pct = P.points / t;
+    $('prtitle').textContent = 'Vokabeltest';
+    $('prbig').textContent = `${half(P.points)} / ${t}`;
+    $('prmsg').textContent = pct >= .9 ? 'Super! Das sitzt. 🌟' : pct >= .75 ? 'Gut gemacht!' : pct >= .5 ? 'Schon ordentlich – die Fehler nochmal üben.' : 'Weiter üben – das wird!';
+    P.log.filter(l => l.res !== 'ok').forEach(l => {
+      fix.push(l.it.w);
+      rows.push(`<tr><td class="w"><span class="en">${esc(l.it.q)}</span>${l.given ? `<s>${esc(l.given)}</s>` : ''}<span class="ok">${esc(l.it.a)}</span>${l.res === 'fast' ? ' <small>(½ Punkt)</small>' : ''}</td></tr>`);
+    });
+    award(5); if (pct >= .9) celebrate($('pres').querySelector('.pcard'));
+  } else {
+    const t = P.items.length, first = t - P.miss.size;
+    $('prtitle').textContent = P.mode === 'write' ? 'Schreiben' : '4 zur Auswahl';
+    $('prbig').textContent = 'Geschafft!';
+    $('prmsg').textContent = `${first} von ${t} beim ersten Mal richtig · +3 Sterne`;
+    P.items.filter(it => P.miss.has(it)).forEach(it => {
+      fix.push(it.w);
+      rows.push(`<tr><td class="w"><span class="en">${esc(it.q)}</span><span class="ok">${esc(it.a)}</span></td></tr>`);
+    });
+    award(3); if (!P.miss.size) celebrate($('pres').querySelector('.pcard'));
+  }
+  $('prh').hidden = $('prfix').hidden = !rows.length;
+  $('prh').textContent = P.mode === 'test' ? 'Fehler' : 'Das übst du nochmal';
+  $('prlist').innerHTML = rows.join('');
+  P.fix = fix; P.last = P.mode;
+}
+$('prfix').onclick = () => startPractice('write', P.fix);
+$('pragain').onclick = () => startPractice(P.last);
+$('prdone').onclick = () => { pview('menu'); renderPMenu(); };
+
 // ================= Start =================
 load().then(() => {
-  initSettings(); renderLists(); bindSelection(); fillVoices(); renderStats(); greet();
+  initSettings(); renderLists(); renderPMenu(); bindSelection(); fillVoices(); renderStats(); greet();
   $('name').value = S.set.name; renderClassInfo(); renderPw(); applyDev();
   if (!S.set.name) $('namedlg').showModal();
   refreshShared(true);
