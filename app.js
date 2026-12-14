@@ -13,12 +13,12 @@ const BRITISH = [ // Standardstimmen von ElevenLabs mit britischem Akzent
   { id: 'onwK4e9ZLuTAKqWW03F9', name: 'Daniel', labels: { accent: 'british', gender: 'male' } }
 ];
 const DEF = {
-  name: '', dir: 'de-en', pdir: 'de-en', pcount: 10, think: 5, gap: 2, twice: true, shuffle: false, skipArch: true, from: 1, to: 0,
+  name: '', dir: 'de-en', pdir: 'de-en', pcount: 10, exread: true, think: 5, gap: 2, twice: true, shuffle: false, skipArch: true, from: 1, to: 0,
   en: { voice: 'Xb7hH8MSUJpSbSDYk0k2', model: 'eleven_multilingual_v2', speed: 0.9 },
   de: { voice: 'Xb7hH8MSUJpSbSDYk0k2', model: 'eleven_turbo_v2_5', speed: 1 }
 };
 const DEFSTATS = { stars: 0, streak: 0, last: '' };
-let S = { words: [], set: structuredClone(DEF), stats: { ...DEFSTATS } };
+let S = { words: [], set: structuredClone(DEF), stats: { ...DEFSTATS }, ff: [] };
 let apiKey = localStorage.getItem(LSKEY) || '';
 // Schlüssel sind ein einziges „Wort“ ohne Leerzeichen; alles andere ist versehentlich mitkopierter Text.
 function extractKey(raw, prefer) {
@@ -53,18 +53,28 @@ async function load() {
       S.words = d.words;
       S.set = { ...structuredClone(DEF), ...d.set, en: { ...DEF.en, ...(d.set?.en) }, de: { ...DEF.de, ...(d.set?.de) } };
       S.stats = { ...DEFSTATS, ...d.stats };
+      S.ff = Array.isArray(d.ff) ? d.ff : [];
       if (d.set && d.set.name === undefined) S.set.name = 'Leni'; // Installation von vor der Klassen-Version
       return;
     }
   } catch (e) {}
   lastFetch = Date.now();
-  if (await fetchShared()) S.words = shared.words.map(w => ({ id: w.id, en: w.en, de: w.de, arch: false, src: 's' }));
+  if (await fetchShared()) S.words = shared.words.map(w => fromShared(w, false));
   else try {
     const t = await (await fetch('vokabeln.txt')).text();
     S.words = parseText(t).map(w => ({ id: newId(), ...w, arch: false }));
   } catch (e) { S.words = []; }
   save();
 }
+
+// ================= Zusatzinhalte (Beispielsätze, Wortfamilien, False Friends) =================
+// Auf dem Entwickler-Gerät liegen Entwürfe in w.x = {st: new|ok|triv, src, en, de, gap, fam}; bei den Kindern w.ex / w.fam aus der Klassenliste.
+const xsrc = w => w.en + '=' + w.de;
+const xstate = w => !w.x || w.x.src !== xsrc(w) ? 'none' : w.x.st;
+const exOf = w => w.ex || (xstate(w) === 'ok' && w.x.en ? { en: w.x.en, de: w.x.de, gap: w.x.gap } : null);
+const famOf = w => w.fam || (xstate(w) === 'ok' ? w.x.fam || [] : []);
+const ffList = () => S.ff.length ? S.ff.filter(f => f.ok) : shared?.ff || [];
+const fromShared = (sw, arch) => ({ id: sw.id, en: sw.en, de: sw.de, arch, src: 's', ...(sw.ex ? { ex: sw.ex } : {}), ...(sw.fam?.length ? { fam: sw.fam } : {}) });
 
 // ================= Klassen-Sammlung =================
 let lastFetch = 0;
@@ -90,7 +100,7 @@ function mergeShared() {
     let o = byId.get(sw.id);
     if (!o || used.has(o)) { o = byText.get(sw.en + '=' + sw.de); if (o && used.has(o)) o = null; }
     if (o) used.add(o); else added++;
-    return { id: sw.id, en: sw.en, de: sw.de, arch: !!o?.arch, src: 's' };
+    return fromShared(sw, !!o?.arch);
   });
   S.words.forEach(w => { if (!used.has(w) && w.src !== 's') out.push(w); });
   const changed = JSON.stringify(out) !== JSON.stringify(S.words);
@@ -150,7 +160,7 @@ function renderSelInfo() {
 document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => {
   document.querySelectorAll('.tabs button').forEach(x => x.setAttribute('aria-selected', x === b));
   document.querySelectorAll('.tab').forEach(s => s.hidden = s.id !== 'tab-' + b.dataset.tab);
-  if (b.dataset.tab === 'settings') refreshKeyInfo();
+  if (b.dataset.tab === 'settings') { refreshKeyInfo(); renderX(); }
   if (b.dataset.tab === 'practice') renderPMenu();
 });
 
@@ -286,7 +296,8 @@ let unlockUrl = URL.createObjectURL(MP3.unlockBlob());
 
 const GO = { start: ['play', 'Start'], pause: ['pause', 'Pause'], resume: ['play', 'Weiter'], cancel: ['x', 'Abbrechen'], stop: ['stop', 'Stopp'] };
 function setGo(k) { const [i, t] = GO[k]; $('go').innerHTML = ico(i) + `<span>${t}</span>`; }
-function stage(q, a, st) { $('q').textContent = q; $('a').textContent = a; if (st != null) $('st').textContent = st; }
+function stage(q, a, st) { $('q').textContent = q; $('a').textContent = a; showEx(null); if (st != null) $('st').textContent = st; }
+function showEx(e) { const el = $('ex'); if (!e) { el.innerHTML = ''; return; } if (el.dataset.t === e.en && el.innerHTML) return; el.dataset.t = e.en; el.innerHTML = `${esc(e.en)}<small>${esc(e.de)}</small>`; replay(el, 'pop'); }
 function showAnswer(t) { $('a').textContent = t; replay($('a'), 'pop'); }
 function bar(p) { $('bar').firstChild.style.width = clamp(p, 0, 1) * 100 + '%'; }
 
@@ -318,6 +329,10 @@ async function buildSession(list, label, onProg) {
   if (missing) stage(label, '', `${missing} Aufnahmen werden vorbereitet …`);
   const lacking = await TTS.ensureAll(jobs, c, (d, t) => { if (missing) $('st').textContent = `Aufnahmen werden vorbereitet: ${d} von ${t}`; bar(d / t); onProg?.(d, t); }, sig, { skipMissing: !c.key });
   if (sig.aborted) throw new DOMException('abgebrochen', 'AbortError');
+  // Beispielsätze: fehlt eine Aufnahme, entfällt nur der Satz
+  const exJobs = S.set.exread ? list.map(x => exOf(x.w)).filter(Boolean).map(e => ({ text: e.en, lang: 'en' })) : [];
+  const noEx = new Set((exJobs.length ? await TTS.ensureAll(exJobs, c, null, sig, { skipMissing: true }) : []).map(j => j.text));
+  if (sig.aborted) throw new DOMException('abgebrochen', 'AbortError');
   if (lacking.length) { // Wörter ohne Klassen-Aufnahme überspringen
     const bad = new Set(lacking.map(j => j.lang + '|' + j.text)), before = list.length;
     list = list.filter(x => !bad.has(pl + '|' + x.w[pl]) && !bad.has(al + '|' + x.w[al]));
@@ -328,13 +343,16 @@ async function buildSession(list, label, onProg) {
   const parts = [{ silence: 0.4 }], marks = [];
   for (const x of list) {
     const q = await TTS.clip(x.w[pl], pl, c), a = await TTS.clip(x.w[al], al, c);
-    marks.push({ x, p: parts.length });
+    const m = { x, p: parts.length, pe: -1 };
+    marks.push(m);
     parts.push({ clip: q }, { silence: S.set.think }, { clip: a });
     if (S.set.twice) parts.push({ silence: 0.8 }, { clip: a });
+    const e = S.set.exread && exOf(x.w);
+    if (e && !noEx.has(e.en)) { parts.push({ silence: 0.7 }); m.pe = parts.length; m.ex = e; parts.push({ clip: await TTS.clip(e.en, 'en', c) }); }
     parts.push({ silence: S.set.gap });
   }
   const r = MP3.build(parts);
-  const items = marks.map((m, i) => ({ x: m.x, t0: r.times[m.p], tq: r.times[m.p + 1], ta: r.times[m.p + 2],
+  const items = marks.map((m, i) => ({ x: m.x, t0: r.times[m.p], tq: r.times[m.p + 1], ta: r.times[m.p + 2], te: m.pe >= 0 ? r.times[m.pe] : Infinity, ex: m.ex,
     t1: i + 1 < marks.length ? r.times[marks[i + 1].p] : r.duration }));
   building = null;
   return { blob: r.blob, items, duration: r.duration };
@@ -379,6 +397,7 @@ function update() {
   if (i !== sess.idx) { sess.idx = i; showItem(i, sess.items.length, it.x, it.x.w[pl]); }
   if (t >= it.ta - 0.05) { if (!$('a').textContent) { showAnswer(it.x.w[al]); if (!sess.heard.has(i)) { sess.heard.add(i); award(1); } } bar(1); }
   else { if ($('a').textContent) $('a').textContent = ''; bar((t - it.tq) / (it.ta - it.tq)); }
+  showEx(t >= it.te - 0.05 ? it.ex : null);
 }
 player.addEventListener('timeupdate', update);
 player.addEventListener('seeked', update);
@@ -440,6 +459,8 @@ async function startLive(list) {
     showAnswer(x.w[al]); if (!me.heard.has(me.i)) { me.heard.add(me.i); award(1); }
     await TTS.sayDevice(x.w[al], al); if (!ok()) continue;
     if (S.set.twice) { await wait(0.8, tok); if (!ok()) continue; await TTS.sayDevice(x.w[al], al); if (!ok()) continue; }
+    const e = S.set.exread && exOf(x.w);
+    if (e) { await wait(0.7, tok); if (!ok()) continue; showEx(e); await TTS.sayDevice(e.en, 'en'); if (!ok()) continue; }
     await wait(S.set.gap, tok); if (!ok()) continue;
     me.i++;
   }
@@ -546,6 +567,8 @@ bindRange('speedEn', () => S.set.en.speed, v => S.set.en.speed = v, v => v.toFix
 bindRange('speedDe', () => S.set.de.speed, v => S.set.de.speed = v, v => v.toFixed(2).replace('.', ','));
 $('twice').checked = S.set.twice;
 $('twice').onchange = () => { S.set.twice = $('twice').checked; save(); renderSelInfo(); stopAll(); };
+$('exread').checked = S.set.exread;
+$('exread').onchange = () => { S.set.exread = $('exread').checked; save(); stopAll(); };
 
 document.querySelectorAll('select.model').forEach(sel => {
   const lang = sel.id === 'modelEn' ? 'en' : 'de';
@@ -766,7 +789,10 @@ $('publish').onclick = async () => {
   pubBusy = true; $('publish').disabled = true;
   try {
     const items = new Map(); // Dateiname → {text, lang}
-    for (const w of S.words) for (const lang of ['de', 'en']) items.set(await TTS.packName(w[lang], lang, c), { text: w[lang], lang });
+    for (const w of S.words) {
+      for (const lang of ['de', 'en']) items.set(await TTS.packName(w[lang], lang, c), { text: w[lang], lang });
+      const e = exOf(w); if (e) items.set(await TTS.packName(e.en, 'en', c), { text: e.en, lang: 'en' }); // Beispielsatz
+    }
     const missing = [];
     for (const j of items.values()) if (!(await TTS.has(j.text, j.lang, c))) missing.push(j);
     if (missing.length) {
@@ -817,7 +843,9 @@ $('publish').onclick = async () => {
     }
     const admin = localStorage.getItem(LSPWNEW) || shared?.admin || undefined;
     const liste = { app: 'vokabeln', updated: new Date().toISOString(), admin, voice: { en: S.set.en, de: S.set.de }, audio: index,
-      words: S.words.map(w => ({ id: w.id, en: w.en, de: w.de })) };
+      words: S.words.map(w => { const e = exOf(w), f = famOf(w); return { id: w.id, en: w.en, de: w.de, ...(e ? { ex: e } : {}), ...(f.length ? { fam: f } : {}) }; }) };
+    const ff = ffList().map(f => ({ en: f.en, trap: f.trap, de: f.de, note: f.note }));
+    if (ff.length) liste.ff = ff;
     entries.push({ path: 'klasse/liste.json', mode: '100644', type: 'blob', content: JSON.stringify(liste, null, 1) });
     info.textContent = 'Speichere auf GitHub …';
     const nt = await gh(`/repos/${REPO}/git/trees`, { method: 'POST', body: JSON.stringify({ base_tree: head.tree.sha, tree: entries }) });
@@ -887,7 +915,7 @@ function variants(t) {
 // Alle richtigen Antworten – auch von gleich lautenden Wörtern (z. B. „your“ = dein / euer)
 function accepted(it) {
   const k = key(it.q), all = new Set();
-  S.words.forEach(w => { if (key(w[it.ql]) === k) variants(w[it.al]).forEach(v => all.add(v)); });
+  if (!it.own) S.words.forEach(w => { if (key(w[it.ql]) === k) variants(w[it.al]).forEach(v => all.add(v)); });
   variants(it.a).forEach(v => all.add(v));
   return [...all];
 }
@@ -941,11 +969,40 @@ function distractors(it) {
   return shuffle(pool.sort((x, y) => y.sc - x.sc).slice(0, 8)).slice(0, 3).map(x => x.t);
 }
 const half = n => (Math.floor(n) || (n % 1 ? '' : 0)) + (n % 1 ? '½' : '');
+// Übungsaufgaben aus Wörtern, Beispielsätzen, Wortfamilien und False Friends
+function wordItems(list) {
+  return list.map(w => {
+    const dir = S.set.pdir === 'mix' ? (Math.random() < .5 ? 'de-en' : 'en-de') : S.set.pdir;
+    const [ql, al] = dir === 'de-en' ? ['de', 'en'] : ['en', 'de'];
+    return { w, ql, al, q: w[ql], a: w[al] };
+  });
+}
+const gapItems = list => list.map(w => ({ w, e: exOf(w) })).filter(x => x.e?.gap && x.e.en.includes(x.e.gap))
+  .map(({ w, e }) => ({ w, own: true, al: 'en', a: e.gap, q: e.en.replace(e.gap, '_____'), qde: e.de, ex: e, long: true, label: 'Welches Wort fehlt?', speak: e.en }));
+const famItems = list => list.flatMap(w => famOf(w).map(f => ({ w, own: true, al: 'en', q: f.de, a: f.en, speak: f.en,
+  label: `Was heißt auf Englisch … (verwandt mit „${w.en}“)` })));
+const ffItems = () => ffList().map(f => ({ w: { en: f.en, de: f.de }, own: true, al: 'de', q: f.en, a: f.de, ff: f, speak: f.en,
+  label: 'Was heißt das wirklich? Vorsicht, Falle!' }));
+function buildItems(mode) {
+  const words = selection().map(x => x.w);
+  return mode === 'ff' ? ffItems() : mode === 'gap' ? gapItems(words) : mode === 'fam' ? famItems(words) : wordItems(words);
+}
+function ffOpts(it) {
+  const out = [it.a, it.ff.trap], seen = new Set(out.map(key));
+  const pool = shuffle([...ffList().map(f => f.de), ...S.words.map(w => w.de)]);
+  for (const t of pool) { if (out.length >= 4) break; if (!seen.has(key(t))) { seen.add(key(t)); out.push(t); } }
+  return out;
+}
 function renderPMenu() {
   document.querySelectorAll('#pdir button').forEach(b => b.classList.toggle('on', b.dataset.v === S.set.pdir));
   document.querySelectorAll('#pcount button').forEach(b => b.classList.toggle('on', +b.dataset.v === +S.set.pcount));
-  const n = selection().length, [a, b] = range();
+  const words = selection().map(x => x.w), n = words.length, [a, b] = range();
   $('pinfo').innerHTML = `Aus Wort Nr. ${a}–${b} (${n} Wörter${S.set.skipArch ? ', ohne Archiv' : ''}). <button class="lnk" id="pchange">Auswahl ändern</button>`;
+  const show = (m, cnt, txt) => { const el = document.querySelector(`.mode[data-mode=${m}]`); el.hidden = !cnt; if (txt) el.querySelector('span').textContent = txt; };
+  const g = gapItems(words).length, f = famItems(words).length, ff = ffList().length;
+  show('gap', g, `${g} Beispielsätze: Welches Wort fehlt?`);
+  show('fam', f, `${f} verwandte Wörter (help → helper)`);
+  show('ff', ff);
 }
 document.querySelectorAll('#pdir button').forEach(b => b.onclick = () => { S.set.pdir = b.dataset.v; save(); renderPMenu(); });
 document.querySelectorAll('#pcount button').forEach(b => b.onclick = () => { S.set.pcount = +b.dataset.v; save(); renderPMenu(); });
@@ -957,17 +1014,14 @@ function pview(v) {
   document.body.classList.toggle('ingame', v === 'game');
   scrollTo(0, 0);
 }
-function startPractice(mode, words) {
-  let list = words || selection().map(x => x.w);
-  if (!list.length) return toast(S.set.skipArch ? 'Alle ausgewählten Wörter sind im Archiv.' : 'Keine Wörter ausgewählt.');
+const NAMES = { write: 'Schreiben', choice: '4 zur Auswahl', test: 'Vokabeltest', gap: 'Lückensätze', fam: 'Wortfamilien', ff: 'False Friends' };
+const isChoice = m => m === 'choice' || m === 'ff';
+function startPractice(mode, preset) {
+  let items = preset ? preset.map(it => ({ ...it })) : shuffle(buildItems(mode));
+  if (!items.length) return toast(mode === 'gap' ? 'Für diese Wörter gibt es noch keine Beispielsätze.' : mode === 'fam' ? 'Für diese Wörter gibt es noch keine Wortfamilien.'
+    : S.set.skipArch ? 'Alle ausgewählten Wörter sind im Archiv.' : 'Keine Wörter ausgewählt.');
   if (mode === 'choice' && S.words.length < 4) return toast('Dafür braucht es mindestens 4 Wörter.');
-  list = shuffle(list);
-  if (!words && S.set.pcount) list = list.slice(0, S.set.pcount);
-  const items = list.map(w => {
-    const dir = S.set.pdir === 'mix' ? (Math.random() < .5 ? 'de-en' : 'en-de') : S.set.pdir;
-    const [ql, al] = dir === 'de-en' ? ['de', 'en'] : ['en', 'de'];
-    return { w, ql, al, q: w[ql], a: w[al] };
-  });
+  if (!preset && S.set.pcount) items = items.slice(0, S.set.pcount);
   Object.assign(P, { mode, items, queue: items.slice(), cur: null, answered: false, done: 0, n: 0, miss: new Set(), log: [], points: 0 });
   pview('game'); nextQ();
 }
@@ -980,31 +1034,38 @@ function nextQ() {
   if (!P.queue.length) return finishPractice();
   const it = P.cur = P.queue.shift();
   P.answered = false;
-  $('plabel').textContent = `Was heißt auf ${it.al === 'en' ? 'Englisch' : 'Deutsch'} …`;
-  $('pq').textContent = it.q; replay($('pq'), 'pop');
+  $('plabel').textContent = it.label || `Was heißt auf ${it.al === 'en' ? 'Englisch' : 'Deutsch'} …`;
+  $('pq').innerHTML = esc(it.q) + (it.qde ? `<small>${esc(it.qde)}</small>` : '');
+  $('pq').classList.toggle('long', !!it.long); replay($('pq'), 'pop');
   $('pfb').className = ''; $('pfb').innerHTML = '';
   $('pnext').hidden = true;
-  const write = P.mode !== 'choice';
+  const write = !isChoice(P.mode);
   $('pwrite').hidden = !write; $('pchoices').hidden = write;
   if (write) {
     $('pin').value = ''; $('pin').readOnly = false; $('pin').lang = it.al;
     $('pok').textContent = 'Prüfen'; $('pskip').hidden = false; $('pin').focus();
   } else {
-    $('pchoices').innerHTML = shuffle([it.a, ...distractors(it)]).map(t => `<button type="button">${esc(t)}</button>`).join('');
+    $('pchoices').innerHTML = shuffle(it.ff ? ffOpts(it) : [it.a, ...distractors(it)]).map(t => `<button type="button">${esc(t)}</button>`).join('');
     $('pchoices').querySelectorAll('button').forEach(b => b.onclick = () => choose(b));
   }
   progress();
 }
+const spk = (t, label) => `<button type="button" class="spk" data-say="${esc(t)}" aria-label="${label}">${ico('speaker')}</button>`;
 function feedback(res, why, it) {
   const sol = `<b>${esc(it.a)}</b>`;
-  const txt = res === 'ok' ? (splitAlts(it.a).length > 1 ? `Richtig! ${sol}` : 'Richtig!')
+  let txt = res === 'ok' ? (splitAlts(it.a).length > 1 ? `Richtig! ${sol}` : 'Richtig!')
     : res === 'fast' ? (why === 'case' ? `Fast! Achte auf Groß- und Kleinschreibung: ${sol}` : `Fast! Richtig geschrieben: ${sol}`)
     : `Richtig ist: ${sol}`;
+  if (it.ff && res !== 'ok') txt = `Vorsicht, False Friend! <b>${esc(it.ff.en)}</b> heißt ${sol}`;
+  let extra = '';
+  if (it.ff?.note) extra += `<div class="pnote">${esc(it.ff.note)}</div>`;
+  const e = it.ex || exOf(it.w);
+  if (e) extra += `<div class="pex"><span>${esc(e.en)}<small>${esc(e.de)}</small></span>${spk(e.en, 'Satz anhören')}</div>`;
   $('pfb').className = res === 'ok' ? 'ok' : res === 'fast' ? 'fast' : 'bad';
-  $('pfb').innerHTML = (res === 'ok' ? ico('check') : '') + `<span>${txt}</span>` + `<button type="button" class="spk" aria-label="Englisch anhören">${ico('speaker')}</button>`;
-  $('pfb').querySelector('.spk').onclick = () => speakEn(it.w.en);
+  $('pfb').innerHTML = (res === 'ok' ? ico('check') : '') + `<span>${txt}</span>` + (it.long ? '' : spk(it.speak || it.w.en, 'Englisch anhören')) + extra;
   replay($('pfb'), 'pop');
 }
+$('pfb').addEventListener('click', e => { const b = e.target.closest('[data-say]'); if (b) speakEn(b.dataset.say); });
 function record(res, given) {
   const it = P.cur; P.answered = true; P.n++;
   if (P.mode === 'test') { P.points += res === 'ok' ? 1 : res === 'fast' ? .5 : 0; P.log.push({ it, given, res }); }
@@ -1037,7 +1098,8 @@ function choose(b) {
   $('pchoices').querySelectorAll('button').forEach(x => { x.disabled = true; if (x.textContent === it.a) x.classList.add('ok'); });
   if (!good) b.classList.add('bad');
   record(good ? 'ok' : 'wrong', b.textContent); feedback(good ? 'ok' : 'wrong', '', it);
-  if (good) setTimeout(() => { if (P.cur === it && P.answered && !$('pgame').hidden) nextQ(); }, 1100);
+  // automatisch weiter nur, wenn es nichts weiter zu lesen gibt
+  if (good && !it.ff && !exOf(it.w)) setTimeout(() => { if (P.cur === it && P.answered && !$('pgame').hidden) nextQ(); }, 1100);
   else $('pnext').hidden = false;
 }
 $('pnext').onclick = () => nextQ();
@@ -1054,27 +1116,20 @@ async function speakEn(text) {
 }
 function finishPractice() {
   pview('res');
-  const rows = [];
-  let fix = [];
+  const rows = [], fix = [];
+  const row = (it, given, note) => `<tr><td class="w"><span class="en">${esc(it.q)}</span>${given ? `<s>${esc(given)}</s>` : ''}<span class="ok">${esc(it.a)}</span>${note || ''}</td></tr>`;
+  $('prtitle').textContent = NAMES[P.mode];
   if (P.mode === 'test') {
     const t = P.items.length, pct = P.points / t;
-    $('prtitle').textContent = 'Vokabeltest';
     $('prbig').textContent = `${half(P.points)} / ${t}`;
     $('prmsg').textContent = pct >= .9 ? 'Super! Das sitzt. 🌟' : pct >= .75 ? 'Gut gemacht!' : pct >= .5 ? 'Schon ordentlich – die Fehler nochmal üben.' : 'Weiter üben – das wird!';
-    P.log.filter(l => l.res !== 'ok').forEach(l => {
-      fix.push(l.it.w);
-      rows.push(`<tr><td class="w"><span class="en">${esc(l.it.q)}</span>${l.given ? `<s>${esc(l.given)}</s>` : ''}<span class="ok">${esc(l.it.a)}</span>${l.res === 'fast' ? ' <small>(½ Punkt)</small>' : ''}</td></tr>`);
-    });
+    P.log.filter(l => l.res !== 'ok').forEach(l => { fix.push(l.it); rows.push(row(l.it, l.given, l.res === 'fast' ? ' <small>(½ Punkt)</small>' : '')); });
     award(5); if (pct >= .9) celebrate($('pres').querySelector('.pcard'));
   } else {
     const t = P.items.length, first = t - P.miss.size;
-    $('prtitle').textContent = P.mode === 'write' ? 'Schreiben' : '4 zur Auswahl';
     $('prbig').textContent = 'Geschafft!';
     $('prmsg').textContent = `${first} von ${t} beim ersten Mal richtig · +3 Sterne`;
-    P.items.filter(it => P.miss.has(it)).forEach(it => {
-      fix.push(it.w);
-      rows.push(`<tr><td class="w"><span class="en">${esc(it.q)}</span><span class="ok">${esc(it.a)}</span></td></tr>`);
-    });
+    P.items.filter(it => P.miss.has(it)).forEach(it => { fix.push(it); rows.push(row(it)); });
     award(3); if (!P.miss.size) celebrate($('pres').querySelector('.pcard'));
   }
   $('prh').hidden = $('prfix').hidden = !rows.length;
@@ -1082,13 +1137,138 @@ function finishPractice() {
   $('prlist').innerHTML = rows.join('');
   P.fix = fix; P.last = P.mode;
 }
-$('prfix').onclick = () => startPractice('write', P.fix);
+$('prfix').onclick = () => startPractice(P.last === 'test' ? 'write' : P.last, P.fix);
 $('pragain').onclick = () => startPractice(P.last);
 $('prdone').onclick = () => { pview('menu'); renderPMenu(); };
 
+// ================= Zusatzinhalte erstellen und prüfen (Entwickler-Bereich) =================
+function renderX() {
+  const c = { none: 0, new: 0, ok: 0, triv: 0 };
+  S.words.forEach(w => c[xstate(w)]++);
+  const chars = S.words.reduce((n, w) => n + (exOf(w)?.en.length || 0), 0);
+  $('xinfo').textContent = `${S.words.length} Wörter: ${c.ok} Sätze freigegeben, ${c.new} warten auf Prüfung, ${c.triv} ohne Satz (einfach), ${c.none} noch nicht erstellt.` +
+    (c.ok ? ` Die freigegebenen Sätze haben zusammen ca. ${chars.toLocaleString('de-DE')} Zeichen; vertont wird jeder nur einmal.` : '');
+  if (!xBusy) { $('xgen').textContent = c.none ? `Für ${c.none} Wörter mit Claude erstellen` : 'Alle Wörter sind erstellt'; $('xgen').disabled = !c.none; }
+  $('xnew').textContent = `Prüfen (${c.new})`; $('xnew').disabled = !c.new;
+  $('xok').textContent = `Freigegeben (${c.ok})`; $('xok').disabled = !c.ok;
+  $('xtriv').textContent = `Ohne Satz (${c.triv})`; $('xtriv').disabled = !c.triv;
+  const fo = S.ff.filter(f => f.ok).length;
+  $('ffinfo').textContent = S.ff.length ? `${S.ff.length} Vorschläge, davon ${fo} freigegeben.` : 'Noch keine Liste erstellt.';
+  $('ffrev').disabled = !S.ff.length;
+  if (!ffBusy) $('ffgen').textContent = S.ff.length ? 'Neue Liste mit Claude erstellen' : 'Liste mit Claude erstellen';
+}
+let xBusy = null, ffBusy = false;
+const needClaude = () => { if (claudeKey) return true; alert('Dafür wird der Claude-Schlüssel gebraucht (Abschnitt „Foto-Import“).'); return false; };
+$('xgen').onclick = async () => {
+  if (xBusy) { xBusy.abort(); $('xgen').textContent = 'Wird beendet …'; $('xgen').disabled = true; return; }
+  const todo = S.words.filter(w => xstate(w) === 'none');
+  if (!todo.length || !needClaude()) return;
+  xBusy = new AbortController(); $('xgen').textContent = 'Abbrechen';
+  $('xstatus').textContent = `Claude arbeitet … 0 von ${todo.length} (dauert einige Minuten)`;
+  try {
+    const { result, error } = await Extras.sentences(todo.map(w => ({ id: w.id, en: w.en, de: w.de })), S.words, claudeKey,
+      (d, t) => $('xstatus').textContent = `Claude arbeitet … ${d} von ${t}`, xBusy.signal);
+    let n = 0, triv = 0;
+    for (const w of todo) {
+      const r = result.get(w.id);
+      if (!r || xstate(w) !== 'none') continue; // inzwischen geändert → nächstes Mal
+      n++; if (r.trivial) triv++;
+      w.x = r.trivial ? { st: 'triv', src: xsrc(w) } : { st: 'new', src: xsrc(w), en: r.en, de: r.de, gap: r.gap, fam: r.fam };
+    }
+    save();
+    $('xstatus').textContent = `Fertig: ${n} Wörter, davon ${triv} einfach (ohne Satz) und ${n - triv} zum Prüfen.` +
+      (error ? ` Ein Teil hat nicht geklappt (${error.message}). Einfach nochmal tippen.` : n < todo.length ? ' Rest beim nächsten Mal.' : '');
+  } catch (e) { $('xstatus').textContent = 'Fehler: ' + e.message; }
+  finally { xBusy = null; renderX(); }
+};
+
+// Prüf-Dialog: new = Entwürfe, ok = Freigegebene, triv = ohne Satz, ff = False Friends
+let xMode = null, xRows = [], xSkip = new Set();
+const famText = f => (f || []).map(x => `${x.en} = ${x.de}`).join('\n');
+const famParse = t => t.split('\n').map(l => l.split('=')).filter(p => p.length > 1).map(p => ({ en: p[0].trim(), de: p.slice(1).join('=').trim() })).filter(f => f.en && f.de);
+function openX(mode, cont) {
+  if (!cont) xSkip = new Set();
+  xMode = mode;
+  const all = mode === 'ff' ? S.ff : S.words.filter(w => xstate(w) === mode && !xSkip.has(w.id));
+  xRows = mode === 'new' || mode === 'ok' ? all.slice(0, 20) : all;
+  if (!xRows.length) { $('xdlg').close(); renderX(); return; }
+  const left = S.words.filter(w => xstate(w) === 'new').length;
+  $('xtitle').textContent = { new: 'Sätze prüfen', ok: 'Freigegebene Sätze', triv: 'Wörter ohne Satz', ff: 'False Friends prüfen' }[mode];
+  $('xhint').textContent = {
+    new: `${left} warten auf Prüfung, hier ${xRows.length}. Korrigiere, wo nötig. Mit Häkchen wird freigegeben, ohne Häkchen bleibt es in der Prüfliste. Das Lückenwort ist das Wort, das beim Üben im Satz fehlt.`,
+    ok: 'Änderungen gelten ab dem nächsten „Für alle veröffentlichen“. Ohne Häkchen geht ein Satz zurück in die Prüfliste.',
+    triv: 'Diese Wörter hat Claude als einfach eingestuft. „Doch Satz“ lässt Claude beim nächsten Erstellen einen Satz schreiben.',
+    ff: 'Mit Häkchen bekommen die Kinder den Eintrag. „Nicht“ ist das deutsche Wort, mit dem man das englische leicht verwechselt.'
+  }[mode];
+  $('xsave').textContent = mode === 'new' ? 'Freigeben' : mode === 'triv' ? 'Fertig' : 'Speichern';
+  const val = v => `value="${esc(v || '')}"`;
+  $('xlist').innerHTML = xRows.map((r, i) => mode === 'triv'
+    ? `<div class="xrow xline" data-i="${i}"><span><b>${esc(r.en)}</b> = ${esc(r.de)}</span><button type="button" class="sm xredo">Doch Satz</button></div>`
+    : mode === 'ff'
+    ? `<div class="xrow${r.ok === false && r.seen ? ' off' : ''}" data-i="${i}">
+        <label class="xhead"><input type="checkbox" ${r.ok || !r.seen ? 'checked' : ''}> <input class="xen" ${val(r.en)} aria-label="Englisch" autocapitalize="off" spellcheck="false"></label>
+        <div class="row2"><label class="xsm">heißt<input class="xde" ${val(r.de)}></label><label class="xsm">nicht<input class="xtrap" ${val(r.trap)}></label></div>
+        <label class="xsm">Merksatz<input class="xnote" ${val(r.note)}></label></div>`
+    : `<div class="xrow${mode === 'ok' ? '' : ''}" data-i="${i}">
+        <label class="xhead"><input type="checkbox" checked> <span><b>${esc(r.en)}</b> = ${esc(r.de)}</span></label>
+        <input class="xen" ${val(r.x.en)} aria-label="Satz Englisch" autocapitalize="off" spellcheck="false">
+        <input class="xde" ${val(r.x.de)} aria-label="Satz Deutsch">
+        <label class="xsm">Lückenwort<input class="xgap" ${val(r.x.gap)} autocapitalize="off" spellcheck="false"></label>
+        <label class="xsm">Wortfamilie (eine Zeile pro Wort: Englisch = Deutsch, leer = keine)<textarea class="xfam" rows="${Math.max(1, (r.x.fam || []).length)}" spellcheck="false">${esc(famText(r.x.fam))}</textarea></label>
+        <button type="button" class="sm xtriv">Einfach, kein Satz nötig</button></div>`).join('');
+  $('xlist').scrollTop = 0;
+  if (!$('xdlg').open) $('xdlg').showModal();
+}
+$('xnew').onclick = () => openX('new');
+$('xok').onclick = () => openX('ok');
+$('xtriv').onclick = () => openX('triv');
+$('ffrev').onclick = () => openX('ff');
+$('xclose').onclick = () => { $('xdlg').close(); renderX(); };
+$('xlist').addEventListener('change', e => { const row = e.target.closest('.xrow'); if (row && e.target.type === 'checkbox') row.classList.toggle('off', !e.target.checked); });
+$('xlist').addEventListener('click', e => {
+  const row = e.target.closest('.xrow'); if (!row) return;
+  const r = xRows[+row.dataset.i];
+  if (e.target.closest('.xtriv')) { r.x = { st: 'triv', src: xsrc(r) }; row.remove(); save(); }
+  else if (e.target.closest('.xredo')) { r.x = null; row.remove(); save(); }
+});
+$('xsave').onclick = () => {
+  if (xMode === 'triv') { $('xdlg').close(); renderX(); return; }
+  let ok = 0, noGap = 0;
+  $('xlist').querySelectorAll('.xrow').forEach(row => {
+    const r = xRows[+row.dataset.i], q = c => row.querySelector(c), on = q('input[type=checkbox]').checked;
+    if (xMode === 'ff') {
+      Object.assign(r, { en: q('.xen').value.trim(), de: q('.xde').value.trim(), trap: q('.xtrap').value.trim(), note: q('.xnote').value.trim(), ok: on, seen: true });
+      if (on) ok++;
+      return;
+    }
+    const en = q('.xen').value.trim(), de = q('.xde').value.trim();
+    let gap = q('.xgap').value.trim();
+    gap = Extras.wordAt(en, gap);
+    if (en && !gap) noGap++;
+    r.x = en ? { st: on ? 'ok' : 'new', src: xsrc(r), en, de, gap, fam: famParse(q('.xfam').value) } : { st: 'triv', src: xsrc(r) };
+    if (on) ok++; else xSkip.add(r.id);
+  });
+  if (xMode === 'ff') S.ff = S.ff.filter(f => f.en && f.de && f.trap);
+  save(); renderPMenu();
+  toast(`${ok} freigegeben${noGap ? `, ${noGap} ohne Lückenwort (kein Lückensatz)` : ''}. Für die Kinder: „Für alle veröffentlichen“.`);
+  if (xMode === 'new') openX('new', true); // gleich die nächsten 20
+  else { $('xdlg').close(); renderX(); }
+};
+$('ffgen').onclick = async () => {
+  if (ffBusy || !needClaude()) return;
+  if (S.ff.length && !confirm('Die bisherige False-Friends-Liste wird ersetzt. Weiter?')) return;
+  ffBusy = true; $('ffgen').disabled = true; $('ffgen').textContent = 'Claude arbeitet …';
+  try {
+    const items = await Extras.falseFriends(S.words, claudeKey);
+    S.ff = items.map(f => ({ ...f, ok: false })); save();
+    openX('ff');
+  } catch (e) { alert('Fehler: ' + e.message); }
+  finally { ffBusy = false; $('ffgen').disabled = false; renderX(); }
+};
+
 // ================= Start =================
 load().then(() => {
-  initSettings(); renderLists(); renderPMenu(); bindSelection(); fillVoices(); renderStats(); greet();
+  initSettings(); renderLists(); renderPMenu(); renderX(); bindSelection(); fillVoices(); renderStats(); greet();
   $('name').value = S.set.name; renderClassInfo(); renderPw(); applyDev();
   if (!S.set.name) $('namedlg').showModal();
   refreshShared(true);

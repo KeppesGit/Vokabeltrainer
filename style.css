@@ -195,3 +195,30 @@ body.ingame main{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
 #prlist td.w s{color:var(--red);opacity:.8;margin-right:6px}
 #prlist td.w .ok{color:light-dark(#1d7a50,#6fe3ad);font-weight:800}
 .wbtn{width:100%;min-height:54px;font-size:17px;margin-top:14px}
+#pq.long{font-size:24px;line-height:1.3}
+#pq small{display:block;font-size:16px;font-weight:600;opacity:.8;margin-top:8px}
+.pex,.pnote{flex-basis:100%;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:600;font-size:16px;border-top:1px solid rgba(0,0,0,.12);padding-top:8px;margin-top:2px}
+.pex small,#ex small{display:block;font-size:14px;opacity:.75;font-weight:600}
+#pfb.bad .pex,#pfb.bad .pnote{border-color:var(--line);color:var(--ink)}
+#ex{font-size:17px;font-weight:700;line-height:1.35;color:var(--pur-ink);max-width:30ch}
+#ex:empty{display:none}
+
+/* Prüf-Dialog Zusatzinhalte */
+#xdlg{width:min(640px,calc(100vw - 16px));max-height:calc(100dvh - 24px)}
+#xdlg .ctl{position:sticky;bottom:-14px;background:var(--card);padding:10px 0 4px;margin:0}
+.xrow{display:grid;gap:6px;padding:12px 0;border-bottom:2px dashed var(--line)}
+.xrow input:not([type=checkbox]){min-height:40px}
+.xrow .xen{color:var(--pur-ink);font-weight:700}
+.xrow textarea{min-height:0;font-size:15px;padding:6px 10px;line-height:1.5}
+.xhead{display:flex;gap:10px;align-items:center;margin:0}
+.xhead input[type=checkbox]{width:24px;height:24px;flex:none;accent-color:var(--pur)}
+.xsm{margin:0;font-size:13px;color:var(--muted);font-weight:600}
+.xrow .row2{gap:8px}
+.xrow.off>:not(.xhead){opacity:.45}
+.xrow .xtriv{justify-self:start;font-size:14px;min-height:38px}
+.xline{grid-template-columns:1fr auto;align-items:center}
+.xrow b{display:inline;margin:0;font-size:inherit}
+.xhead span{font-weight:600}
+#xdlg .ctl{flex-wrap:nowrap;gap:8px}
+#xdlg .ctl .primary{flex:1}
+#pq small,.pex small,#ex small{color:inherit;margin-left:0}

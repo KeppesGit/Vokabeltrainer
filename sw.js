@@ -1,6 +1,6 @@
 // Offline-Speicher für die App-Dateien. Bei Änderungen VERSION erhöhen.
-const VERSION = 'v17';
-const FILES = ['./', 'index.html', 'style.css', 'app.js', 'tts.js', 'mp3.js', 'import.js', 'vokabeln.txt', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
+const VERSION = 'v18';
+const FILES = ['./', 'index.html', 'style.css', 'app.js', 'tts.js', 'mp3.js', 'import.js', 'extras.js', 'vokabeln.txt', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
 // Immer am Browser-Zwischenspeicher vorbei beim Server nachfragen (GitHub Pages erlaubt sonst 10 Minuten alte Kopien).
 const fresh = url => new Request(url, { cache: 'no-cache', credentials: 'same-origin' });
 self.addEventListener('install', e => { e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' }))))); self.skipWaiting(); });

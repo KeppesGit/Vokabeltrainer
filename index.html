@@ -36,6 +36,8 @@
  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7.5" height="7.5" rx="2" fill="currentColor"/><rect x="13" y="3.5" width="7.5" height="7.5" rx="2" stroke="currentColor" stroke-width="2.2" fill="none"/><rect x="3.5" y="13" width="7.5" height="7.5" rx="2" stroke="currentColor" stroke-width="2.2" fill="none"/><rect x="13" y="13" width="7.5" height="7.5" rx="2" stroke="currentColor" stroke-width="2.2" fill="none"/></symbol>
  <symbol id="i-test" viewBox="0 0 24 24"><rect x="4.5" y="4" width="15" height="17" rx="2.5" stroke="currentColor" stroke-width="2.2" fill="none"/><path d="M9 3h6v3H9z" fill="currentColor"/><path d="M8.5 13.2l2.3 2.3 4.7-4.8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
  <symbol id="i-speaker" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12.5 5v14l-5-4.5H4z" fill="currentColor"/><path d="M16 9a4.2 4.2 0 0 1 0 6M18.6 6.5a8 8 0 0 1 0 11" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/></symbol>
+ <symbol id="i-family" viewBox="0 0 24 24"><circle cx="12" cy="5.5" r="2.6" fill="currentColor"/><circle cx="5.5" cy="18" r="2.6" fill="currentColor"/><circle cx="18.5" cy="18" r="2.6" fill="currentColor"/><path d="M12 8v4M12 12l-5 4M12 12l5 4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/></symbol>
+ <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3.5l9.5 16.5h-19z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" fill="none"/><path d="M12 10v4.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="17.3" r="1.3" fill="currentColor"/></symbol>
  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
 </svg>
 <main>
@@ -60,6 +62,7 @@
     <div id="stage" aria-live="polite">
       <div id="q">Bereit?</div>
       <div id="a"></div>
+      <div id="ex"></div>
       <div id="bar"><i></i></div>
     </div>
     <div id="st">Auf „Start“ tippen</div>
@@ -93,6 +96,9 @@
     <p class="hint" id="pinfo"></p>
     <button class="mode" data-mode="write"><svg class="i" aria-hidden="true"><use href="#i-pencil"/></svg><b>Schreiben</b><span>Tippe die Übersetzung</span></button>
     <button class="mode" data-mode="choice"><svg class="i" aria-hidden="true"><use href="#i-grid"/></svg><b>4 zur Auswahl</b><span>Welche Übersetzung stimmt?</span></button>
+    <button class="mode" data-mode="gap" hidden><svg class="i" aria-hidden="true"><use href="#i-cards"/></svg><b>Lückensätze</b><span></span></button>
+    <button class="mode" data-mode="fam" hidden><svg class="i" aria-hidden="true"><use href="#i-family"/></svg><b>Wortfamilien</b><span></span></button>
+    <button class="mode" data-mode="ff" hidden><svg class="i" aria-hidden="true"><use href="#i-warn"/></svg><b>False Friends</b><span>Wörter, die anders sind, als sie aussehen</span></button>
     <button class="mode" data-mode="test"><svg class="i" aria-hidden="true"><use href="#i-test"/></svg><b>Vokabeltest</b><span>Wie in der Schule: ohne Hilfe, mit Punkten</span></button>
   </div>
 
@@ -185,6 +191,7 @@
     <label><b>Denkpause <span id="thinkv"></span></b><input id="think" type="range" min="1" max="15" step="0.5"></label>
     <label><b>Pause bis zum nächsten Wort <span id="gapv"></span></b><input id="gap" type="range" min="0.5" max="8" step="0.5"></label>
     <label class="chk"><input id="twice" type="checkbox"> Antwort zweimal sagen</label>
+    <label class="chk"><input id="exread" type="checkbox"> Beispielsatz vorlesen (wenn vorhanden)</label>
   </details>
 
   <details>
@@ -220,6 +227,27 @@
     <button id="publish" class="wide">Für alle veröffentlichen</button>
     <p class="hint" id="pubinfo" role="status"></p>
   </details>
+  <details id="xbox">
+    <summary>Beispielsätze und Wortfamilien</summary>
+    <p class="hint">Claude schlägt zu jedem Wort einen kurzen Satz auf dem Niveau der 5. Klasse und verwandte Wörter vor. Einfache Wörter wie „dog“ oder „seventeen“ bekommen keinen Satz. Die Kinder sehen nur, was du freigibst. Freigegebene Sätze werden beim Veröffentlichen einmal vertont.</p>
+    <p class="hint" id="xinfo"></p>
+    <button id="xgen" class="primary">Mit Claude erstellen</button>
+    <p class="hint" id="xstatus"></p>
+    <div class="quick">
+      <button id="xnew" class="sm">Prüfen</button>
+      <button id="xok" class="sm">Freigegeben</button>
+      <button id="xtriv" class="sm">Ohne Satz</button>
+    </div>
+  </details>
+
+  <details id="ffbox">
+    <summary>False Friends</summary>
+    <p class="hint">Wörter, die wie deutsche aussehen, aber etwas anderes bedeuten (become ≠ bekommen). Claude schlägt eine Liste vor, du prüfst sie.</p>
+    <p class="hint" id="ffinfo"></p>
+    <button id="ffgen" class="primary">Liste mit Claude erstellen</button>
+    <button id="ffrev" class="sm">Prüfen</button>
+  </details>
+
   <details>
     <summary>Als MP3 speichern</summary>
     <p class="hint">Die MP3 enthält die ausgewählten Wörter mit allen Pausen und läuft auf jedem Gerät, auch ohne diese App.</p>
@@ -317,6 +345,16 @@
   </form>
 </dialog>
 
+<dialog id="xdlg">
+  <h2 id="xtitle"></h2>
+  <p class="hint" id="xhint"></p>
+  <div id="xlist"></div>
+  <div class="ctl">
+    <button type="button" class="sm" id="xclose">Schließen</button>
+    <button type="button" class="primary" id="xsave"></button>
+  </div>
+</dialog>
+
 <dialog id="imp">
   <h2>Heftseite importieren</h2>
   <div id="impStart">
@@ -342,6 +380,7 @@
 
 <script src="mp3.js"></script>
 <script src="import.js"></script>
+<script src="extras.js"></script>
 <script src="tts.js"></script>
 <script src="app.js"></script>
 </body>
