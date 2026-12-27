@@ -1,6 +1,6 @@
 {
  "app": "vokabeln",
- "updated": "2026-12-13T23:07:36.087Z",
+ "updated": "2026-12-27T12:20:11.762Z",
  "admin": "e6c9cb04ff985a99b870ffc1da1f345445510ab18d59576779f4c68af29c3571",
  "voice": {
   "en": {
@@ -3649,6 +3649,261 @@
    "bmxmge2r4.dat",
    3272069,
    3988
+  ],
+  "26630b2362aed51c84f24167.mp3": [
+   "bmy5tgbkj.dat",
+   0,
+   6286
+  ],
+  "a5124156c55b931979f00064.mp3": [
+   "bmy5tgbkj.dat",
+   6286,
+   4719
+  ],
+  "7643ca4fbcc0246e047d3054.mp3": [
+   "bmy5tgbkj.dat",
+   11005,
+   9421
+  ],
+  "e0b7739798435a3829e5e1d9.mp3": [
+   "bmy5tgbkj.dat",
+   20426,
+   3779
+  ],
+  "05d07ee0c4ebb6066acd62a8.mp3": [
+   "bmy5tgbkj.dat",
+   24205,
+   6391
+  ],
+  "25e24f9adc24f5755a3abc65.mp3": [
+   "bmy5tgbkj.dat",
+   30596,
+   3674
+  ],
+  "5badf36f4d6456138ce9761f.mp3": [
+   "bmy5tgbkj.dat",
+   34270,
+   3256
+  ],
+  "2ce8d2ce587102518d33a55c.mp3": [
+   "bmy5tgbkj.dat",
+   37526,
+   3465
+  ],
+  "6b0f8b5e5fb2f2f1bffd21cf.mp3": [
+   "bmy5tgbkj.dat",
+   40991,
+   5659
+  ],
+  "4eb7d5bb40e7db5b25f44f1c.mp3": [
+   "bmy5tgbkj.dat",
+   46650,
+   5137
+  ],
+  "a4a5b3bc9cd24a058fbea497.mp3": [
+   "bmy5tgbkj.dat",
+   51787,
+   5450
+  ],
+  "7587fca03aaef870efdb73b0.mp3": [
+   "bmy5tgbkj.dat",
+   57237,
+   4615
+  ],
+  "5f4b7ca75143eb1b7aabcc37.mp3": [
+   "bmy5tgbkj.dat",
+   61852,
+   3674
+  ],
+  "8490c6545a762734f3714dbf.mp3": [
+   "bmy5tgbkj.dat",
+   65526,
+   4406
+  ],
+  "a637c26be1dc9f2cf3357696.mp3": [
+   "bmy5tgbkj.dat",
+   69932,
+   4928
+  ],
+  "37d7f5e45b887ee7bdefe5ab.mp3": [
+   "bmy5tgbkj.dat",
+   74860,
+   3256
+  ],
+  "213de870a6a9c54039cb9248.mp3": [
+   "bmy5tgbkj.dat",
+   78116,
+   5137
+  ],
+  "0b4053d144896f491050dade.mp3": [
+   "bmy5tgbkj.dat",
+   83253,
+   4406
+  ],
+  "8d42fe9d240a69dbf274c363.mp3": [
+   "bmy5tgbkj.dat",
+   87659,
+   9212
+  ],
+  "1243a19001a4e55b7be1cdf4.mp3": [
+   "bmy5tgbkj.dat",
+   96871,
+   4406
+  ],
+  "4a5e977116c0266325599520.mp3": [
+   "bmy5tgbkj.dat",
+   101277,
+   7331
+  ],
+  "e2723552bc4b89236bf98a2b.mp3": [
+   "bmy5tgbkj.dat",
+   108608,
+   3779
+  ],
+  "1fc6e2122620d6eb04937353.mp3": [
+   "bmy5tgbkj.dat",
+   112387,
+   5659
+  ],
+  "ed93dc5f88fc71ed3caf2278.mp3": [
+   "bmy5tgbkj.dat",
+   118046,
+   4615
+  ],
+  "f2002d45245608c2f7f11563.mp3": [
+   "bmy5tgbkj.dat",
+   122661,
+   2316
+  ],
+  "903bd5c13a2322a07e8a1394.mp3": [
+   "bmy5tgbkj.dat",
+   124977,
+   3256
+  ],
+  "f9024163abec7ccfa2eaca70.mp3": [
+   "bmy5tgbkj.dat",
+   128233,
+   6391
+  ],
+  "a58d634d5715e4279bbb438f.mp3": [
+   "bmy5tgbkj.dat",
+   134624,
+   4406
+  ],
+  "62568c873b1c5e69cc9be24b.mp3": [
+   "bmy5tgbkj.dat",
+   139030,
+   5346
+  ],
+  "27fe223bb2b936145e770bae.mp3": [
+   "bmy5tgbkj.dat",
+   144376,
+   3465
+  ],
+  "38243d1073008921cca27bcd.mp3": [
+   "bmy5tgbkj.dat",
+   147841,
+   4406
+  ],
+  "5016577b482c821edc6ef377.mp3": [
+   "bmy5tgbkj.dat",
+   152247,
+   4406
+  ],
+  "d87fcdfab7cf6ad1543423d9.mp3": [
+   "bmy5tgbkj.dat",
+   156653,
+   8272
+  ],
+  "86dcbb92d1aae8702e1f4b08.mp3": [
+   "bmy5tgbkj.dat",
+   164925,
+   3674
+  ],
+  "cdcd619175b474f112d70e0f.mp3": [
+   "bmy5tgbkj.dat",
+   168599,
+   5659
+  ],
+  "046f81fa8de823c630ba37c0.mp3": [
+   "bmy5tgbkj.dat",
+   174258,
+   3465
+  ],
+  "65bee2da038688fef3b0ba66.mp3": [
+   "bmy5tgbkj.dat",
+   177723,
+   4928
+  ],
+  "0885280abd6c61426c61b308.mp3": [
+   "bmy5tgbkj.dat",
+   182651,
+   3779
+  ],
+  "b628dad880a196dcd5b0fc28.mp3": [
+   "bmy5tgbkj.dat",
+   186430,
+   9212
+  ],
+  "efc5497815526d59689f1b8f.mp3": [
+   "bmy5tgbkj.dat",
+   195642,
+   3047
+  ],
+  "db55a2c7349943f4c301a8c6.mp3": [
+   "bmy5tgbkj.dat",
+   198689,
+   4197
+  ],
+  "50c40da1a1273a7b35172616.mp3": [
+   "bmy5tgbkj.dat",
+   202886,
+   4197
+  ],
+  "75be78ece8b88e0f975e74a8.mp3": [
+   "bmy5tgbkj.dat",
+   207083,
+   3047
+  ],
+  "0ef514dfb67b8673541238a7.mp3": [
+   "bmy5tgbkj.dat",
+   210130,
+   3674
+  ],
+  "5a0f36d2130695cc453c6043.mp3": [
+   "bmy5tgbkj.dat",
+   213804,
+   4928
+  ],
+  "60505775dda1abdbfb4d714b.mp3": [
+   "bmy5tgbkj.dat",
+   218732,
+   2734
+  ],
+  "c813d9196acdebc194784003.mp3": [
+   "bmy5tgbkj.dat",
+   221466,
+   3674
+  ],
+  "6f4ebd78d5c5886746274196.mp3": [
+   "bmy5tgbkj.dat",
+   225140,
+   4197
+  ],
+  "2cf65a39bec6292ee06b1ffc.mp3": [
+   "bmy5tgbkj.dat",
+   229337,
+   4615
+  ],
+  "7f35b8dcf1b5e3ea457ec869.mp3": [
+   "bmy5tgbkj.dat",
+   233952,
+   8794
+  ],
+  "a4ddfef62627aae0cd481508.mp3": [
+   "bmy5tgbkj.dat",
+   242746,
+   3674
   ]
  },
  "words": [
@@ -5556,6 +5811,136 @@
    "id": "mxmetsoccor7b6",
    "en": "RE",
    "de": "Religion"
+  },
+  {
+   "id": "my5teuy49xlsi5",
+   "en": "stare",
+   "de": "starren, anstarren"
+  },
+  {
+   "id": "my5teuy4v154sy",
+   "en": "rude",
+   "de": "unhöflich, unverschämt"
+  },
+  {
+   "id": "my5teuy4fomtxo",
+   "en": "funny",
+   "de": "witzig, lustig"
+  },
+  {
+   "id": "my5teuy487ucrt",
+   "en": "sit",
+   "de": "sitzen"
+  },
+  {
+   "id": "my5teuy4w6z9zx",
+   "en": "lunch break",
+   "de": "Mittagspause"
+  },
+  {
+   "id": "my5teuy48xzxl9",
+   "en": "them",
+   "de": "sie, ihnen"
+  },
+  {
+   "id": "my5teuy4xqv6vx",
+   "en": "forget",
+   "de": "vergessen"
+  },
+  {
+   "id": "my5teuy43igaew",
+   "en": "do",
+   "de": "tun, machen"
+  },
+  {
+   "id": "my5teuy4jtquv5",
+   "en": "into",
+   "de": "in, in ... hinein"
+  },
+  {
+   "id": "my5tfgq1tmdr79",
+   "en": "alone",
+   "de": "allein, ohne fremde Hilfe"
+  },
+  {
+   "id": "my5tfgq1ypmn5o",
+   "en": "bring",
+   "de": "bringen, mitbringen"
+  },
+  {
+   "id": "my5tfgq1xyvh46",
+   "en": "be late",
+   "de": "zu spät dran sein"
+  },
+  {
+   "id": "my5tfgq1effukt",
+   "en": "be",
+   "de": "sein"
+  },
+  {
+   "id": "my5tfgq1d3vxik",
+   "en": "wear",
+   "de": "anhaben, tragen"
+  },
+  {
+   "id": "my5tfgq1g73kld",
+   "en": "run",
+   "de": "rennen, laufen"
+  },
+  {
+   "id": "my5tfgq1btf8qb",
+   "en": "homework",
+   "de": "Hausaufgaben"
+  },
+  {
+   "id": "my5tfgq1k7jkeu",
+   "en": "look at",
+   "de": "anschauen, ansehen"
+  },
+  {
+   "id": "my5tfgq2kyuwik",
+   "en": "when",
+   "de": "wenn, wann, als"
+  },
+  {
+   "id": "my5tfgq2p5k3pn",
+   "en": "already",
+   "de": "schon, bereits"
+  },
+  {
+   "id": "my5tfw3nfrh7kb",
+   "en": "add",
+   "de": "hinzufügen, ergänzen"
+  },
+  {
+   "id": "my5tfw3ng9lhuz",
+   "en": "chips",
+   "de": "Pommes frites"
+  },
+  {
+   "id": "my5tfw3nnqszet",
+   "en": "end",
+   "de": "Ende, Schluss"
+  },
+  {
+   "id": "my5tfw3ni3io02",
+   "en": "over there",
+   "de": "da drüben"
+  },
+  {
+   "id": "my5tfw3n8t8c6g",
+   "en": "these",
+   "de": "diese"
+  },
+  {
+   "id": "my5tfw3ngvoaj5",
+   "en": "those",
+   "de": "diese dort"
+  },
+  {
+   "id": "my5tfw3nm6jprt",
+   "en": "find",
+   "de": "finden, herausfinden"
   }
  ]
 }
